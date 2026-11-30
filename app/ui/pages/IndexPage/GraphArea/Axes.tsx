@@ -1,6 +1,6 @@
 import { AxisBottom, AxisRight, AxisScale } from "@visx/axis";
 import { GridRows, GridColumns } from "@visx/grid";
-import { evri } from "~/utils/numberFormat";
+import { useI18n } from "~/i18n/react";
 
 interface AxesProps {
   xScale: AxisScale;
@@ -10,6 +10,7 @@ interface AxesProps {
 }
 
 export function Axes({ xScale, yScaleRate, xMax, yMax }: AxesProps) {
+  const { fmt } = useI18n();
   return (
     <>
       <GridRows
@@ -30,7 +31,7 @@ export function Axes({ xScale, yScaleRate, xMax, yMax }: AxesProps) {
       <AxisBottom
         top={yMax}
         scale={xScale}
-        tickFormat={(value) => evri(value.valueOf())}
+        tickFormat={(value) => fmt.eur(value.valueOf())}
         stroke="currentColor"
         tickStroke="currentColor"
         numTicks={5}
@@ -45,7 +46,7 @@ export function Axes({ xScale, yScaleRate, xMax, yMax }: AxesProps) {
       <AxisRight
         scale={yScaleRate}
         left={xMax}
-        tickFormat={(value) => `${value.valueOf()}\u00a0%`}
+        tickFormat={(value) => fmt.share(value.valueOf() / 100)}
         stroke="#00cdb8"
         tickStroke="#00cdb8"
         tickLabelProps={{

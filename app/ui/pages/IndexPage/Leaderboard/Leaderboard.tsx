@@ -2,8 +2,8 @@ import { useState } from "react";
 import { MotionConfig } from "motion/react";
 import { InformationCircleIcon } from "hugeicons-react";
 import type { SharedInputs, YearSettings } from "~/constants/types";
+import { T, useI18n } from "~/i18n/react";
 import type { NoteAkcija } from "~/utils/eligibility";
-import { evri } from "~/utils/numberFormat";
 import type { TaxModeSettings } from "~/utils/taxModes";
 import type {
   UpdateCurrentSettings,
@@ -28,11 +28,11 @@ interface LeaderboardProps {
 const barColors =
   "[--bar-ostane:var(--color-green-800)] [--bar-davki:var(--color-red-800)] [--bar-stroski:var(--color-gray-500)] dark:[--bar-ostane:var(--color-green-700)] dark:[--bar-davki:var(--color-red-700)] dark:[--bar-stroski:var(--color-gray-600)]";
 
-function Ime({ vrstica }: { vrstica: Vrstica }) {
-  return (
-    <strong className="font-semibold">»{vrstica.mode.shortName}«</strong>
-  );
-}
+// Oblikovanje imen oblik in zneskov v povzetku
+const summaryTags = {
+  name: <strong className="font-semibold" />,
+  amount: <strong className="whitespace-nowrap" />,
+};
 
 function Summary({
   variant,
@@ -47,29 +47,29 @@ function Summary({
   prvaBrezOmejitev?: Vrstica;
   manjkaPlaca: boolean;
 }) {
+  const { t, fmt } = useI18n();
   if (manjkaPlaca) {
-    return (
-      <p className="text-lg">
-        Vnesi letno bruto plačo iz zaposlitve, da primerjamo oblike ob
-        zaposlitvi.
-      </p>
-    );
+    return <p className="text-lg">{t("leaderboard.summary.needsSalary")}</p>;
   }
   if (prihodki <= 0 || !prva) {
-    return <p className="text-lg">Vnesi prihodke, da primerjamo oblike.</p>;
+    return <p className="text-lg">{t("leaderboard.summary.needsRevenue")}</p>;
   }
   const povzetek = prva.notes.find((note) => note.povzetek)?.povzetek;
 
   if (prvaBrezOmejitev && povzetek) {
     return (
       <p className="text-lg">
-        Največ ti ostane pri obliki <Ime vrstica={prva} /> ({evri(prva.ostane)}
-        ), vendar {povzetek}. Med oblikami brez omejitev ti največ ostane pri
-        obliki <Ime vrstica={prvaBrezOmejitev} />:{" "}
-        <strong className="whitespace-nowrap">
-          {evri(prvaBrezOmejitev.ostane)}
-        </strong>{" "}
-        na leto.
+        <T
+          id="leaderboard.summary.bestWithCaveat"
+          values={{
+            best: t(prva.mode.name),
+            bestYearly: fmt.eur(prva.ostane),
+            caveat: povzetek,
+            alternative: t(prvaBrezOmejitev.mode.name),
+            yearly: fmt.eur(prvaBrezOmejitev.ostane),
+          }}
+          tags={summaryTags}
+        />
       </p>
     );
   }
@@ -77,22 +77,31 @@ function Summary({
   if (variant === "zaposlitev") {
     return (
       <p className="text-lg">
-        Od {evri(prihodki)} dodatnih prihodkov ti ob plači največ ostane pri
-        obliki <Ime vrstica={prva} />:{" "}
-        <strong className="whitespace-nowrap">{evri(prva.ostane)}</strong> na
-        leto.
+        <T
+          id="leaderboard.summary.bestAlongsideJob"
+          values={{
+            revenue: fmt.eur(prihodki),
+            best: t(prva.mode.name),
+            yearly: fmt.eur(prva.ostane),
+          }}
+          tags={summaryTags}
+        />
       </p>
     );
   }
 
   return (
     <p className="text-lg">
-      Pri {evri(prihodki)} prihodkov ti največ ostane pri obliki{" "}
-      <Ime vrstica={prva} />:{" "}
-      <strong className="whitespace-nowrap">{evri(prva.ostane)}</strong> na
-      leto oziroma{" "}
-      <strong className="whitespace-nowrap">{evri(prva.ostane / 12)}</strong>{" "}
-      na mesec.
+      <T
+        id="leaderboard.summary.best"
+        values={{
+          revenue: fmt.eur(prihodki),
+          best: t(prva.mode.name),
+          yearly: fmt.eur(prva.ostane),
+          monthly: fmt.eur(prva.ostane / 12),
+        }}
+        tags={summaryTags}
+      />
     </p>
   );
 }
@@ -117,6 +126,7 @@ export function Leaderboard({
   updateSharedInputs,
   updateCurrentSettings,
 }: LeaderboardProps) {
+  const { t, fmt } = useI18n();
   const [odprte, setOdprte] = useState<Set<string>>(() => new Set());
   const [dooIzbira, setDOOIzbira] = useState<DOOIzbira>("samodejno");
   const { razvrscene, izkljucene, prva, prvaBrezOmejitev, manjkaPlaca } =
@@ -195,8 +205,8 @@ export function Leaderboard({
       >
         <h2 id={`primerjava-${variant}`} className="sr-only">
           {variant === "zaposlitev"
-            ? "Primerjava oblik ob redni zaposlitvi"
-            : "Primerjava oblik"}
+            ? t("leaderboard.heading.job")
+            : t("leaderboard.heading")}
         </h2>
         {/* Najugodnejšo obliko vidiš na traku; povzetek je le za bralnike
             zaslona, ki ob spremembi vnosov preberejo novo razvrstitev */}
@@ -210,18 +220,11 @@ export function Leaderboard({
           />
         </div>
         {variant === "zaposlitev" && !manjkaPlaca && (
-          <InfoNote>
-            Upoštevani so le davki in prispevki od dodatnih prihodkov, ne pa
-            tudi tisti od plače.
-          </InfoNote>
+          <InfoNote>{t("leaderboard.info.alongsideJob")}</InfoNote>
         )}
         {variant === "samostojno" && prihodki > 0 && prihodki < 20000 && (
           <InfoNote>
-            Pri prihodkih pod 20.000&nbsp;€ izračun predpostavlja, da si vse
-            leto zavarovan oziroma zaposlen za polni delovni čas. Ne upošteva
-            krajšega delovnega časa, začetka poslovanja med letom,
-            zdravstvenega zavarovanja, ki ga plača občina, in znižanja
-            najnižje osnove za prispevke s.&nbsp;p. po ZIURS, ki še ne velja.
+            {t("home.note.lowRevenue", { threshold: fmt.eur(20000) })}
           </InfoNote>
         )}
         {/* Vse oblike so vedno na seznamu; tiste, ki ne pridejo v poštev,

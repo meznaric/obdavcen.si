@@ -3,7 +3,7 @@ import {
   TreeBreakdown,
   type TreeItem,
 } from "~/ui/common/TreeBreakdown/TreeBreakdown";
-import { evri, stopnja } from "~/utils/numberFormat";
+import { useI18n } from "~/i18n/react";
 import { getDOOObZaposlitviData } from "~/utils/taxCalculator/dooObZaposlitvi";
 import {
   davkiInPrispevkiItem,
@@ -16,6 +16,8 @@ export function DOOObZaposlitviBreakdown({
   currentSettings,
   sharedInputs,
 }: BreakdownProps) {
+  const i18n = useI18n();
+  const { t, fmt } = i18n;
   const {
     totalTax,
     dobicek,
@@ -27,37 +29,37 @@ export function DOOObZaposlitviBreakdown({
   const prihodki = sharedInputs.revenue;
 
   const treeData: TreeItem[] = [
-    davkiInPrispevkiItem(totalTax, prihodki, [
+    davkiInPrispevkiItem(i18n, totalTax, prihodki, [
       {
-        label: "Davek od dohodkov pravnih oseb",
-        tooltip: `Davek od dobička podjetja (${evri(dobicek)})`,
-        value: evri(dobicekTax),
-        subValue: stopnja(currentSettings.ddpoTaxRate),
+        label: t("term.corporateTax"),
+        tooltip: t("breakdown.corporateTax.profit", { amount: fmt.eur(dobicek) }),
+        value: fmt.eur(dobicekTax),
+        subValue: fmt.rate(currentSettings.ddpoTaxRate),
         icon: <ChartDecreaseIcon className="size-5" />,
         color: dobicekTax > 0 ? "red" : "gray",
         muted: dobicekTax <= 0,
       },
       {
-        label: "Davek od dividend",
-        value: evri(dividendsTax),
-        subValue: stopnja(currentSettings.dividendsTaxRate),
+        label: t("term.dividendTax"),
+        value: fmt.eur(dividendsTax),
+        subValue: fmt.rate(currentSettings.dividendsTaxRate),
         icon: <ChartDecreaseIcon className="size-5" />,
         color: dividendsTax > 0 ? "red" : "gray",
         muted: dividendsTax <= 0,
       },
     ]),
-    ...stroskiItems(sharedInputs, "Znižajo dobiček podjetja"),
-    ostaneTiRacunItem({
+    ...stroskiItems(i18n, sharedInputs, t("breakdown.expenses.lowerProfit")),
+    ostaneTiRacunItem(i18n, {
       ostane: cistiPrihodki,
       prihodki,
       kakoGaDobis:
         dividendsNet < 0
-          ? "Podjetje je v izgubi, pokriješ jo sam. Plača iz zaposlitve tu ni vključena."
-          : "Dobiček podjetja izplačaš kot dividende, ki ne vplivajo na dohodnino od plače. Plača iz zaposlitve tu ni vključena.",
+          ? t("breakdown.payout.dooJobLoss")
+          : t("breakdown.payout.dooJob"),
       stroski: sharedInputs.expenses,
       odbitki: [
-        { label: "Davek od dohodkov pravnih oseb", znesek: dobicekTax },
-        { label: "Davek od dividend", znesek: dividendsTax },
+        { label: t("term.corporateTax"), znesek: dobicekTax },
+        { label: t("term.dividendTax"), znesek: dividendsTax },
       ],
     }),
   ];

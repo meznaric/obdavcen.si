@@ -1,8 +1,8 @@
 import { useId } from "react";
 import { twMerge } from "tailwind-merge";
 import type { SharedInputs, YearSettings } from "~/constants/types";
+import { useI18n } from "~/i18n/react";
 import CurrencyInput from "~/ui/common/Input/CurrencyInput";
-import { evri } from "~/utils/numberFormat";
 import taxModes from "~/utils/taxModes";
 import type { DOOStrategija } from "../breakdowns/DOOBreakdown";
 import type { UpdateSharedInputs } from "../useSharedInputs";
@@ -25,6 +25,7 @@ export function DOOStrategyPicker({
   sharedInputs,
   updateSharedInputs,
 }: DOOStrategyPickerProps) {
+  const { t, fmt } = useI18n();
   const name = useId();
   const letnaMinimalnaPlaca = currentSettings.minimalnaPlaca * 12;
   const placa = sharedInputs.salaryGross1;
@@ -41,7 +42,7 @@ export function DOOStrategyPicker({
   return (
     <fieldset className="space-y-2">
       <legend className="mb-2 text-sm font-semibold">
-        Kako izplačaš denar iz d.&nbsp;o.&nbsp;o.?
+        {t("leaderboard.doo.legend")}
       </legend>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         {doo.strategije.map(({ modeId, ostane }) => {
@@ -64,15 +65,17 @@ export function DOOStrategyPicker({
               />
               <span className="min-w-0">
                 <span className="block font-medium">
-                  {taxModes[modeId].strategy}
+                  {t(taxModes[modeId].strategy ?? taxModes[modeId].name)}
                 </span>
                 <span className="block text-xs text-muted tabular-nums">
-                  {brezPlace ? "Plačo vpišeš sam" : `Ostane ${evri(ostane)}`}
+                  {brezPlace
+                    ? t("leaderboard.doo.setSalary")
+                    : t("leaderboard.doo.youKeep", { amount: fmt.eur(ostane) })}
                 </span>
               </span>
               {doo.najugodnejsa === modeId && (
                 <span className="badge badge-sm shrink-0 badge-accent">
-                  najugodnejša
+                  {t("leaderboard.doo.best")}
                 </span>
               )}
             </label>
@@ -81,12 +84,14 @@ export function DOOStrategyPicker({
       </div>
       {doo.prikazana === "DOOPoljubnaPlaca" && (
         <CurrencyInput
-          label="Bruto plača I na leto"
+          label={t("leaderboard.doo.salary")}
           className="max-w-xs"
           value={placa}
           onChange={(salaryGross1) => updateSharedInputs({ salaryGross1 })}
           description={
-            placa > 0 ? `${evri(placa / 12)} bruto na mesec` : undefined
+            placa > 0
+              ? t("leaderboard.doo.salaryMonthly", { amount: fmt.eur(placa / 12) })
+              : undefined
           }
         />
       )}
@@ -96,7 +101,7 @@ export function DOOStrategyPicker({
           className="link link-accent text-sm font-medium"
           onClick={() => onDOOIzbira("samodejno")}
         >
-          Pokaži najugodnejšo možnost
+          {t("leaderboard.doo.showBest")}
         </button>
       )}
     </fieldset>

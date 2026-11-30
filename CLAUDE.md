@@ -14,7 +14,8 @@ The app is primarily in **Slovenian language** — all UI text, blog posts, and 
 - `yarn build` — production build (React Router + Vite)
 - `yarn start` — serve production build
 - `yarn lint` — ESLint
-- `yarn typecheck` — route type generation + TypeScript check (`react-router typegen && tsc`)
+- `yarn typecheck` — validates translations, then route type generation + TypeScript check
+- `yarn i18n` — validates the translation catalogs and regenerates their types
 
 ## Architecture
 
@@ -54,6 +55,15 @@ app/
 3. **Calculators** (`utils/taxCalculator/`): one per entity type — `normiraniSp.ts`, `sp.ts`, `doo.ts`, `dooMinimalnaPlaca.ts`, `dooNajvecjaPlaca.ts`, `dooPoljubnaPlaca.ts`
 4. **Shared tax logic**: `prispevki.ts` (zavarovalna osnova, contribution rates), `dohodnina.ts` (progressive brackets, tax relief)
 5. **Mode registry** (`taxModes.ts`): maps each entity type to its calculator, color, and display name — used by the graph and comparison views
+
+### Translations (i18n)
+
+UI text lives in gettext catalogs, never inline: `app/i18n/locales/sl.po` (Slovenian, at `/`) and `en.po` (English, under `/en`). msgid is a stable key; msgstr uses ICU syntax (`{name}`, `{count, plural, …}`, `<tag>…</tag>`). Common terms (`term.*`) and form names (`mode.*`) are shared; reuse them.
+
+- In components: `const { t, fmt, href } = useI18n()` from `~/i18n/react`; `<T id=… values=… tags=…/>` for rich text. Format amounts with `fmt.eur` / `fmt.cents` / `fmt.share` / `fmt.rate`, never hardcode `€` or `%`. In helpers outside components, pass the `I18n` object along. `~/utils/numberFormat` and `formatCurrency` are Slovenian-only, for the articles and the shares and ETF page.
+- Add every key to **both** .po files, then run `yarn i18n` (or keep `yarn dev` running) to validate and regenerate `app/i18n/messages.generated.ts`, which types `t()`. Slovenian plurals need `one`, `two`, `few` and `other`. Write "s. p.", "d. o. o." and "50 %" with plain spaces; the compiler makes them non-breaking in Slovenian.
+- Write each language natively for its own readers. Restructure, split or cut freely rather than translating word for word. English uses lowercase "s.p." and "d.o.o."
+- Localized pages and their paths are in `app/i18n/config.ts`; `app/routes.ts` registers the `/en` routes from it. Articles (`/izplacilo/*`) and `/davek-na-delnice-in-etf` are Slovenian-only.
 
 ### Blog Posts
 

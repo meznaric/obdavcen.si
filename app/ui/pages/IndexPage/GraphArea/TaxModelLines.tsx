@@ -1,7 +1,7 @@
 import { LinePath } from "@visx/shape";
 import { curveMonotoneX } from "@visx/curve";
 import { Group } from "@visx/group";
-import { taxModesByShortName } from "~/utils/taxModes";
+import { allTaxModes } from "~/utils/taxModes";
 import type { PositionScale } from "@visx/shape";
 
 interface TaxModelLinesProps {
@@ -43,7 +43,7 @@ export function TaxModelLines({
             data={data}
             x={(d) => xScale(d.revenue) || 0}
             y={(d) => yScaleRate(d.effectiveTaxRate) || 0}
-            stroke={taxModesByShortName[model].color}
+            stroke={allTaxModes[model].color}
             strokeWidth={1.5}
             curve={curveMonotoneX}
           />

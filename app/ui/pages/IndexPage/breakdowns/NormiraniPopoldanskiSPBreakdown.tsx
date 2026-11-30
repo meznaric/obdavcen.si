@@ -1,16 +1,16 @@
 import { BankIcon, CapStraightIcon } from "hugeicons-react";
 import type { IncomeTaxBrackets } from "~/constants/types";
+import type { I18n } from "~/i18n/i18n";
+import { useI18n } from "~/i18n/react";
 import {
   TreeBreakdown,
   type TreeItem,
 } from "~/ui/common/TreeBreakdown/TreeBreakdown";
 import izracunDohodnine from "~/utils/dohodnina";
-import { evri, stopnja } from "~/utils/numberFormat";
 import { getNormiraniPopoldanskiSPData } from "~/utils/taxCalculator/normiraniPopoldanskiSp";
 import {
   davkiInPrispevkiItem,
   getPopoldanskiPrispevkiTreeItem,
-  kakoGaDobis,
   ostaneTiRacunItem,
   razrediItems,
   stroskiItems,
@@ -18,18 +18,26 @@ import {
 import type { BreakdownProps } from "./types";
 
 // »Do 12.500 € prihodkov« / »Nad 30.000 € prihodkov« za vsak pas
-function getPasLabel(pasovi: IncomeTaxBrackets, index: number) {
+function getPasLabel(
+  { t, fmt }: I18n,
+  pasovi: IncomeTaxBrackets,
+  index: number
+) {
   const { maxNumber } = pasovi[index];
   if (maxNumber) {
-    return `Do ${evri(maxNumber)} prihodkov`;
+    return t("breakdown.band.upTo", { amount: fmt.eur(maxNumber) });
   }
-  return `Nad ${evri(pasovi[index - 1]?.maxNumber ?? 0)} prihodkov`;
+  return t("breakdown.band.over", {
+    amount: fmt.eur(pasovi[index - 1]?.maxNumber ?? 0),
+  });
 }
 
 export function NormiraniPopoldanskiSPBreakdown({
   currentSettings,
   sharedInputs,
 }: BreakdownProps) {
+  const i18n = useI18n();
+  const { t, fmt } = i18n;
   const { normiranPopoldanskiOdhodki, normiranPopoldanskiTaxBrackets } =
     currentSettings;
   const {
@@ -44,51 +52,48 @@ export function NormiraniPopoldanskiSPBreakdown({
   const prihodki = sharedInputs.revenue;
 
   const treeData: TreeItem[] = [
-    davkiInPrispevkiItem(totalTax, prihodki, [
+    davkiInPrispevkiItem(i18n, totalTax, prihodki, [
       {
-        label: "Dohodnina",
-        tooltip: "Dokončen davek, plača nanj ne vpliva",
-        value: evri(normiraniTax),
+        label: t("term.incomeTax"),
+        tooltip: t("breakdown.incomeTax.final"),
+        value: fmt.eur(normiraniTax),
         icon: <BankIcon className="size-5" />,
         color: "red",
         children: [
           {
-            label: "Davčna osnova",
-            value: evri(taxBase),
+            label: t("term.taxBase"),
+            value: fmt.eur(taxBase),
             icon: <CapStraightIcon className="size-5" />,
             color: "gray",
-            description: "Prihodki − normirani odhodki",
+            description: t("breakdown.taxBase.deemed"),
             children: [
               {
-                label: "Normirani odhodki",
-                value: evri(normiraniOdhodki),
+                label: t("term.deemedExpenses"),
+                value: fmt.eur(normiraniOdhodki),
                 color: "blue",
                 children: normiranPopoldanskiOdhodki.map((pas, index) => ({
-                  label: getPasLabel(normiranPopoldanskiOdhodki, index),
-                  value: stopnja(pas.percentage),
+                  label: getPasLabel(i18n, normiranPopoldanskiOdhodki, index),
+                  value: fmt.rate(pas.percentage),
                   color: "gray" as const,
                 })),
               },
             ],
           },
-          ...razrediItems(bracket),
+          ...razrediItems(i18n, bracket),
         ],
       },
-      getPopoldanskiPrispevkiTreeItem(prispevki),
+      getPopoldanskiPrispevkiTreeItem(i18n, prispevki),
     ]),
-    ...stroskiItems(
-      sharedInputs,
-      "Ne znižajo davkov – namesto njih se priznajo normirani odhodki"
-    ),
-    ostaneTiRacunItem({
+    ...stroskiItems(i18n, sharedInputs, t("breakdown.expenses.deemedInstead")),
+    ostaneTiRacunItem(i18n, {
       ostane: cistiPrihodki,
       prihodki,
-      prihodkiLabel: "Prihodki s.\u00a0p.",
-      kakoGaDobis: kakoGaDobis.popoldanskiSp,
+      prihodkiLabel: t("breakdown.spRevenue"),
+      kakoGaDobis: t("breakdown.payout.sideSp"),
       stroski: sharedInputs.expenses,
       odbitki: [
-        { label: "Prispevki (pavšal)", znesek: prispevki.skupaj },
-        { label: "Dohodnina", znesek: normiraniTax },
+        { label: t("breakdown.flatContributions"), znesek: prispevki.skupaj },
+        { label: t("term.incomeTax"), znesek: normiraniTax },
       ],
     }),
   ];

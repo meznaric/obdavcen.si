@@ -41,7 +41,7 @@ export function useChartData(
           d[i] = [];
         }
         d[i].push({
-          taxModel: mode.shortName,
+          taxModel: modeId,
           effectiveTaxRate: data.effectiveTaxRate,
           // Dejanski stroški (pri normiranem s. p. kalkulator vrne delež
           // normiranih odhodkov, ki pa niso strošek, ki bi ga plačal)

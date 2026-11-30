@@ -1,5 +1,5 @@
 import type { SharedInputs, YearSettings } from "~/constants/types";
-import { evri, stopnja } from "./numberFormat";
+import type { I18n } from "~/i18n/i18n";
 import { getDelodajalecRate } from "./prispevki";
 
 /*
@@ -49,23 +49,28 @@ export function getNotes(
   modeId: string,
   rezultat: Rezultat,
   sharedInputs: SharedInputs,
-  settings: YearSettings
+  settings: YearSettings,
+  { t, fmt }: I18n
 ): Note[] {
   const notes: Note[] = [];
   const { revenue, expenses } = sharedInputs;
 
   if (modeId === "NormiraniSP") {
     if (revenue > settings.normiranMaxRevenue) {
+      const limit = fmt.eur(settings.normiranMaxRevenue);
       notes.push({
         level: "izkljuceno",
-        kratko: `Nad mejo ${evri(settings.normiranMaxRevenue)}`,
-        besedilo: `Normirani s. p. lahko imaš le do ${evri(settings.normiranMaxRevenue)} prihodkov.`,
+        kratko: t("note.overLimit.short", { limit }),
+        besedilo: t("note.normirani.overLimit", { limit }),
       });
     }
     if (rezultat.expenses !== undefined && expenses > rezultat.expenses) {
       notes.push({
         level: "namig",
-        besedilo: `Tvoji stroški (${evri(expenses)}) so višji od normiranih odhodkov (${evri(rezultat.expenses)}). Normiranec dejanskih stroškov ne uveljavlja, zato je s. p. lahko ugodnejši.`,
+        besedilo: t("note.normirani.expensesHigher", {
+          expenses: fmt.eur(expenses),
+          deemed: fmt.eur(rezultat.expenses),
+        }),
       });
     }
   }
@@ -76,13 +81,15 @@ export function getNotes(
       znizanje === "brez"
         ? {
             level: "namig",
-            besedilo:
-              "Če s. p. odpiraš prvič, plačaš prvo leto 50 % nižje prispevke za PIZ, drugo leto pa 30 % nižje.",
+            besedilo: t("note.sp.firstYear"),
             akcija: "prvoLetoSP",
           }
         : {
             level: "namig",
-            besedilo: `Upoštevani so znižani prispevki za PIZ v ${znizanje === "prvo" ? "prvem letu (50\u00a0% nižji)" : "drugem letu (30\u00a0% nižji)"}.`,
+            besedilo:
+              znizanje === "prvo"
+                ? t("note.sp.reducedFirst")
+                : t("note.sp.reducedSecond"),
             akcija: "brezZnizanjaSP",
           }
     );
@@ -95,15 +102,15 @@ export function getNotes(
         modeId === "DOOPoljubnaPlaca"
           ? {
               level: "opozorilo",
-              kratko: "Posluje z izgubo",
-              besedilo: `Pri izbrani plači ima d. o. o. ${evri(izguba)} izgube, ki jo pokriješ sam.`,
-              povzetek: "pri izbrani plači posluje z izgubo",
+              kratko: t("note.loss.short"),
+              besedilo: t("note.doo.lossAtSalary", { loss: fmt.eur(izguba) }),
+              povzetek: t("note.doo.lossAtSalary.summary"),
             }
           : {
               level: "opozorilo",
-              kratko: "Ne pokrije minimalne plače",
-              besedilo: `Pri teh prihodkih d. o. o. ne zmore izplačati minimalne plače s prispevki in povračili, zato ima ${evri(izguba)} izgube, ki jo pokriješ sam.`,
-              povzetek: "pri teh prihodkih ne pokrije minimalne plače",
+              kratko: t("note.doo.belowMinimum.short"),
+              besedilo: t("note.doo.belowMinimum", { loss: fmt.eur(izguba) }),
+              povzetek: t("note.doo.belowMinimum.summary"),
             }
       );
     }
@@ -116,9 +123,11 @@ export function getNotes(
     ) {
       notes.push({
         level: "opozorilo",
-        kratko: "Pod minimalno plačo",
-        besedilo: `Zaposleni za polni delovni čas mora prejeti vsaj minimalno plačo, to je ${evri(letnaMinimalnaPlaca)} bruto na leto.`,
-        povzetek: "je izbrana plača nižja od minimalne",
+        kratko: t("note.belowMinimumWage.short"),
+        besedilo: t("note.doo.salaryBelowMinimum", {
+          amount: fmt.eur(letnaMinimalnaPlaca),
+        }),
+        povzetek: t("note.doo.salaryBelowMinimum.summary"),
       });
     }
   }
@@ -131,14 +140,18 @@ export function getNotes(
       manjka >= 1
         ? {
             level: "izkljuceno",
-            kratko: "Pod minimalno plačo",
-            besedilo: `Zaposleni za polni delovni čas mora prejeti vsaj minimalno plačo. S prispevki, regresom, božičnico in povračili delodajalca stane okoli ${evri(revenue + manjka)} na leto.`,
+            kratko: t("note.belowMinimumWage.short"),
+            besedilo: t("note.slovenianEmployer.belowMinimum", {
+              cost: fmt.eur(revenue + manjka),
+            }),
           }
         : {
             level: "pogoj",
-            kratko: "Le ob zaposlitvi v slovenskem podjetju",
-            besedilo: `Velja, če te zaposli slovensko podjetje. Če imaš ponudbo z bruto plačo, k njej prištej še prispevke delodajalca (${stopnja(getDelodajalecRate(settings))}), regres, božičnico in malico.`,
-            povzetek: "velja le, če te zaposli slovensko podjetje",
+            kratko: t("note.slovenianEmployer.short"),
+            besedilo: t("note.slovenianEmployer", {
+              rate: fmt.rate(getDelodajalecRate(settings)),
+            }),
+            povzetek: t("note.slovenianEmployer.summary"),
           }
     );
   }
@@ -146,20 +159,18 @@ export function getNotes(
   if (modeId === "PodjemnaPogodba") {
     notes.push({
       level: "opozorilo",
-      kratko: "Le za občasno delo",
-      besedilo:
-        "Primerna je le za občasno delo. Če stalno delaš za istega naročnika, gre lahko za prikrito delovno razmerje.",
-      povzetek: "je primerna le za občasno delo",
+      kratko: t("note.contract.short"),
+      besedilo: t("note.contract"),
+      povzetek: t("note.contract.summary"),
     });
   }
 
   if (modeId === "TujiDelodajalec") {
     notes.push({
       level: "pogoj",
-      kratko: "Le ob zaposlitvi v tujem podjetju",
-      besedilo:
-        "Velja, če te tuje podjetje zaposli s pogodbo o zaposlitvi in v Sloveniji nima poslovne enote. Če izdajaš račune, ta oblika ni mogoča.",
-      povzetek: "velja le, če te zaposli tuje podjetje",
+      kratko: t("note.foreignEmployer.short"),
+      besedilo: t("note.foreignEmployer"),
+      povzetek: t("note.foreignEmployer.summary"),
     });
   }
 
@@ -167,19 +178,22 @@ export function getNotes(
     modeId === "NormiraniPopoldanskiSP" &&
     revenue > settings.normiranPopoldanskiMaxRevenue
   ) {
+    const limit = fmt.eur(settings.normiranPopoldanskiMaxRevenue);
     notes.push({
       level: "izkljuceno",
-      kratko: `Nad mejo ${evri(settings.normiranPopoldanskiMaxRevenue)}`,
-      besedilo: `Normirani popoldanski s. p. lahko imaš le do ${evri(settings.normiranPopoldanskiMaxRevenue)} prihodkov.`,
+      kratko: t("note.overLimit.short", { limit }),
+      besedilo: t("note.normiraniPopoldanski.overLimit", { limit }),
     });
   }
 
   if (modeId === "DOOObZaposlitvi" && (rezultat.dobicek ?? 0) < 0) {
     notes.push({
       level: "opozorilo",
-      kratko: "Posluje z izgubo",
-      besedilo: `Stroški so višji od prihodkov, zato ima d. o. o. ${evri(-(rezultat.dobicek ?? 0))} izgube.`,
-      povzetek: "posluje z izgubo",
+      kratko: t("note.loss.short"),
+      besedilo: t("note.dooAlongsideJob.loss", {
+        loss: fmt.eur(-(rezultat.dobicek ?? 0)),
+      }),
+      povzetek: t("note.dooAlongsideJob.loss.summary"),
     });
   }
 
@@ -198,18 +212,26 @@ const OBLIKE_OB_ZAPOSLITVI = [
   "DOOObZaposlitvi",
 ];
 
-const zakajBrezZaposlitve: Record<string, string> = {
-  SP: "Če si zaposlen za polni delovni čas, je tvoj s.\u00a0p. popoldanski: zavarovan si iz zaposlitve in plačaš le pavšalne prispevke. Izračun najdeš v vrstici »Popoldanski s.\u00a0p.«.",
-  NormiraniSP:
-    "Če si zaposlen za polni delovni čas, je tvoj s.\u00a0p. popoldanski: zavarovan si iz zaposlitve in plačaš le pavšalne prispevke. Izračun najdeš v vrstici »Normirani popoldanski s.\u00a0p.«.",
-  DOO: "Ob redni zaposlitvi primerjamo d.\u00a0o.\u00a0o., iz katerega ne prejemaš plače. Izračun najdeš v vrstici »D.\u00a0o.\u00a0o. ob zaposlitvi«.",
-  TujiDelodajalec:
-    "Izračun velja, če je zaposlitev pri tujem podjetju tvoja edina zaposlitev.",
-  SlovenskiDelodajalec:
-    "Izračun velja, če je zaposlitev v slovenskem podjetju tvoja edina zaposlitev.",
-  PodjemnaPogodba:
-    "Izračun velja, če nimaš druge zaposlitve: vključuje samoplačniško zdravstveno zavarovanje, dohodnina pa se ne računa skupaj s plačo.",
-};
+// Zakaj oblika ob redni zaposlitvi ne pride v poštev; oblike z različico ob
+// zaposlitvi napotijo na njeno vrstico
+function zakajBrezZaposlitve(skupina: string, { t }: I18n) {
+  switch (skupina) {
+    case "SP":
+      return t("note.withoutJob.sp", { row: t("mode.PopoldanskiSP") });
+    case "NormiraniSP":
+      return t("note.withoutJob.sp", { row: t("mode.NormiraniPopoldanskiSP") });
+    case "DOO":
+      return t("note.withoutJob.doo", { row: t("mode.DOOObZaposlitvi") });
+    case "TujiDelodajalec":
+      return t("note.withoutJob.foreignEmployer");
+    case "SlovenskiDelodajalec":
+      return t("note.withoutJob.slovenianEmployer");
+    case "PodjemnaPogodba":
+      return t("note.withoutJob.contract");
+    default:
+      return t("note.withoutJob.other");
+  }
+}
 
 /*
   Ali oblika pride v poštev glede na odgovor »Že imaš redno zaposlitev?«.
@@ -219,26 +241,27 @@ const zakajBrezZaposlitve: Record<string, string> = {
 */
 export function getPogojZaposlitve(
   modeId: string,
-  { imaZaposlitev, imaPlaco }: { imaZaposlitev: boolean; imaPlaco: boolean }
+  { imaZaposlitev, imaPlaco }: { imaZaposlitev: boolean; imaPlaco: boolean },
+  i18n: I18n
 ): Note | undefined {
+  const { t } = i18n;
   const obZaposlitvi = OBLIKE_OB_ZAPOSLITVI.includes(modeId);
   if (obZaposlitvi && !imaZaposlitev) {
     return {
       level: "izkljuceno",
-      kratko: "Le ob redni zaposlitvi",
+      kratko: t("note.needsJob.short"),
       besedilo:
         modeId === "DOOObZaposlitvi"
-          ? "Ta izračun velja, če si redno zaposlen drugje in iz d.\u00a0o.\u00a0o. ne prejemaš plače."
-          : "Popoldanski s.\u00a0p. lahko odpreš, če si zaposlen za polni delovni čas. Za izračun potrebujemo tvojo plačo iz zaposlitve.",
+          ? t("note.needsJob.doo")
+          : t("note.needsJob.sp"),
       akcija: "imamZaposlitev",
     };
   }
   if (obZaposlitvi && !imaPlaco) {
     return {
       level: "izkljuceno",
-      kratko: "Vnesi plačo iz zaposlitve",
-      besedilo:
-        "Za izračun potrebujemo tvojo letno bruto plačo iz zaposlitve.",
+      kratko: t("note.needsSalary.short"),
+      besedilo: t("note.needsSalary"),
       akcija: "vnesiPlaco",
     };
   }
@@ -246,8 +269,8 @@ export function getPogojZaposlitve(
     const skupina = DOO_STRATEGIJE.includes(modeId) ? "DOO" : modeId;
     return {
       level: "izkljuceno",
-      kratko: "Velja brez redne zaposlitve",
-      besedilo: zakajBrezZaposlitve[skupina] ?? "Izračun velja brez redne zaposlitve.",
+      kratko: t("note.withoutJob.short"),
+      besedilo: zakajBrezZaposlitve(skupina, i18n),
       akcija: "brezZaposlitve",
     };
   }

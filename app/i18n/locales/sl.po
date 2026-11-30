@@ -1,0 +1,1249 @@
+# Slovenska besedila spletne strani obdavcen.si.
+#
+# msgid je stalen ključ, msgstr je besedilo v sintaksi ICU: {ime} za vrednost,
+# {count, plural, one {…} two {…} few {…} other {…}} za množino in
+# <oznaka>…</oznaka> za oblikovan del besedila. Ključi morajo biti enaki kot v
+# en.po. Po spremembi zaženi `yarn i18n` (ali pusti teči `yarn dev`).
+#
+# Presledki v »s. p.«, »d. o. o.« in med številom in enoto (50 %) se ob gradnji
+# samodejno spremenijo v nedeljive.
+msgid ""
+msgstr ""
+"Language: sl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+# == meta ==
+
+msgid "meta.imageAlt"
+msgstr "obdavcen.si – primerjava davkov in prispevkov za normirani s. p., s. p. in d. o. o."
+
+msgid "meta.home.title"
+msgstr "Kalkulator davkov 2026: normirani s. p., s. p. ali d. o. o.?"
+
+msgid "meta.home.description"
+msgstr "Primerjaj davke in prispevke za normirani s. p., s. p. in d. o. o. v letu 2026. Vnesi letne prihodke in stroške ter poglej, pri kateri obliki ti ostane največ."
+
+msgid "meta.home.keywords"
+msgstr "kalkulator davkov, normirani sp, sp prispevki, doo dividende, izračun plače, dohodnina 2026, davki za freelancerje"
+
+# == nav ==
+
+msgid "nav.compare"
+msgstr "Primerjava"
+
+msgid "nav.news"
+msgstr "Novosti 2026"
+
+msgid "nav.investing"
+msgstr "Delnice in ETF"
+
+msgid "nav.inSlovenian"
+msgstr "v slovenščini"
+
+# == error ==
+
+msgid "error.title"
+msgstr "Napaka | obdavcen.si"
+
+msgid "error.heading"
+msgstr "Prišlo je do napake"
+
+msgid "error.body"
+msgstr "Poskusi znova čez nekaj trenutkov."
+
+msgid "error.notFound.title"
+msgstr "Stran ne obstaja | obdavcen.si"
+
+msgid "error.notFound.heading"
+msgstr "Ta stran ne obstaja"
+
+msgid "error.notFound.body"
+msgstr "Povezava je morda napačna ali pa je bila stran odstranjena."
+
+msgid "error.backToCalculator"
+msgstr "Nazaj na kalkulator"
+
+# == mode ==
+# Imena oblik so enaka v primerjavi, grafu in opisih.
+
+msgid "mode.SP"
+msgstr "S. p."
+
+msgid "mode.SP.about"
+msgstr "Dohodnino in prispevke plačaš od dobička."
+
+msgid "mode.NormiraniSP"
+msgstr "Normirani s. p."
+
+msgid "mode.NormiraniSP.about"
+msgstr "Del prihodkov se prizna kot normirani odhodki, stroškov ne dokazuješ."
+
+msgid "mode.DOO"
+msgstr "D. o. o."
+
+msgid "mode.DOONajvecjaPlaca"
+msgstr "D. o. o. – največja plača"
+
+msgid "mode.DOONajvecjaPlaca.strategy"
+msgstr "Največja plača"
+
+msgid "mode.DOONajvecjaPlaca.about"
+msgstr "Ves dobiček izplačaš kot plačo, brez dividend."
+
+msgid "mode.DOOMinimalnaPlaca"
+msgstr "D. o. o. – največ dividend"
+
+msgid "mode.DOOMinimalnaPlaca.strategy"
+msgstr "Največ dividend"
+
+msgid "mode.DOOMinimalnaPlaca.about"
+msgstr "Minimalna plača, preostanek dobička kot dividende."
+
+msgid "mode.DOOPoljubnaPlaca"
+msgstr "D. o. o. – plača po izbiri"
+
+msgid "mode.DOOPoljubnaPlaca.strategy"
+msgstr "Plača po izbiri"
+
+msgid "mode.DOOPoljubnaPlaca.about"
+msgstr "Plačo izbereš sam, preostanek dobička izplačaš kot dividende."
+
+msgid "mode.TujiDelodajalec"
+msgstr "Zaposlitev pri tujem delodajalcu"
+
+msgid "mode.TujiDelodajalec.about"
+msgstr "Prispevke in dohodnino od plače plačaš sam."
+
+msgid "mode.SlovenskiDelodajalec"
+msgstr "Zaposlitev v slovenskem podjetju"
+
+msgid "mode.SlovenskiDelodajalec.about"
+msgstr "Prihodki so ves strošek delodajalca zate: plača s prispevki, regres, božičnica in povračila."
+
+msgid "mode.PodjemnaPogodba"
+msgstr "Podjemna ali avtorska pogodba"
+
+msgid "mode.PodjemnaPogodba.about"
+msgstr "Pogodba za posamezno delo, brez odprtja dejavnosti."
+
+msgid "mode.PopoldanskiSP"
+msgstr "Popoldanski s. p."
+
+msgid "mode.PopoldanskiSP.about"
+msgstr "Pavšalni prispevki, dobiček se obdavči skupaj s plačo."
+
+msgid "mode.NormiraniPopoldanskiSP"
+msgstr "Normirani popoldanski s. p."
+
+msgid "mode.NormiraniPopoldanskiSP.about"
+msgstr "Pavšalni prispevki in dokončen davek, plača nanj ne vpliva."
+
+msgid "mode.DOOObZaposlitvi"
+msgstr "D. o. o. ob zaposlitvi"
+
+msgid "mode.DOOObZaposlitvi.about"
+msgstr "Brez plače, ves dobiček izplačaš kot dividende."
+
+# == term ==
+# Izrazi, ki se ponavljajo v primerjavi, izračunih, nastavitvah in novostih.
+
+msgid "term.revenue"
+msgstr "Prihodki"
+
+msgid "term.expenses"
+msgstr "Stroški"
+
+msgid "term.youKeep"
+msgstr "Ostane ti"
+
+msgid "term.taxesAndContributions"
+msgstr "Davki in prispevki"
+
+msgid "term.incomeTax"
+msgstr "Dohodnina"
+
+msgid "term.contributions"
+msgstr "Prispevki"
+
+msgid "term.taxBase"
+msgstr "Davčna osnova"
+
+msgid "term.corporateTax"
+msgstr "Davek od dohodkov pravnih oseb"
+
+msgid "term.dividendTax"
+msgstr "Davek od dividend"
+
+msgid "term.dividends"
+msgstr "Dividende"
+
+msgid "term.generalRelief"
+msgstr "Splošna olajšava"
+
+msgid "term.dependantsRelief"
+msgstr "Olajšava za vzdrževane družinske člane"
+
+msgid "term.pension"
+msgstr "PIZ"
+
+msgid "term.health"
+msgstr "Zdravstveno zavarovanje"
+
+msgid "term.parental"
+msgstr "Starševsko varstvo"
+
+msgid "term.unemployment"
+msgstr "Zaposlovanje"
+
+msgid "term.injury"
+msgstr "Poškodbe pri delu"
+
+msgid "term.longTermCare"
+msgstr "Dolgotrajna oskrba"
+
+msgid "term.ozp"
+msgstr "Obvezni zdravstveni prispevek (OZP)"
+
+msgid "term.insuranceBase"
+msgstr "Zavarovalna osnova"
+
+msgid "term.deemedExpenses"
+msgstr "Normirani odhodki"
+
+msgid "term.marginalRate"
+msgstr "Mejna stopnja"
+
+msgid "term.gross1"
+msgstr "Bruto plača I"
+
+msgid "term.gross2"
+msgstr "Bruto plača II"
+
+msgid "term.netSalary"
+msgstr "Neto plača"
+
+msgid "term.meal"
+msgstr "Malica"
+
+msgid "term.commute"
+msgstr "Prevoz na delo"
+
+msgid "term.holidayAllowance"
+msgstr "Regres"
+
+msgid "term.christmasBonus"
+msgstr "Božičnica"
+
+msgid "term.performanceBonus"
+msgstr "Nagrada za poslovno uspešnost"
+
+msgid "term.pdpz"
+msgstr "Dodatno pokojninsko zavarovanje"
+
+msgid "term.minimumWage"
+msgstr "Minimalna plača"
+
+msgid "term.perMonth"
+msgstr "{amount} na mesec"
+
+# == home ==
+
+msgid "home.note.lowRevenue"
+msgstr "Pri prihodkih pod {threshold} izračun predpostavlja, da si vse leto zavarovan oziroma zaposlen za polni delovni čas. Ne upošteva krajšega delovnega časa, začetka poslovanja med letom, zdravstvenega zavarovanja, ki ga plača občina, in znižanja najnižje osnove za prispevke s. p. po ZIURS, ki še ne velja."
+
+msgid "home.title"
+msgstr "Normirani s. p., s. p. ali d. o. o.?"
+
+msgid "home.lead"
+msgstr "Vnesi svoje letne prihodke in poglej, pri kateri obliki ti po plačilu davkov in prispevkov za leto {year} ostane največ."
+
+msgid "home.audience"
+msgstr "Namenjeno predvsem tistim, ki delajo na daljavo za tuje naročnike ali delodajalce."
+
+msgid "home.chart.title"
+msgstr "Pri katerih prihodkih se splača katera oblika?"
+
+msgid "home.chart.caption"
+msgstr "Graf velja za primer, ko nimaš redne zaposlitve."
+
+msgid "home.chart.onlyBest"
+msgstr "Pokaži samo najugodnejšo obliko"
+
+msgid "home.assumptions.title"
+msgstr "Kaj upoštevamo"
+
+msgid "home.note.beta"
+msgstr "To je začetna različica, ki lahko vsebuje napake ali netočnosti, zato priporočamo previdnost pri uporabi informacij."
+
+msgid "home.note.accounting"
+msgstr "Stroški računovodstva niso všteti – vpiši jih med stroške (pri d. o. o. so običajno višji)."
+
+msgid "home.assumption.audience"
+msgstr "Izračuni so namenjeni freelancerjem, ki v glavnem delajo za tuja podjetja in sklepajo letne pogodbe"
+
+msgid "home.assumption.informative"
+msgstr "Vsi izračuni so informativne narave; za točne informacije glede na tvoje okoliščine priporočamo posvet pri strokovnjaku"
+
+msgid "home.assumption.year"
+msgstr "Izračun upošteva predpise <em>za davčno leto 2026</em>, vključno z ZPZR-A iz marca 2026, ne pa tudi zakona ZIURS (referendum 6. 12. 2026)"
+
+msgid "home.assumption.doo"
+msgstr "Izračun d. o. o. predpostavlja, da si v svoji družbi zaposlen, in upošteva <em>regres, božičnico in nagrado za poslovno uspešnost</em> (to lahko spremeniš v nastavitvah)"
+
+# == inputs ==
+
+msgid "inputs.settingsChanged"
+msgstr "Spremenjene nastavitve"
+
+msgid "inputs.salary.belowMinimum"
+msgstr "Za polni delovni čas je letna bruto plača najmanj {amount} (12 minimalnih plač)."
+
+msgid "inputs.salary.perMonth"
+msgstr "{amount} bruto na mesec"
+
+msgid "inputs.employment.question"
+msgstr "Že imaš redno zaposlitev?"
+
+msgid "inputs.employment.no"
+msgstr "Ne, to bo moj edini dohodek"
+
+msgid "inputs.employment.yes"
+msgstr "Da, to bo dodaten dohodek"
+
+msgid "inputs.moreSettings"
+msgstr "Več nastavitev"
+
+msgid "inputs.moreSettingsWithTopics"
+msgstr "Več nastavitev (olajšave, prvo leto s. p., d. o. o.)"
+
+msgid "inputs.dialog.title"
+msgstr "Dodatne nastavitve"
+
+msgid "inputs.dialog.close"
+msgstr "Zapri"
+
+msgid "inputs.salary.labelShort"
+msgstr "Bruto plača"
+
+msgid "inputs.salary.label"
+msgstr "Letna bruto plača iz zaposlitve"
+
+msgid "inputs.salary.placeholder"
+msgstr "npr. {amount}"
+
+msgid "inputs.salary.compared"
+msgstr "Primerjamo popoldanski s. p., normirani popoldanski s. p. in d. o. o. ob zaposlitvi."
+
+msgid "inputs.revenue.label"
+msgstr "Letni prihodki"
+
+msgid "inputs.revenue.hint"
+msgstr "Kar boš na leto zaračunal, brez DDV. Pri zaposlitvi vpiši, koliko te na leto stane delodajalec: pri tujem bruto plačo, pri slovenskem tudi njegove prispevke, regres in povračila."
+
+msgid "inputs.revenue.hintEmployed"
+msgstr "Prihodki iz dejavnosti poleg plače, brez DDV."
+
+msgid "inputs.expenses.label"
+msgstr "Letni stroški"
+
+msgid "inputs.expenses.hint"
+msgstr "Poslovni stroški, npr. oprema, programi in računovodstvo. Pri s. p. (razen normiranega) in d. o. o. znižajo davke, pri drugih oblikah jih plačaš iz tega, kar ti ostane."
+
+msgid "inputs.increase"
+msgstr "Povečaj za {amount}"
+
+msgid "inputs.decrease"
+msgstr "Zmanjšaj za {amount}"
+
+# == settings ==
+
+msgid "settings.tab.reliefs"
+msgstr "Olajšave"
+
+msgid "settings.tab.sp"
+msgstr "S. p."
+
+msgid "settings.tab.advanced"
+msgstr "Napredno"
+
+msgid "settings.sp.reduced.legend"
+msgstr "Znižani prispevki za nov s. p."
+
+msgid "settings.sp.reduced.none"
+msgstr "Brez znižanja"
+
+msgid "settings.sp.reduced.first"
+msgstr "Prvo leto – prispevki za PIZ 50 % nižji"
+
+msgid "settings.sp.reduced.firstHint"
+msgstr "Prvih 12 mesecev po prvem vpisu v register"
+
+msgid "settings.sp.reduced.second"
+msgstr "Drugo leto – prispevki za PIZ 30 % nižji"
+
+msgid "settings.sp.reduced.secondHint"
+msgstr "Od 13. do 24. meseca poslovanja"
+
+msgid "settings.sp.lastYear.label"
+msgstr "Lanski prispevki (s. p. in normirani s. p.)"
+
+msgid "settings.sp.lastYear.placeholder"
+msgstr "Oceni samodejno"
+
+msgid "settings.sp.lastYear.minimum"
+msgstr "Najnižji prispevki"
+
+msgid "settings.sp.lastYear.normirani"
+msgstr "Normirani s. p. z enakimi prihodki"
+
+msgid "settings.sp.lastYear.sp"
+msgstr "S. p. z enakimi prihodki"
+
+msgid "settings.sp.lastYear.choose"
+msgstr "Izberi"
+
+msgid "settings.sp.lastYear.hint"
+msgstr "Prispevki so odvisni od dobička in lanskih prispevkov. Če lanskih prispevkov ne vpišeš, jih ocenimo, kot da si imel lani enake prihodke."
+
+msgid "settings.doo.director.label"
+msgstr "Poslovodja brez pogodbe o zaposlitvi"
+
+msgid "settings.doo.director.hint"
+msgstr "Velja, če kot poslovodja nimaš pogodbe o zaposlitvi v svoji družbi in nisi zavarovan na drugi podlagi (zavarovalna podlaga 040, 16. člen ZPIZ-2). Najnižja osnova za prispevke je 90 % povprečne plače, najvišja pa 3,5-kratnik povprečne plače. Regres, zimski regres in neobdavčeno plačilo za poslovno uspešnost so pravice delavcev, zato jih v tem primeru ni. Če si v svoji družbi zaposlen, si zavarovan kot delavec (podlaga 001) z najnižjo osnovo 60 % povprečne plače."
+
+msgid "settings.doo.meal.hint"
+msgstr "Povračilo stroškov prehrane med delom: {perDay} na dan × 21 dni × 12 mesecev = {perYear} na leto. Neobdavčeno do zakonske meje."
+
+msgid "settings.doo.commute.hint"
+msgstr "Povračilo stroškov prevoza na delo: {perMonth} na mesec, {perYear} na leto. Neobdavčeno do {perKm} na kilometer oziroma najmanj do {minPerMonth} na mesec."
+
+msgid "settings.doo.commute.amount"
+msgstr "Mesečni znesek prevoza"
+
+msgid "settings.doo.commute.amountHint"
+msgstr "Prilagodi glede na dejansko razdaljo do dela."
+
+msgid "settings.doo.employeesOnly"
+msgstr "Regres, božičnica in nagrada: le za zaposlene s pogodbo o zaposlitvi."
+
+msgid "settings.doo.holiday.label"
+msgstr "Regres za letni dopust"
+
+msgid "settings.doo.holiday.hint"
+msgstr "Neobdavčen do 100 % povprečne plače ({amount})."
+
+msgid "settings.doo.christmas.label"
+msgstr "Božičnica oziroma zimski regres"
+
+msgid "settings.doo.christmas.hintExempt"
+msgstr "Pol minimalne plače ({amount}), brez dohodnine in prispevkov."
+
+msgid "settings.doo.christmas.hintContributions"
+msgstr "Pol minimalne plače ({amount}), brez dohodnine; prispevki se obračunajo."
+
+msgid "settings.doo.bonus.hintShared"
+msgstr "Neobdavčena do {amount} (100 % povprečne plače, zmanjšano za božičnico). Prispevki se obračunajo."
+
+msgid "settings.doo.bonus.hintSeparate"
+msgstr "Neobdavčena do {amount} (100 % povprečne plače). Prispevki se obračunajo."
+
+msgid "settings.doo.bonus.amount"
+msgstr "Znesek nagrade"
+
+msgid "settings.doo.bonus.amountHint"
+msgstr "Neobdavčeno največ {amount}."
+
+msgid "settings.reliefs.children.legend"
+msgstr "Vzdrževani otroci"
+
+msgid "settings.reliefs.children.hint"
+msgstr "Posebna olajšava zniža davčno osnovo za dohodnino. Velja za s. p. in za plačo v d. o. o., ne pa za normirani s. p."
+
+msgid "settings.reliefs.children.amount"
+msgstr "Olajšava: {amount} na leto"
+
+msgid "settings.reliefs.partner.label"
+msgstr "Vzdrževani zakonec ali partner"
+
+msgid "settings.reliefs.partner.hint"
+msgstr "Olajšava za vzdrževanega družinskega člana: {amount} na leto. Pogoj: zakonec ali partner nima lastnih dohodkov oziroma so ti pod zakonsko mejo."
+
+msgid "settings.reliefs.total"
+msgstr "Skupna olajšava za vzdrževane družinske člane: <b>{amount} na leto</b>"
+
+msgid "settings.reliefs.pdpz.label"
+msgstr "Dodatno pokojninsko zavarovanje (PDPZ)"
+
+msgid "settings.reliefs.pdpz.hint"
+msgstr "Prostovoljno dodatno pokojninsko zavarovanje. Pri s. p. zniža davčno osnovo, pri d. o. o. premijo plača družba. Največ 24 % obveznih prispevkov za PIZ in ne več kot {max} na leto."
+
+msgid "settings.reliefs.pdpz.amount"
+msgstr "Letni znesek PDPZ"
+
+msgid "settings.reliefs.pdpz.amountHint"
+msgstr "Vpiši svoja vplačila, največ {max} na leto."
+
+msgid "settings.advanced.averageSalary"
+msgstr "Povprečna mesečna plača"
+
+msgid "settings.advanced.averageSalaryHint"
+msgstr "Vpliva na prispevke ter na najnižjo in najvišjo zavarovalno osnovo."
+
+msgid "settings.advanced.minimumWage"
+msgstr "Minimalna mesečna plača"
+
+msgid "settings.advanced.minimumWageHint"
+msgstr "Vpliva na plačo pri »{mode}« in na božičnico."
+
+msgid "settings.source.zpiz"
+msgstr "Vir: ZPIZ-2, 145. člen"
+
+msgid "settings.source.fursDirectors"
+msgstr "Vir: FURS, Plačevanje prispevkov za socialno varnost za zavarovance – družbenike"
+
+msgid "settings.source.fursReimbursements"
+msgstr "Vir: FURS, Povračila stroškov in drugi dohodki iz delovnega razmerja"
+
+msgid "settings.source.fursHoliday"
+msgstr "Vir: FURS, Regres za letni dopust"
+
+msgid "settings.source.fursEmployment"
+msgstr "Vir: FURS, Dohodek iz delovnega razmerja"
+
+msgid "settings.source.fursBonus"
+msgstr "Vir: FURS, Plačilo za poslovno uspešnost"
+
+msgid "settings.source.fursRates"
+msgstr "Vir: FURS, Lestvica za odmero dohodnine za leto 2026"
+
+# == leaderboard ==
+
+msgid "leaderboard.heading"
+msgstr "Primerjava oblik"
+
+msgid "leaderboard.heading.job"
+msgstr "Primerjava oblik ob redni zaposlitvi"
+
+msgid "leaderboard.summary.needsSalary"
+msgstr "Vnesi letno bruto plačo iz zaposlitve, da primerjamo oblike ob zaposlitvi."
+
+msgid "leaderboard.summary.needsRevenue"
+msgstr "Vnesi prihodke, da primerjamo oblike."
+
+# <name> je ime oblike, <amount> znesek
+msgid "leaderboard.summary.best"
+msgstr "Pri {revenue} prihodkov ti največ ostane pri obliki <name>»{best}«</name>: <amount>{yearly}</amount> na leto oziroma <amount>{monthly}</amount> na mesec."
+
+msgid "leaderboard.summary.bestAlongsideJob"
+msgstr "Od {revenue} dodatnih prihodkov ti ob plači največ ostane pri obliki <name>»{best}«</name>: <amount>{yearly}</amount> na leto."
+
+# {caveat} je npr. »je primerna le za občasno delo« (note.*.summary)
+msgid "leaderboard.summary.bestWithCaveat"
+msgstr "Največ ti ostane pri obliki <name>»{best}«</name> ({bestYearly}), vendar {caveat}. Med oblikami brez omejitev ti največ ostane pri obliki <name>»{alternative}«</name>: <amount>{yearly}</amount> na leto."
+
+msgid "leaderboard.info.alongsideJob"
+msgstr "Upoštevani so le davki in prispevki od dodatnih prihodkov, ne pa tudi tisti od plače."
+
+msgid "leaderboard.moreAbout"
+msgstr "Več o obliki"
+
+msgid "leaderboard.why"
+msgstr "{reason} – zakaj?"
+
+msgid "leaderboard.action.firstYearSP"
+msgstr "Upoštevaj prvo leto"
+
+msgid "leaderboard.action.noReductionSP"
+msgstr "Izračunaj brez znižanja"
+
+msgid "leaderboard.action.haveJob"
+msgstr "Imam redno zaposlitev"
+
+msgid "leaderboard.action.enterSalary"
+msgstr "Vnesi plačo"
+
+msgid "leaderboard.action.noJob"
+msgstr "Izračunaj brez zaposlitve"
+
+msgid "leaderboard.bar.loss"
+msgstr "Izguba {amount}"
+
+msgid "leaderboard.bar.label"
+msgstr "Ostane ti {kept} ({keptShare}), davki in prispevki {taxes} ({taxesShare})"
+
+msgid "leaderboard.bar.labelWithExpenses"
+msgstr "Ostane ti {kept} ({keptShare}), davki in prispevki {taxes} ({taxesShare}), stroški {expenses} ({expensesShare})"
+
+msgid "leaderboard.doo.legend"
+msgstr "Kako izplačaš denar iz d. o. o.?"
+
+msgid "leaderboard.doo.youKeep"
+msgstr "Ostane {amount}"
+
+msgid "leaderboard.doo.setSalary"
+msgstr "Plačo vpišeš sam"
+
+msgid "leaderboard.doo.best"
+msgstr "najugodnejša"
+
+msgid "leaderboard.doo.salary"
+msgstr "Bruto plača I na leto"
+
+msgid "leaderboard.doo.salaryMonthly"
+msgstr "{amount} bruto na mesec"
+
+msgid "leaderboard.doo.showBest"
+msgstr "Pokaži najugodnejšo možnost"
+
+# == notes ==
+
+msgid "note.overLimit.short"
+msgstr "Nad mejo {limit}"
+
+msgid "note.normirani.overLimit"
+msgstr "Normirani s. p. lahko imaš le do {limit} prihodkov."
+
+msgid "note.normiraniPopoldanski.overLimit"
+msgstr "Normirani popoldanski s. p. lahko imaš le do {limit} prihodkov."
+
+msgid "note.normirani.expensesHigher"
+msgstr "Tvoji stroški ({expenses}) so višji od normiranih odhodkov ({deemed}). Normiranec dejanskih stroškov ne uveljavlja, zato je s. p. lahko ugodnejši."
+
+msgid "note.sp.firstYear"
+msgstr "Če s. p. odpiraš prvič, plačaš prvo leto 50 % nižje prispevke za PIZ, drugo leto pa 30 % nižje."
+
+msgid "note.sp.reducedFirst"
+msgstr "Upoštevani so znižani prispevki za PIZ v prvem letu (50 % nižji)."
+
+msgid "note.sp.reducedSecond"
+msgstr "Upoštevani so znižani prispevki za PIZ v drugem letu (30 % nižji)."
+
+msgid "note.loss.short"
+msgstr "Posluje z izgubo"
+
+msgid "note.doo.lossAtSalary"
+msgstr "Pri izbrani plači ima d. o. o. {loss} izgube, ki jo pokriješ sam."
+
+msgid "note.doo.lossAtSalary.summary"
+msgstr "pri izbrani plači posluje z izgubo"
+
+msgid "note.doo.belowMinimum.short"
+msgstr "Ne pokrije minimalne plače"
+
+msgid "note.doo.belowMinimum"
+msgstr "Pri teh prihodkih d. o. o. ne zmore izplačati minimalne plače s prispevki in povračili, zato ima {loss} izgube, ki jo pokriješ sam."
+
+msgid "note.doo.belowMinimum.summary"
+msgstr "pri teh prihodkih ne pokrije minimalne plače"
+
+msgid "note.belowMinimumWage.short"
+msgstr "Pod minimalno plačo"
+
+msgid "note.doo.salaryBelowMinimum"
+msgstr "Zaposleni za polni delovni čas mora prejeti vsaj minimalno plačo, to je {amount} bruto na leto."
+
+msgid "note.doo.salaryBelowMinimum.summary"
+msgstr "je izbrana plača nižja od minimalne"
+
+msgid "note.slovenianEmployer.belowMinimum"
+msgstr "Zaposleni za polni delovni čas mora prejeti vsaj minimalno plačo. S prispevki, regresom, božičnico in povračili delodajalca stane okoli {cost} na leto."
+
+msgid "note.slovenianEmployer.short"
+msgstr "Le ob zaposlitvi v slovenskem podjetju"
+
+msgid "note.slovenianEmployer"
+msgstr "Velja, če te zaposli slovensko podjetje. Če imaš ponudbo z bruto plačo, k njej prištej še prispevke delodajalca ({rate}), regres, božičnico in malico."
+
+msgid "note.slovenianEmployer.summary"
+msgstr "velja le, če te zaposli slovensko podjetje"
+
+msgid "note.contract.short"
+msgstr "Le za občasno delo"
+
+msgid "note.contract"
+msgstr "Primerna je le za občasno delo. Če stalno delaš za istega naročnika, gre lahko za prikrito delovno razmerje."
+
+msgid "note.contract.summary"
+msgstr "je primerna le za občasno delo"
+
+msgid "note.foreignEmployer.short"
+msgstr "Le ob zaposlitvi v tujem podjetju"
+
+msgid "note.foreignEmployer"
+msgstr "Velja, če te tuje podjetje zaposli s pogodbo o zaposlitvi in v Sloveniji nima poslovne enote. Če izdajaš račune, ta oblika ni mogoča."
+
+msgid "note.foreignEmployer.summary"
+msgstr "velja le, če te zaposli tuje podjetje"
+
+msgid "note.dooAlongsideJob.loss"
+msgstr "Stroški so višji od prihodkov, zato ima d. o. o. {loss} izgube."
+
+msgid "note.dooAlongsideJob.loss.summary"
+msgstr "posluje z izgubo"
+
+msgid "note.needsJob.short"
+msgstr "Le ob redni zaposlitvi"
+
+msgid "note.needsJob.doo"
+msgstr "Ta izračun velja, če si redno zaposlen drugje in iz d. o. o. ne prejemaš plače."
+
+msgid "note.needsJob.sp"
+msgstr "Popoldanski s. p. lahko odpreš, če si zaposlen za polni delovni čas. Za izračun potrebujemo tvojo plačo iz zaposlitve."
+
+msgid "note.needsSalary.short"
+msgstr "Vnesi plačo iz zaposlitve"
+
+msgid "note.needsSalary"
+msgstr "Za izračun potrebujemo tvojo letno bruto plačo iz zaposlitve."
+
+msgid "note.withoutJob.short"
+msgstr "Velja brez redne zaposlitve"
+
+# {row} je ime vrstice z izračunom ob zaposlitvi
+msgid "note.withoutJob.sp"
+msgstr "Če si zaposlen za polni delovni čas, je tvoj s. p. popoldanski: zavarovan si iz zaposlitve in plačaš le pavšalne prispevke. Izračun najdeš v vrstici »{row}«."
+
+msgid "note.withoutJob.doo"
+msgstr "Ob redni zaposlitvi primerjamo d. o. o., iz katerega ne prejemaš plače. Izračun najdeš v vrstici »{row}«."
+
+msgid "note.withoutJob.foreignEmployer"
+msgstr "Izračun velja, če je zaposlitev pri tujem podjetju tvoja edina zaposlitev."
+
+msgid "note.withoutJob.slovenianEmployer"
+msgstr "Izračun velja, če je zaposlitev v slovenskem podjetju tvoja edina zaposlitev."
+
+msgid "note.withoutJob.contract"
+msgstr "Izračun velja, če nimaš druge zaposlitve: vključuje samoplačniško zdravstveno zavarovanje, dohodnina pa se ne računa skupaj s plačo."
+
+msgid "note.withoutJob.other"
+msgstr "Izračun velja brez redne zaposlitve."
+
+# == breakdown ==
+
+msgid "breakdown.youKeep.tooltip"
+msgstr "Prihodki − davki in prispevki − stroški"
+
+msgid "breakdown.ozp.from"
+msgstr "{amount} od {date}"
+
+msgid "breakdown.flatContributions"
+msgstr "Prispevki (pavšal)"
+
+msgid "breakdown.flat.pensionInjury"
+msgstr "PIZ – poškodbe pri delu"
+
+msgid "breakdown.flat.pensionInjury.tooltip"
+msgstr "Pavšal, pokojninska doba iz s. p. ne teče"
+
+msgid "breakdown.flat.healthInjury"
+msgstr "ZZ – poškodbe pri delu"
+
+msgid "breakdown.flat.healthInjury.tooltip"
+msgstr "0,53 % povprečne plače"
+
+msgid "breakdown.flat.health.tooltip"
+msgstr "6,36 % od 25 % povprečne plače"
+
+msgid "breakdown.flat.longTermCare.tooltip"
+msgstr "1 % od 25 % povprečne plače"
+
+msgid "breakdown.bracket.upTo"
+msgstr "Do {amount}"
+
+msgid "breakdown.bracket.over"
+msgstr "Nad {amount}"
+
+msgid "breakdown.band.upTo"
+msgstr "Do {amount} prihodkov"
+
+msgid "breakdown.band.over"
+msgstr "Nad {amount} prihodkov"
+
+msgid "breakdown.marginalRate"
+msgstr "mejna stopnja {rate}"
+
+msgid "breakdown.ofBase"
+msgstr "{rate} osnove"
+
+msgid "breakdown.taxBase.salary"
+msgstr "Bruto plača I − prispevki zavarovanca − OZP − olajšave"
+
+msgid "breakdown.taxBase.sp"
+msgstr "Prihodki − stroški − prispevki − olajšave"
+
+msgid "breakdown.taxBase.deemed"
+msgstr "Prihodki − normirani odhodki"
+
+msgid "breakdown.deemedExpenses.share"
+msgstr "{share} prihodkov"
+
+msgid "breakdown.incomeTax.final"
+msgstr "Dokončen davek, plača nanj ne vpliva"
+
+msgid "breakdown.pdpzRelief"
+msgstr "Olajšava za dodatno pokojninsko zavarovanje"
+
+msgid "breakdown.spRevenue"
+msgstr "Prihodki s. p."
+
+msgid "breakdown.grossSalary"
+msgstr "Bruto plača"
+
+msgid "breakdown.insuranceBase.tooltip"
+msgstr "Iz dobička, med najnižjo in najvišjo osnovo"
+
+msgid "breakdown.profitForContributions"
+msgstr "Dobiček za izračun prispevkov"
+
+msgid "breakdown.lastYearContributions"
+msgstr "Lanski prispevki"
+
+msgid "breakdown.lastYearContributions.tooltip"
+msgstr "Ocena, če si imel lani enake prihodke"
+
+msgid "breakdown.contributionsOnBase"
+msgstr "Prispevki od zavarovalne osnove"
+
+msgid "breakdown.contributionBase"
+msgstr "Osnova za prispevke"
+
+msgid "breakdown.contributionBase.director"
+msgstr "Bruto plača I, najmanj 90 % in največ 3,5-kratnik povprečne plače"
+
+msgid "breakdown.contributionBase.employee"
+msgstr "Bruto plača I; prispevki delodajalca najmanj od 60 % povprečne plače"
+
+msgid "breakdown.employeeContributions"
+msgstr "Prispevki zavarovanca (iz plače)"
+
+msgid "breakdown.employeeContributions.tooltip"
+msgstr "{rate} in OZP"
+
+msgid "breakdown.employerContributions"
+msgstr "Prispevki delodajalca (na plačo)"
+
+msgid "breakdown.minimumBaseTopUp"
+msgstr "Razlika do najnižje osnove"
+
+msgid "breakdown.minimumBaseTopUp.tooltip"
+msgstr "Prispevke zavarovanca od razlike do 60 % povprečne plače plača podjetje"
+
+msgid "breakdown.christmasContributions"
+msgstr "Prispevki od božičnice"
+
+msgid "breakdown.bonusContributions"
+msgstr "Prispevki od nagrade"
+
+msgid "breakdown.bothContributions.tooltip"
+msgstr "Prispevki zavarovanca in delodajalca"
+
+msgid "breakdown.gross2.tooltip"
+msgstr "Strošek podjetja: bruto plača I in prispevki delodajalca"
+
+msgid "breakdown.companyLoss"
+msgstr "Izguba podjetja"
+
+msgid "breakdown.companyLoss.tooltip"
+msgstr "Pokriješ jo sam"
+
+msgid "breakdown.dividends.tooltip"
+msgstr "Po davku od dobička in davku od dividend"
+
+msgid "breakdown.meal.tooltip"
+msgstr "Povračilo stroškov prehrane – neobdavčeno"
+
+msgid "breakdown.commute.tooltip"
+msgstr "Povračilo stroškov prevoza – neobdavčeno"
+
+msgid "breakdown.holidayAllowance.tooltip"
+msgstr "Regres za letni dopust – neobdavčen do 100 % povprečne plače"
+
+msgid "breakdown.pdpz.tooltip"
+msgstr "Premija, ki jo plača podjetje – neobdavčena do 24 % obveznih prispevkov za PIZ (največ {max})"
+
+msgid "breakdown.christmasBonus.tooltip"
+msgstr "Božičnica oziroma zimski regres"
+
+msgid "breakdown.performanceBonus.tooltip"
+msgstr "Neobdavčena do povprečne plače"
+
+msgid "breakdown.corporateTax.tooltip"
+msgstr "Davek od dobička podjetja"
+
+msgid "breakdown.corporateTax.profit"
+msgstr "Davek od dobička podjetja ({amount})"
+
+msgid "breakdown.expenses.notDeductible"
+msgstr "Niso davčno priznani – plačaš jih iz neto plače"
+
+msgid "breakdown.expenses.lowerProfit"
+msgstr "Znižajo dobiček podjetja"
+
+msgid "breakdown.expenses.lowerTaxBase"
+msgstr "Znižajo davčno osnovo"
+
+msgid "breakdown.expenses.deemedInstead"
+msgstr "Ne znižajo davkov – namesto njih se priznajo normirani odhodki"
+
+msgid "breakdown.expenses.contractDeemed"
+msgstr "Dejanski stroški niso priznani – upošteva se le {rate} normiranih stroškov"
+
+msgid "breakdown.payout.sp"
+msgstr "Dobiček dvigneš s poslovnega računa kot zasebni dvig, brez dodatnega davka."
+
+msgid "breakdown.payout.sideSp"
+msgstr "Dobiček dvigneš s poslovnega računa kot zasebni dvig, brez dodatnega davka. Plača iz zaposlitve tu ni vključena."
+
+msgid "breakdown.payout.contract"
+msgstr "Naročnik ti izplača celoten znesek pogodbe, davke in prispevke plačaš sam."
+
+msgid "breakdown.payout.foreignEmployer"
+msgstr "Delodajalec ti izplača celotno plačo, prispevke (tudi delodajalčeve) in dohodnino plačaš sam."
+
+msgid "breakdown.payout.slovenianEmployer"
+msgstr "Delodajalec ti izplača neto plačo, regres, božičnico in povračila, prispevke in dohodnino pa obračuna in plača sam."
+
+msgid "breakdown.payout.doo"
+msgstr "Iz podjetja dobiš neto plačo, dividende in druga izplačila, ki so do zakonskih zneskov neobdavčena."
+
+msgid "breakdown.payout.dooJob"
+msgstr "Dobiček podjetja izplačaš kot dividende, ki ne vplivajo na dohodnino od plače. Plača iz zaposlitve tu ni vključena."
+
+msgid "breakdown.payout.dooJobLoss"
+msgstr "Podjetje je v izgubi, pokriješ jo sam. Plača iz zaposlitve tu ni vključena."
+
+msgid "breakdown.contract.contributions"
+msgstr "Prispevki od pogodbe"
+
+msgid "breakdown.contract.contributions.tooltip"
+msgstr "Osnova {base}: dohodek − {rate} normiranih stroškov"
+
+msgid "breakdown.contract.pensionRecipient"
+msgstr "PIZ prejemnik"
+
+msgid "breakdown.contract.pensionPayer"
+msgstr "PIZ izplačevalec"
+
+msgid "breakdown.contract.pensionPayer.tooltip"
+msgstr "Plačaš ga sam, ker tuji naročnik ni plačnik davka"
+
+msgid "breakdown.contract.selfHealth"
+msgstr "Zdravstveno zavarovanje (samoplačnik)"
+
+msgid "breakdown.contract.selfHealth.tooltip"
+msgstr "Pogodba ti ne zagotavlja zdravstvenega zavarovanja – če nimaš druge podlage, se zavaruješ sam"
+
+msgid "breakdown.contract.selfLongTermCare"
+msgstr "Dolgotrajna oskrba (samoplačnik)"
+
+msgid "breakdown.contract.selfLongTermCare.tooltip"
+msgstr "Kot samoplačnik plačaš še {amount} na mesec (1 % od 25 % povprečne letne plače)"
+
+msgid "breakdown.contract.incomeTax.tooltip"
+msgstr "Davčna osnova {base} (normirani stroški {deemed}). 25-odstotna akontacija je le predplačilo."
+
+msgid "breakdown.contract.amount"
+msgstr "Znesek pogodb"
+
+msgid "breakdown.foreign.employeeContributions.tooltip"
+msgstr "Osnova {base}, najmanj 60 % povprečne plače"
+
+msgid "breakdown.foreign.employerContributions.tooltip"
+msgstr "Plačaš jih sam, ker tuji delodajalec ni plačnik prispevkov v Sloveniji"
+
+msgid "breakdown.foreign.incomeTax.tooltip"
+msgstr "Davčna osnova {base}; akontacijo plačuješ po odločbi FURS"
+
+msgid "breakdown.side.incomeTax"
+msgstr "Dohodnina zaradi s. p."
+
+msgid "breakdown.side.incomeTax.tooltip"
+msgstr "Dohodnina od plače in s. p. − dohodnina samo od plače"
+
+msgid "breakdown.side.taxBase"
+msgstr "Davčna osnova s. p."
+
+msgid "breakdown.side.taxBase.description"
+msgstr "Prihodki − stroški − prispevki"
+
+msgid "breakdown.side.taxTotal"
+msgstr "Dohodnina od plače in s. p."
+
+msgid "breakdown.side.taxSalaryOnly"
+msgstr "Dohodnina samo od plače"
+
+# == chart ==
+
+msgid "chart.tooltip.best"
+msgstr "Oblika: {name}"
+
+msgid "chart.tooltip.revenue"
+msgstr "Prihodki: {amount}"
+
+msgid "chart.tooltip.youKeep"
+msgstr "Ostane ti: {amount} ({share})"
+
+msgid "chart.tooltip.taxes"
+msgstr "Davki in prispevki: {amount} ({share})"
+
+msgid "chart.tooltip.expenses"
+msgstr "Stroški: {amount} ({share})"
+
+msgid "chart.table.form"
+msgstr "Oblika"
+
+# == contact ==
+
+msgid "contact.title"
+msgstr "Kontaktiraj me"
+
+msgid "contact.body"
+msgstr "Si opazil napake ali imaš predlog, kako bi lahko izboljšal to stran?"
+
+msgid "contact.github"
+msgstr "Prijavi napako na GitHubu"
+
+# == footer ==
+
+msgid "footer.social"
+msgstr "Najdi me na družbenih omrežjih"
+
+msgid "footer.github"
+msgstr "Izvorna koda na GitHubu"
+
+msgid "footer.x"
+msgstr "Profil na omrežju X"
+
+msgid "footer.linkedin"
+msgstr "Profil na LinkedInu"
+
+msgid "footer.grandpacad"
+msgstr "Imaš 3D-tiskalnik? To je moj novi projekt za vse, ki se jim ne da ali ne znajo modelirati."
+
+msgid "footer.stanovanjskiProblem"
+msgstr "Kakšno stanovanje si lahko privoščiš? Kalkulator naših prijateljev!"
+
+# == news ==
+
+msgid "meta.news.title"
+msgstr "Novosti 2026 v davčnem kalkulatorju | obdavcen.si"
+
+msgid "meta.news.description"
+msgstr "Pregled vseh sprememb in novosti v davčnem kalkulatorju za leto 2026 – nove davčne stopnje, razširjen kalkulator in več možnosti optimizacije."
+
+msgid "news.back"
+msgstr "Nazaj na kalkulator"
+
+msgid "news.title"
+msgstr "Novosti 2026"
+
+msgid "news.lead"
+msgstr "Pregled vseh sprememb davčnega kalkulatorja za leto 2026."
+
+msgid "news.openSource.title"
+msgstr "Projekt je odprtokoden"
+
+msgid "news.openSource.body"
+msgstr "Izvorna koda kalkulatorja je javno dostopna na <repo>github.com/meznaric/obdavcen.si</repo> pod licenco AGPL-3.0. Če opaziš napako v izračunu ali besedilu, si vabljen, da prijaviš težavo (issue) ali oddaš predlog sprememb (pull request)."
+
+msgid "news.forms.title"
+msgstr "Nove oblike v kalkulatorju"
+
+msgid "news.forms.foreignEmployer"
+msgstr "Prihodki so letna bruto plača. Ker tuji delodajalec v Sloveniji ne obračunava plač, sam plačaš prispevke delavca in delodajalca (skupaj 40,20 %) ter OZP, dohodnino pa po odločbi FURS. Prikazana je tudi v grafu."
+
+msgid "news.forms.contract"
+msgstr "Pogodba s tujim naročnikom kot edini dohodek: {deemedExpenses} normiranih stroškov, vse prispevke (od {base} dohodka) plačaš sam, poleg tega pa še zdravstveno zavarovanje samoplačnika ({health} na mesec), prispevek za dolgotrajno oskrbo samoplačnika ({longTermCare} na mesec) in OZP. Dohodek se obdavči z letno dohodnino. Prikazana je tudi v grafu. Popravek: prej je kalkulator za samoplačnika uporabljal napačno kategorijo zavarovanja in zato prikazoval previsoke prispevke."
+
+msgid "news.withJob.title"
+msgstr "Ob redni zaposlitvi"
+
+msgid "news.withJob.body"
+msgstr "Ko pri vprašanju <question>»{question}«</question> izbereš »Da« in vneseš letno bruto plačo iz zaposlitve, se prikaže primerjava oblik, ki jih lahko imaš ob zaposlitvi. Primerjava upošteva samo dodatne davke in prispevke ob plači, zato te oblike niso vključene v graf. <article>Več o popoldanskem s. p.</article>"
+
+msgid "news.withJob.sideSp"
+msgstr "s. p. kot postranski poklic ob zaposlitvi za polni delovni čas. Plačaš le pavšalne prispevke (leta 2026 okoli {contributions} na leto), dobiček pa se prišteje plači in obdavči po tvoji mejni dohodninski stopnji."
+
+msgid "news.withJob.flatRateSideSp"
+msgstr "Normirani odhodki {deemed1} do {limit1}, {deemed2} do {limit2} in {deemed3} nad tem. Dokončen davek {lowRate} do {threshold} davčne osnove in {highRate} nad tem; plača nanj ne vpliva. Meja: povprečje prihodkov zadnjih dveh let do {maxRevenue}. Zakon ZIURS bi to spremenil (glej spodaj)."
+
+msgid "news.withJob.doo"
+msgstr "Ker si zavarovan prek zaposlitve, ti d. o. o. ne izplačuje plače in ne plačuje prispevkov. Dobiček se obdavči z {corporateTax} DDPO, izplačilo pa s {dividendTax} davka od dividend – skupaj {total}, ne glede na višino plače."
+
+msgid "news.features.title"
+msgstr "Nove funkcije kalkulatorja"
+
+msgid "news.features.hint"
+msgstr "Večina novih funkcij je na voljo v razdelku »{moreSettings}« v kalkulatorju."
+
+msgid "news.doo.title"
+msgstr "D. o. o. – razširjene možnosti"
+
+msgid "news.doo.status.title"
+msgstr "Status lastnika"
+
+msgid "news.doo.status"
+msgstr "Privzeto si v svoji d. o. o. zaposlen: prispevke plačaš najmanj od 60 % povprečne plače, prejmeš pa lahko tudi regres, zimski regres in nagrado za poslovno uspešnost. Izbereš lahko tudi status poslovodje brez pogodbe o zaposlitvi (16. člen ZPIZ-2): osnova za prispevke je najmanj 90 % in največ 3,5-kratnik povprečne plače, prispevka za zavarovanje za primer brezposelnosti pa ne plačaš. Regresa, zimskega regresa in nagrade za poslovno uspešnost poslovodja ne more prejeti."
+
+msgid "news.doo.meal"
+msgstr "Povračilo stroškov prehrane med delom ({perDay}/dan). Neobdavčeno do zakonske meje – zmanjša stroške plače za podjetje."
+
+msgid "news.doo.holiday.title"
+msgstr "Regres za letni dopust"
+
+msgid "news.doo.holiday"
+msgstr "Obvezno letno izplačilo za zaposlene – neobdavčeno do 100 % povprečne plače ({amount}). Vključeno v izračun skupnih stroškov. Poslovodja brez pogodbe o zaposlitvi do regresa ni upravičen."
+
+msgid "news.doo.commute.title"
+msgstr "Prevozni stroški"
+
+msgid "news.doo.commute"
+msgstr "Povračilo stroškov prevoza na delo – neobdavčeno do 0,21 € na kilometer, vsak mesec pa najmanj do 140 €. Mesečni znesek lahko prilagodiš dejanski razdalji."
+
+msgid "news.doo.christmas.title"
+msgstr "Božičnica / zimski regres"
+
+msgid "news.doo.christmas"
+msgstr "Le za zaposlene. Pol minimalne plače ({amount}) – brez dohodnine in prispevkov. Od leta 2026 ima z nagrado za poslovno uspešnost skupno mejo, do katere je neobdavčena."
+
+msgid "news.doo.bonus"
+msgstr "Le za zaposlene. Neobdavčena do 100 % povprečne plače, zmanjšane za božičnico. Prispevki se obračunajo. Znesek lahko nastaviš sam."
+
+msgid "news.sp.title"
+msgstr "S. p. – nove nastavitve"
+
+msgid "news.sp.status.title"
+msgstr "Status zavarovanca"
+
+msgid "news.sp.status"
+msgstr "S. p. je zavarovan po 15. členu ZPIZ-2: zavarovalna osnova je 75 % dobička, vendar najmanj 60 % in največ 3,5-kratnik povprečne plače."
+
+msgid "news.sp.reduced.title"
+msgstr "Znižani prispevki za nove s. p."
+
+msgid "news.sp.reduced"
+msgstr "Prvo leto: 50-odstotno znižanje prispevkov za PIZ. Drugo leto: 30-odstotno znižanje. Velja za tiste, ki se samozaposlijo prvič."
+
+msgid "news.reliefs.title"
+msgstr "Olajšave – nove možnosti"
+
+msgid "news.reliefs.children.title"
+msgstr "Vzdrževani otroci"
+
+msgid "news.reliefs.children"
+msgstr "Posebna olajšava za vzdrževane otroke – od {first} za prvega do {fifth} za petega otroka. Zmanjša davčno osnovo za dohodnino."
+
+msgid "news.reliefs.partner.title"
+msgstr "Vzdrževani zakonec/partner"
+
+msgid "news.reliefs.partner"
+msgstr "Olajšava {amount} na leto za vzdrževanega zakonca ali partnerja, ki ni zaposlen, ne opravlja dejavnosti in ima lastne dohodke nižje od zneska olajšave."
+
+msgid "news.reliefs.pdpz.title"
+msgstr "Dodatno pokojninsko zavarovanje (PDPZ)"
+
+msgid "news.reliefs.pdpz"
+msgstr "Prostovoljno dodatno pokojninsko zavarovanje – pri s. p. zmanjša davčno osnovo, pri d. o. o. je strošek podjetja. Največ 24 % obveznih prispevkov za PIZ in ne več kot {max} na leto."
+
+msgid "news.openCalculator"
+msgstr "Odpri kalkulator"
+
+msgid "news.values.title"
+msgstr "Posodobljene davčne vrednosti"
+
+msgid "news.normirani.title"
+msgstr "Normirani s. p. – velika sprememba"
+
+msgid "news.normirani.alert.title"
+msgstr "Progresivna obdavčitev za normirance"
+
+msgid "news.normirani.alert.body"
+msgstr "Od leta 2026 velja progresivna lestvica: {lowRate} do {threshold} davčne osnove (oziroma {thresholdRevenue} prihodkov), {highRate} nad tem zneskom. Limit prihodkov se dvigne na {maxRevenue} (povprečje zadnjih dveh let)."
+
+msgid "news.normirani.rate"
+msgstr "Davčna stopnja"
+
+msgid "news.normirani.rate.flat"
+msgstr "Enotna {rate}"
+
+msgid "news.normirani.rate.progressive"
+msgstr "{lowRate} do {threshold}, {highRate} nad tem"
+
+msgid "news.normirani.limit"
+msgstr "Limit prihodkov"
+
+msgid "news.normirani.limit.previousYear"
+msgstr "{amount} (prihodki preteklega leta)"
+
+msgid "news.normirani.limit.twoYears"
+msgstr "{amount} (povprečje zadnjih dveh let)"
+
+msgid "news.ziurs.title"
+msgstr "Zakon ZIURS še ni upoštevan"
+
+msgid "news.ziurs.body"
+msgstr "Zakon ZIURS, o katerem bo 6. 12. 2026 potekal zakonodajni referendum, bi za leto 2026 normirancem spremenil normirane odhodke (80 %, 70 % in 40 % po prihodkovnih razredih) in odpravil 35-odstotni razred. Kalkulator upošteva veljavni zakon (ZPZR); če bo ZIURS potrjen, bomo izračune posodobili. <more>Več na gov.si</more>"
+
+msgid "news.incomeTax.title"
+msgstr "Dohodninska lestvica"
+
+msgid "news.incomeTax.lead"
+msgstr "Razredi so se uskladili z inflacijo:"
+
+msgid "news.incomeTax.rate"
+msgstr "Stopnja"
+
+msgid "news.incomeTax.upTo"
+msgstr "do {amount}"
+
+msgid "news.incomeTax.above"
+msgstr "nad {amount}"
+
+msgid "news.other.title"
+msgstr "Druge davčne vrednosti"
+
+msgid "news.other.averageSalary"
+msgstr "Povprečna plača (osnova za prispevke)"
+
+msgid "news.other.averageSalary.value"
+msgstr "{amount} (januarja {january})"
+
+msgid "news.other.ozp"
+msgstr "OZP (mesečno)"
+
+msgid "news.other.ozp.change"
+msgstr "od {date} {amount}"
+
+msgid "news.other.pdpzMax"
+msgstr "Najvišja olajšava za PDPZ"
+
+msgid "news.ltc.title"
+msgstr "Prispevek za dolgotrajno oskrbo"
+
+msgid "news.ltc.alert.title"
+msgstr "Nov prispevek od 1. 7. 2025"
+
+msgid "news.ltc.alert.body"
+msgstr "Prispevek za dolgotrajno oskrbo – {employee} zavarovanec + {employer} delodajalec. Za s. p. skupaj {total}. V letu 2026 velja celo leto."
+
+msgid "news.bonuses.title"
+msgstr "Božičnica in nagrada"
+
+msgid "news.bonuses.christmas"
+msgstr "Božičnica – prispevki"
+
+msgid "news.bonuses.christmas.exempt"
+msgstr "Brez prispevkov do ½ minimalne plače"
+
+msgid "news.bonuses.christmas.charged"
+msgstr "Prispevki se obračunajo"
+
+msgid "news.bonuses.bonus"
+msgstr "Nagrada za posl. uspešnost"
+
+msgid "news.bonuses.bonus.separate"
+msgstr "Ločena meja od božičnice"
+
+msgid "news.bonuses.bonus.shared"
+msgstr "Skupna meja z božičnico"
+

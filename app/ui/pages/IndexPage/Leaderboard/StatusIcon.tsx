@@ -5,6 +5,8 @@ import {
   UnavailableIcon,
 } from "hugeicons-react";
 import { twMerge } from "tailwind-merge";
+import type { TextKey } from "~/i18n/i18n";
+import { useI18n } from "~/i18n/react";
 import type { Note, NoteAkcija, NoteLevel } from "~/utils/eligibility";
 
 type VidnaRaven = Exclude<NoteLevel, "namig">;
@@ -22,12 +24,13 @@ export const ikone: Record<
   pogoj: { Icon: InformationCircleIcon, barva: "text-info" },
 };
 
-export const akcijaLabels: Record<NoteAkcija, string> = {
-  prvoLetoSP: "Upoštevaj prvo leto",
-  brezZnizanjaSP: "Izračunaj brez znižanja",
-  imamZaposlitev: "Imam redno zaposlitev",
-  vnesiPlaco: "Vnesi plačo",
-  brezZaposlitve: "Izračunaj brez zaposlitve",
+// Napisi gumbov (ključi prevodov)
+export const akcijaLabels: Record<NoteAkcija, TextKey> = {
+  prvoLetoSP: "leaderboard.action.firstYearSP",
+  brezZnizanjaSP: "leaderboard.action.noReductionSP",
+  imamZaposlitev: "leaderboard.action.haveJob",
+  vnesiPlaco: "leaderboard.action.enterSalary",
+  brezZaposlitve: "leaderboard.action.noJob",
 };
 
 const prednost: VidnaRaven[] = ["izkljuceno", "opozorilo", "pogoj"];
@@ -45,6 +48,7 @@ export function StatusIcon({
   notes: Note[];
   onAkcija: (akcija: NoteAkcija) => void;
 }) {
+  const { t } = useI18n();
   const [odprta, setOdprta] = useState(false);
   const [pripeta, setPripeta] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -97,7 +101,7 @@ export function StatusIcon({
         type="button"
         aria-expanded={odprta}
         aria-controls={panelId}
-        aria-label={`${glavna.kratko} – zakaj?`}
+        aria-label={t("leaderboard.why", { reason: glavna.kratko ?? "" })}
         onClick={() => {
           setOdprta(!pripeta);
           setPripeta(!pripeta);
@@ -140,7 +144,7 @@ export function StatusIcon({
                         onAkcija(note.akcija!);
                       }}
                     >
-                      {akcijaLabels[note.akcija]}
+                      {t(akcijaLabels[note.akcija])}
                     </button>
                   )}
                 </div>

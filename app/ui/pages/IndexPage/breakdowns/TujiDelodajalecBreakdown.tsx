@@ -3,11 +3,10 @@ import {
   TreeBreakdown,
   type TreeItem,
 } from "~/ui/common/TreeBreakdown/TreeBreakdown";
-import { evri, stopnja } from "~/utils/numberFormat";
+import { useI18n } from "~/i18n/react";
 import { getTujiDelodajalecData } from "~/utils/taxCalculator/tujiDelodajalec";
 import {
   davkiInPrispevkiItem,
-  kakoGaDobis,
   ostaneTiRacunItem,
   stroskiItems,
 } from "~/utils/treedata";
@@ -17,6 +16,8 @@ export function TujiDelodajalecBreakdown({
   currentSettings,
   sharedInputs,
 }: BreakdownProps) {
+  const i18n = useI18n();
+  const { t, fmt } = i18n;
   const {
     totalTax,
     cistiPrihodki,
@@ -30,58 +31,60 @@ export function TujiDelodajalecBreakdown({
   } = getTujiDelodajalecData(sharedInputs, currentSettings);
   const prihodki = sharedInputs.revenue;
   const naOsnovo = (znesek: number) =>
-    osnova > 0 ? `${stopnja(znesek / osnova)} osnove` : undefined;
+    osnova > 0
+      ? t("breakdown.ofBase", { rate: fmt.rate(znesek / osnova) })
+      : undefined;
 
   const treeData: TreeItem[] = [
-    davkiInPrispevkiItem(totalTax, prihodki, [
+    davkiInPrispevkiItem(i18n, totalTax, prihodki, [
       {
-        label: "Prispevki zavarovanca (iz plače)",
-        tooltip: `Osnova ${evri(osnova)}, najmanj 60\u00a0% povprečne plače`,
-        value: evri(prispevkiZavarovanca),
+        label: t("breakdown.employeeContributions"),
+        tooltip: t("breakdown.foreign.employeeContributions.tooltip", {
+          base: fmt.eur(osnova),
+        }),
+        value: fmt.eur(prispevkiZavarovanca),
         subValue: naOsnovo(prispevkiZavarovanca),
         icon: <SaveMoneyEuroIcon className="size-5" />,
         color: "red",
       },
       {
-        label: "Prispevki delodajalca (na plačo)",
-        tooltip:
-          "Plačaš jih sam, ker tuji delodajalec ni plačnik prispevkov v Sloveniji",
-        value: evri(prispevkiDelodajalca),
+        label: t("breakdown.employerContributions"),
+        tooltip: t("breakdown.foreign.employerContributions.tooltip"),
+        value: fmt.eur(prispevkiDelodajalca),
         subValue: naOsnovo(prispevkiDelodajalca),
         icon: <SaveMoneyEuroIcon className="size-5" />,
         color: "red",
       },
       {
-        label: "Obvezni zdravstveni prispevek (OZP)",
-        value: evri(ozp),
+        label: t("term.ozp"),
+        value: fmt.eur(ozp),
         icon: <HealthIcon className="size-5" />,
         color: "red",
       },
       {
-        label: "Dohodnina",
-        tooltip: `Davčna osnova ${evri(davcnaOsnova)}; akontacijo plačuješ po odločbi FURS`,
-        value: evri(dohodnina),
-        subValue: `mejna stopnja ${stopnja(mejnaStopnja)}`,
+        label: t("term.incomeTax"),
+        tooltip: t("breakdown.foreign.incomeTax.tooltip", {
+          base: fmt.eur(davcnaOsnova),
+        }),
+        value: fmt.eur(dohodnina),
+        subValue: t("breakdown.marginalRate", { rate: fmt.rate(mejnaStopnja) }),
         icon: <BankIcon className="size-5" />,
         color: "red",
       },
     ]),
-    ...stroskiItems(
-      sharedInputs,
-      "Niso davčno priznani – plačaš jih iz neto plače"
-    ),
-    ostaneTiRacunItem({
+    ...stroskiItems(i18n, sharedInputs, t("breakdown.expenses.notDeductible")),
+    ostaneTiRacunItem(i18n, {
       ostane: cistiPrihodki,
       prihodki,
-      prihodkiLabel: "Bruto plača",
-      kakoGaDobis: kakoGaDobis.tujiDelodajalec,
+      prihodkiLabel: t("breakdown.grossSalary"),
+      kakoGaDobis: t("breakdown.payout.foreignEmployer"),
       stroski: sharedInputs.expenses,
       odbitki: [
         {
-          label: "Prispevki",
+          label: t("term.contributions"),
           znesek: prispevkiZavarovanca + prispevkiDelodajalca + ozp,
         },
-        { label: "Dohodnina", znesek: dohodnina },
+        { label: t("term.incomeTax"), znesek: dohodnina },
       ],
     }),
   ];

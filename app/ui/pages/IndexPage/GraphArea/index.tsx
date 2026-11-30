@@ -11,8 +11,8 @@ import { Axes } from "./Axes";
 import { DataPoint } from "./types";
 import { TaxModelLines } from "./TaxModelLines";
 import { SharedInputs, YearSettings } from "~/constants/types";
-import { taxModesByShortName } from "~/utils/taxModes";
-import { delez, evri } from "~/utils/numberFormat";
+import { useI18n } from "~/i18n/react";
+import { allTaxModes } from "~/utils/taxModes";
 
 const toolTipStyles = {
   ...defaultStyles,
@@ -34,6 +34,7 @@ export default function GraphArea({
   sharedInputs: SharedInputs;
   currentSettings: YearSettings;
 }) {
+  const { t, fmt } = useI18n();
   const [hoveredZoneIndex, setHoveredZoneIndex] = useState<number | null>(null);
   const [hoverX, setHoverX] = useState<number | null>(null);
   const { width: parentWidth = 900, parentRef } = useParentSize({});
@@ -147,7 +148,7 @@ export default function GraphArea({
                 fill="currentColor"
                 fontSize={12}
               >
-                {evri(Math.round(xScale.invert(hoverX) / 1000) * 1000)}
+                {fmt.eur(Math.round(xScale.invert(hoverX) / 1000) * 1000)}
               </text>
             </>
           )}
@@ -171,7 +172,7 @@ export default function GraphArea({
               fontSize={12}
               fontWeight={600}
             >
-              {evri(currentRevenue)}
+              {fmt.eur(currentRevenue)}
             </text>
           </g>
 
@@ -205,20 +206,34 @@ export default function GraphArea({
         >
           {isDataPoint(tooltipData) ? (
             <div className="space-y-1 rounded-lg border border-base-300 bg-base-100 p-3 text-sm text-base-content shadow-md">
-              <div className="font-bold">Oblika: {tooltipData.taxModel}</div>
-              <div>Prihodki: {evri(tooltipData.revenue)}</div>
+              <div className="font-bold">
+                {t("chart.tooltip.best", {
+                  name: t(allTaxModes[tooltipData.taxModel].name),
+                })}
+              </div>
+              <div>
+                {t("chart.tooltip.revenue", {
+                  amount: fmt.eur(tooltipData.revenue),
+                })}
+              </div>
               <div className="text-green-700 dark:text-green-400">
-                Ostane ti: {evri(getCistiPrihodki(tooltipData))} (
-                {delez(tooltipData.cistiPrihodkiRate / 100)})
+                {t("chart.tooltip.youKeep", {
+                  amount: fmt.eur(getCistiPrihodki(tooltipData)),
+                  share: fmt.share(tooltipData.cistiPrihodkiRate / 100),
+                })}
               </div>
               <div className="text-red-700 dark:text-red-400">
-                Davki in prispevki: {evri(tooltipData.tax)} (
-                {delez(tooltipData.effectiveTaxRate / 100)})
+                {t("chart.tooltip.taxes", {
+                  amount: fmt.eur(tooltipData.tax),
+                  share: fmt.share(tooltipData.effectiveTaxRate / 100),
+                })}
               </div>
               {tooltipData.expenseRate > 0 && (
                 <div className="text-muted">
-                  Stroški: {evri(getExpenses(tooltipData))} (
-                  {delez(tooltipData.expenseRate / 100)})
+                  {t("chart.tooltip.expenses", {
+                    amount: fmt.eur(getExpenses(tooltipData)),
+                    share: fmt.share(tooltipData.expenseRate / 100),
+                  })}
                 </div>
               )}
             </div>
@@ -226,12 +241,12 @@ export default function GraphArea({
             <table className="table-sm table-zebra rounded-lg border border-base-300 bg-base-100 text-base-content shadow-md">
               <thead>
                 <tr>
-                  <th>Oblika</th>
+                  <th>{t("chart.table.form")}</th>
                   <th className="text-green-700 dark:text-green-400">
-                    Ostane ti
+                    {t("term.youKeep")}
                   </th>
                   <th className="text-red-700 dark:text-red-400">
-                    Davki in prispevki
+                    {t("term.taxesAndContributions")}
                   </th>
                 </tr>
               </thead>
@@ -247,26 +262,26 @@ export default function GraphArea({
                           <span
                             className="mr-1.5 inline-block size-2.5 rounded-full"
                             style={{
-                              backgroundColor: taxModesByShortName[model].color,
+                              backgroundColor: allTaxModes[model].color,
                             }}
                             aria-hidden="true"
                           />
-                          {model}
+                          {t(allTaxModes[model].name)}
                         </td>
                         <td>
                           <span className="font-bold">
-                            {delez(data.cistiPrihodkiRate / 100)}
+                            {fmt.share(data.cistiPrihodkiRate / 100)}
                           </span>
                           <div className="text-sm text-muted">
-                            {evri(getCistiPrihodki(data))}
+                            {fmt.eur(getCistiPrihodki(data))}
                           </div>
                         </td>
                         <td>
                           <span className="font-bold">
-                            {delez(data.effectiveTaxRate / 100)}
+                            {fmt.share(data.effectiveTaxRate / 100)}
                           </span>
                           <div className="text-sm text-muted">
-                            {evri(data.tax)}
+                            {fmt.eur(data.tax)}
                           </div>
                         </td>
                       </tr>

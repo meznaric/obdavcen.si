@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import { CoinsEuroIcon, InformationCircleIcon } from "hugeicons-react";
 import type { SharedInputs, YearSettings } from "~/constants/types";
+import { T, useI18n } from "~/i18n/react";
 import CurrencyInput from "~/ui/common/Input/CurrencyInput";
 import { Tabs } from "~/ui/common/Tabs/Tabs";
 import { ToggleOption } from "~/ui/common/ToggleOption/ToggleOption";
 import { getOlajsavaVzdrzevaniClani } from "~/utils/dohodnina";
-import { evri, evriInCenti } from "~/utils/numberFormat";
 import { getMinimalnaOsnova, getRealniPrispevek } from "~/utils/prispevki";
 import { getNagradaMax } from "~/utils/taxCalculator/doo";
 import { getNormiraniSPData } from "~/utils/taxCalculator/normiraniSp";
@@ -26,12 +26,19 @@ type Props = {
 const FURS_ZAPOSLITEV =
   "https://www.fu.gov.si/fileadmin/Internet/Davki_in_druge_dajatve/Podrocja/Dohodnina/Dohodek_iz_zaposlitve/Opis/";
 
+// Povračilo prevoza je neobdavčeno do 0,21 € na kilometer, vsak mesec pa
+// najmanj do 140 € (3. člen Uredbe)
+const PREVOZ_NA_KILOMETER = 0.21;
+const PREVOZ_NAJMANJ_NA_MESEC = 140;
+
+// Viri so dokumenti v slovenščini
 function Vir({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      hrefLang="sl"
       className="link link-accent text-xs"
     >
       {children}
@@ -77,6 +84,7 @@ export default function ExtraSettings({
   updateSharedInputs,
   sharedInputs,
 }: Props) {
+  const { t, fmt } = useI18n();
   const nastavi =
     <K extends keyof YearSettings>(field: K) =>
     (value: YearSettings[K]) =>
@@ -90,13 +98,13 @@ export default function ExtraSettings({
     currentSettings
   );
   const ocene = [
-    { label: "Najnižji prispevki", znesek: minimalniPrispevki },
+    { label: t("settings.sp.lastYear.minimum"), znesek: minimalniPrispevki },
     {
-      label: "Normirani s. p. z enakimi prihodki",
+      label: t("settings.sp.lastYear.normirani"),
       znesek: getNormiraniSPData(brezLanskih, currentSettings).lanskiPrispevki,
     },
     {
-      label: "S. p. z enakimi prihodki",
+      label: t("settings.sp.lastYear.sp"),
       znesek: getSPData(brezLanskih, currentSettings).lanskiPrispevki,
     },
   ];
@@ -108,39 +116,39 @@ export default function ExtraSettings({
     <div className="flex flex-col gap-3 py-2">
       <fieldset>
         <legend className="mb-2 text-sm font-medium">
-          Znižani prispevki za nov s.&nbsp;p.
+          {t("settings.sp.reduced.legend")}
         </legend>
         <RadioOption
           name="sp-znizani"
           checked={znizanje === "brez"}
           onChange={() => nastavi("spZnizaniPrispevki")("brez")}
-          label="Brez znižanja"
+          label={t("settings.sp.reduced.none")}
         />
         <RadioOption
           name="sp-znizani"
           checked={znizanje === "prvo"}
           onChange={() => nastavi("spZnizaniPrispevki")("prvo")}
-          label="Prvo leto – prispevki za PIZ 50 % nižji"
-          description="Prvih 12 mesecev po prvem vpisu v register"
+          label={t("settings.sp.reduced.first")}
+          description={t("settings.sp.reduced.firstHint")}
         />
         <RadioOption
           name="sp-znizani"
           checked={znizanje === "drugo"}
           onChange={() => nastavi("spZnizaniPrispevki")("drugo")}
-          label="Drugo leto – prispevki za PIZ 30 % nižji"
-          description="Od 13. do 24. meseca poslovanja"
+          label={t("settings.sp.reduced.second")}
+          description={t("settings.sp.reduced.secondHint")}
         />
       </fieldset>
       <Vir href="https://pisrs.si/pregledPredpisa?id=ZAKO6280">
-        Vir: ZPIZ-2, 145. člen
+        {t("settings.source.zpiz")}
       </Vir>
 
       <div className="divider my-0" />
 
       <CurrencyInput
         icon={<CoinsEuroIcon className="size-5" />}
-        label="Lanski prispevki (s.&nbsp;p. in normirani s.&nbsp;p.)"
-        placeholder="Oceni samodejno"
+        label={t("settings.sp.lastYear.label")}
+        placeholder={t("settings.sp.lastYear.placeholder")}
         value={sharedInputs.lanskiPrispevki || 0}
         onChange={(lanskiPrispevki) => updateSharedInputs({ lanskiPrispevki })}
         description={
@@ -149,7 +157,7 @@ export default function ExtraSettings({
               {ocene.map(({ label, znesek }) => (
                 <tr key={label}>
                   <td>{label}</td>
-                  <td className="tabular-nums">{evri(znesek)}</td>
+                  <td className="tabular-nums">{fmt.eur(znesek)}</td>
                   <td>
                     <button
                       type="button"
@@ -160,7 +168,7 @@ export default function ExtraSettings({
                         })
                       }
                     >
-                      Izberi
+                      {t("settings.sp.lastYear.choose")}
                     </button>
                   </td>
                 </tr>
@@ -172,11 +180,7 @@ export default function ExtraSettings({
       {!imaLanske && (
         <div className="alert alert-soft text-sm">
           <InformationCircleIcon className="size-5 shrink-0 text-info" />
-          <span>
-            Prispevki so odvisni od dobička in lanskih prispevkov. Če lanskih
-            prispevkov ne vpišeš, jih ocenimo, kot da si imel lani enake
-            prihodke.
-          </span>
+          <span>{t("settings.sp.lastYear.hint")}</span>
         </div>
       )}
     </div>
@@ -184,49 +188,54 @@ export default function ExtraSettings({
 
   const malicaLetna = currentSettings.malicaDnevniZnesek * 21 * 12;
   const poslovodja = currentSettings.dooDruzbenikPoslovodja === true;
-  const leZaZaposlene = poslovodja
-    ? "le za zaposlene s pogodbo o zaposlitvi."
-    : undefined;
   const nagradaMax = getNagradaMax(currentSettings);
+  const prevozMesecno = currentSettings.prevozniStroskiMesecniZnesek;
 
   const dooContent = (
     <div className="flex flex-col gap-3 py-2">
       <ToggleOption
-        label="Poslovodja brez pogodbe o zaposlitvi"
-        description="Velja, če kot poslovodja nimaš pogodbe o zaposlitvi v svoji družbi in nisi zavarovan na drugi podlagi (zavarovalna podlaga 040, 16. člen ZPIZ-2). Najnižja osnova za prispevke je 90 % povprečne plače, najvišja pa 3,5-kratnik povprečne plače. Regres, zimski regres in neobdavčeno plačilo za poslovno uspešnost so pravice delavcev, zato jih v tem primeru ni. Če si v svoji družbi zaposlen, si zavarovan kot delavec (podlaga 001) z najnižjo osnovo 60 % povprečne plače."
+        label={t("settings.doo.director.label")}
+        description={t("settings.doo.director.hint")}
         value={poslovodja}
         onValueChange={nastavi("dooDruzbenikPoslovodja")}
       />
       <Vir href="https://www.fu.gov.si/fileadmin/Internet/Davki_in_druge_dajatve/Podrocja/Prispevki_za_socialno_varnost/Opis/Placevanje_prispevkov_za_socialno_varnost_za_zavarovance_-_druzbenike.doc">
-        Vir: FURS, Plačevanje prispevkov za socialno varnost za zavarovance –
-        družbenike
+        {t("settings.source.fursDirectors")}
       </Vir>
 
       <div className="divider my-0" />
 
       <ToggleOption
-        label="Malica"
-        description={`Povračilo stroškov prehrane med delom: ${evriInCenti(currentSettings.malicaDnevniZnesek)} na dan × 21 dni × 12 mesecev = ${evri(malicaLetna)} na leto. Neobdavčeno do zakonske meje.`}
+        label={t("term.meal")}
+        description={t("settings.doo.meal.hint", {
+          perDay: fmt.cents(currentSettings.malicaDnevniZnesek),
+          perYear: fmt.eur(malicaLetna),
+        })}
         value={currentSettings.malica !== false}
         onValueChange={nastavi("malica")}
       />
       <ToggleOption
-        label="Prevoz na delo"
-        description={`Povračilo stroškov prevoza na delo: ${evri(currentSettings.prevozniStroskiMesecniZnesek)} na mesec, ${evri(currentSettings.prevozniStroskiMesecniZnesek * 12)} na leto. Neobdavčeno do 0,21\u00a0€ na kilometer oziroma najmanj do 140\u00a0€ na mesec.`}
+        label={t("term.commute")}
+        description={t("settings.doo.commute.hint", {
+          perMonth: fmt.eur(prevozMesecno),
+          perYear: fmt.eur(prevozMesecno * 12),
+          perKm: fmt.cents(PREVOZ_NA_KILOMETER),
+          minPerMonth: fmt.eur(PREVOZ_NAJMANJ_NA_MESEC),
+        })}
         value={currentSettings.prevozniStroski === true}
         onValueChange={nastavi("prevozniStroski")}
       />
       {currentSettings.prevozniStroski && (
         <CurrencyInput
           icon={<CoinsEuroIcon className="size-5" />}
-          label="Mesečni znesek prevoza"
-          value={currentSettings.prevozniStroskiMesecniZnesek}
+          label={t("settings.doo.commute.amount")}
+          value={prevozMesecno}
           onChange={nastavi("prevozniStroskiMesecniZnesek")}
-          description="Prilagodi glede na dejansko razdaljo do dela."
+          description={t("settings.doo.commute.amountHint")}
         />
       )}
       <Vir href={`${FURS_ZAPOSLITEV}Povracila_stroskov_in_drugi_dohodki_iz_delovnega_razmerja.docx`}>
-        Vir: FURS, Povračila stroškov in drugi dohodki iz delovnega razmerja
+        {t("settings.source.fursReimbursements")}
       </Vir>
 
       {/* Onemogočen fieldset onemogoči tudi stikala v njem */}
@@ -234,48 +243,60 @@ export default function ExtraSettings({
         disabled={poslovodja}
         className="flex flex-col gap-3 disabled:opacity-60"
       >
-        {leZaZaposlene && (
-          <p className="text-sm text-muted">
-            Regres, božičnica in nagrada: {leZaZaposlene}
-          </p>
+        {poslovodja && (
+          <p className="text-sm text-muted">{t("settings.doo.employeesOnly")}</p>
         )}
         <ToggleOption
-          label="Regres za letni dopust"
-          description={`Neobdavčen do 100\u00a0% povprečne plače (${evri(currentSettings.povprecnaPlacaDavcnoLeto)}).`}
+          label={t("settings.doo.holiday.label")}
+          description={t("settings.doo.holiday.hint", {
+            amount: fmt.eur(currentSettings.povprecnaPlacaDavcnoLeto),
+          })}
           value={currentSettings.regres !== false}
           onValueChange={nastavi("regres")}
         />
         <Vir href={`${FURS_ZAPOSLITEV}Regres_za_letni_dopust.doc`}>
-          Vir: FURS, Regres za letni dopust
+          {t("settings.source.fursHoliday")}
         </Vir>
 
         <ToggleOption
-          label="Božičnica oziroma zimski regres"
-          description={`Pol minimalne plače (${evri(currentSettings.minimalnaPlaca / 2)}), brez dohodnine${currentSettings.bozicnicaOprostPrispevkov ? " in prispevkov" : "; prispevki se obračunajo"}.`}
+          label={t("settings.doo.christmas.label")}
+          description={t(
+            currentSettings.bozicnicaOprostPrispevkov
+              ? "settings.doo.christmas.hintExempt"
+              : "settings.doo.christmas.hintContributions",
+            { amount: fmt.eur(currentSettings.minimalnaPlaca / 2) }
+          )}
           value={currentSettings.bozicnica !== false}
           onValueChange={nastavi("bozicnica")}
         />
         <Vir href={`${FURS_ZAPOSLITEV}Dohodek_iz_delovnega_razmerja.doc`}>
-          Vir: FURS, Dohodek iz delovnega razmerja
+          {t("settings.source.fursEmployment")}
         </Vir>
 
         <ToggleOption
-          label="Nagrada za poslovno uspešnost"
-          description={`Neobdavčena do ${evri(nagradaMax)} (100\u00a0% povprečne plače${currentSettings.bozicnicaLocenOdNagrade ? "" : ", zmanjšano za božičnico"}). Prispevki se obračunajo.`}
+          label={t("term.performanceBonus")}
+          description={t(
+            currentSettings.bozicnicaLocenOdNagrade
+              ? "settings.doo.bonus.hintSeparate"
+              : "settings.doo.bonus.hintShared",
+            { amount: fmt.eur(nagradaMax) }
+          )}
           value={currentSettings.nagradaPoslovnaUspesnost !== false}
           onValueChange={nastavi("nagradaPoslovnaUspesnost")}
         />
         {currentSettings.nagradaPoslovnaUspesnost !== false && (
           <CurrencyInput
             icon={<CoinsEuroIcon className="size-5" />}
-            label="Znesek nagrade"
+            label={t("settings.doo.bonus.amount")}
             value={currentSettings.nagradaZnesek ?? nagradaMax}
             onChange={nastavi("nagradaZnesek")}
-            description={`Neobdavčeno največ ${evri(nagradaMax)}.`}
+            description={t("settings.doo.bonus.amountHint", {
+              amount: fmt.eur(nagradaMax),
+            })}
           />
         )}
         <Vir href={`${FURS_ZAPOSLITEV}Placilo_za_poslovno_uspesnost_za_izplacila_od_1_1_2023_dalje.doc`}>
-          Vir: FURS, Plačilo za poslovno uspešnost
+          {t("settings.source.fursBonus")}
         </Vir>
       </fieldset>
     </div>
@@ -294,10 +315,11 @@ export default function ExtraSettings({
   const olajsaveContent = (
     <div className="flex flex-col gap-3 py-2">
       <fieldset>
-        <legend className="mb-1 text-sm font-medium">Vzdrževani otroci</legend>
+        <legend className="mb-1 text-sm font-medium">
+          {t("settings.reliefs.children.legend")}
+        </legend>
         <p className="mb-2 text-xs text-muted">
-          Posebna olajšava zniža davčno osnovo za dohodnino. Velja za s.&nbsp;p. in
-          za plačo v d.&nbsp;o.&nbsp;o., ne pa za normirani s.&nbsp;p.
+          {t("settings.reliefs.children.hint")}
         </p>
         <div className="flex flex-wrap gap-1">
           {[0, 1, 2, 3, 4, 5].map((n) => (
@@ -314,46 +336,53 @@ export default function ExtraSettings({
         </div>
         {steviloOtrok > 0 && (
           <p className="mt-1 text-xs text-muted">
-            Olajšava: {evri(olajsavaZaOtroke)} na leto
+            {t("settings.reliefs.children.amount", {
+              amount: fmt.eur(olajsavaZaOtroke),
+            })}
           </p>
         )}
       </fieldset>
 
       <ToggleOption
-        label="Vzdrževani zakonec ali partner"
-        description={`Olajšava za vzdrževanega družinskega člana: ${evri(currentSettings.olajsavaZaDrugeClane)} na leto. Pogoj: zakonec ali partner nima lastnih dohodkov oziroma so ti pod zakonsko mejo.`}
+        label={t("settings.reliefs.partner.label")}
+        description={t("settings.reliefs.partner.hint", {
+          amount: fmt.eur(currentSettings.olajsavaZaDrugeClane),
+        })}
         value={currentSettings.vzdrzevaniDrugiClani === true}
         onValueChange={nastavi("vzdrzevaniDrugiClani")}
       />
       {olajsavaVzdrzevaniTotal > 0 && (
         <p className="rounded-lg bg-base-200 p-2 text-xs">
-          Skupna olajšava za vzdrževane družinske člane:{" "}
-          <span className="font-semibold">
-            {evri(olajsavaVzdrzevaniTotal)} na leto
-          </span>
+          <T
+            id="settings.reliefs.total"
+            values={{ amount: fmt.eur(olajsavaVzdrzevaniTotal) }}
+            tags={{ b: <span className="font-semibold" /> }}
+          />
         </p>
       )}
 
       <div className="divider my-0" />
 
       <ToggleOption
-        label="Dodatno pokojninsko zavarovanje (PDPZ)"
-        description={`Prostovoljno dodatno pokojninsko zavarovanje. Pri s. p. zniža davčno osnovo, pri d. o. o. premijo plača družba. Največ 24\u00a0% obveznih prispevkov za PIZ in ne več kot ${evri(currentSettings.pdpzMaxZnesek)} na leto.`}
+        label={t("settings.reliefs.pdpz.label")}
+        description={t("settings.reliefs.pdpz.hint", {
+          max: fmt.eur(currentSettings.pdpzMaxZnesek),
+        })}
         value={currentSettings.pdpz === true}
         onValueChange={nastavi("pdpz")}
       />
       {currentSettings.pdpz && (
         <CurrencyInput
           icon={<CoinsEuroIcon className="size-5" />}
-          label="Letni znesek PDPZ"
+          label={t("settings.reliefs.pdpz.amount")}
           value={currentSettings.pdpzZnesek ?? 2400}
           onChange={nastavi("pdpzZnesek")}
-          description={`Vpiši svoja vplačila, največ ${evri(currentSettings.pdpzMaxZnesek)} na leto.`}
+          description={t("settings.reliefs.pdpz.amountHint", {
+            max: fmt.eur(currentSettings.pdpzMaxZnesek),
+          })}
         />
       )}
-      <Vir href={lestvica}>
-        Vir: FURS, Lestvica za odmero dohodnine za leto 2026
-      </Vir>
+      <Vir href={lestvica}>{t("settings.source.fursRates")}</Vir>
     </div>
   );
 
@@ -361,17 +390,19 @@ export default function ExtraSettings({
     <div className="flex flex-col gap-3 py-2">
       <CurrencyInput
         icon={<CoinsEuroIcon className="size-5" />}
-        label="Povprečna mesečna plača"
+        label={t("settings.advanced.averageSalary")}
         value={currentSettings.averageIncomeLastYear}
         onChange={nastavi("averageIncomeLastYear")}
-        description="Vpliva na prispevke ter na najnižjo in najvišjo zavarovalno osnovo."
+        description={t("settings.advanced.averageSalaryHint")}
       />
       <CurrencyInput
         icon={<CoinsEuroIcon className="size-5" />}
-        label="Minimalna mesečna plača"
+        label={t("settings.advanced.minimumWage")}
         value={currentSettings.minimalnaPlaca}
         onChange={nastavi("minimalnaPlaca")}
-        description="Vpliva na plačo pri »D.&nbsp;o.&nbsp;o. – največ dividend« in na božičnico."
+        description={t("settings.advanced.minimumWageHint", {
+          mode: t("mode.DOOMinimalnaPlaca"),
+        })}
       />
     </div>
   );
@@ -379,10 +410,10 @@ export default function ExtraSettings({
   return (
     <Tabs
       tabs={[
-        { id: "olajsave", label: "Olajšave", content: olajsaveContent },
-        { id: "sp", label: "S. p.", content: spContent },
-        { id: "doo", label: "D. o. o.", content: dooContent },
-        { id: "napredno", label: "Napredno", content: naprednoContent },
+        { id: "olajsave", label: t("settings.tab.reliefs"), content: olajsaveContent },
+        { id: "sp", label: t("settings.tab.sp"), content: spContent },
+        { id: "doo", label: t("mode.DOO"), content: dooContent },
+        { id: "napredno", label: t("settings.tab.advanced"), content: naprednoContent },
       ]}
     />
   );

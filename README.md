@@ -37,7 +37,8 @@ d. o. o.
 - Tax constants per year (2025, 2026), each with links to official sources
 - Explainer articles (in Slovenian) on how to pay yourself out under each entity type, including popoldanski s. p.
 
-The site, articles, and tax terminology are in Slovenian.
+The calculator and the news page are in Slovenian (at `/`) and English (at
+`/en`). The articles and the stock and ETF page are in Slovenian only.
 
 > [!WARNING]
 > The calculations are informative only and may contain mistakes. They are not
@@ -45,7 +46,7 @@ The site, articles, and tax terminology are in Slovenian.
 
 ## Development
 
-Requires Node.js 20+ and Yarn 1.
+Requires Node.js 22.22+ and Yarn 1.
 
 ```sh
 yarn install
@@ -68,15 +69,6 @@ docker build -t obdavcen .
 docker run -p 3000:3000 obdavcen
 ```
 
-### Environment variables
-
-All optional. Without them, everything except the newsletter form works.
-
-| Variable              | Purpose                                    |
-| --------------------- | ------------------------------------------ |
-| `MAILERLITE_API_KEY`  | MailerLite API key for the newsletter form |
-| `MAILERLITE_GROUP_ID` | MailerLite group new subscribers join      |
-
 ## How it works
 
 Built with [React Router](https://reactrouter.com) (framework mode, Vite), React,
@@ -90,9 +82,23 @@ app/
 ├─ utils/prispevki.ts  # Social security contributions
 ├─ utils/dohodnina.ts  # Progressive income tax and relief
 ├─ utils/taxModes.ts   # Registry of entity types used by the chart and cards
+├─ i18n/locales/       # Translations: sl.po and en.po
 ├─ routes/             # Pages and MDX articles (izplacilo.*.mdx)
 └─ ui/                 # Shared components and page components
 ```
+
+### Translations
+
+UI text lives in two gettext catalogs, `app/i18n/locales/sl.po` and `en.po`.
+Each `msgid` is a stable key and each `msgstr` is an ICU-style message with
+`{values}`, plurals and `<tags>` for rich text. A small Vite plugin in
+`tools/i18n/` validates and precompiles them at build time, with no runtime
+dependency: every key must exist in both languages with the same values, and
+Slovenian plurals must cover all four forms. A page only ships the catalog of
+its own language.
+
+After editing a catalog, run `yarn i18n` (or keep `yarn dev` running) to
+regenerate `app/i18n/messages.generated.ts`, which types `t()` and `<T>`.
 
 To add a new tax year, copy the latest folder in `app/constants/`, update the
 values (with sources in comments), and register it in `app/constants/index.ts`.

@@ -3,7 +3,8 @@ import { Line } from "@visx/shape";
 import { Text } from "@visx/text";
 import { PatternLines } from "@visx/pattern";
 import { TaxZone } from "./types";
-import { taxModesByShortName } from "~/utils/taxModes";
+import { useI18n } from "~/i18n/react";
+import { allTaxModes } from "~/utils/taxModes";
 
 const taxZoneColors = ["#64748b", "#6b7280", "#71717a", "#737373"];
 
@@ -22,11 +23,12 @@ export function TaxZones({
   hoveredZoneIndex,
   colorful,
 }: TaxZonesProps) {
+  const { t } = useI18n();
   const getColor = (index: number, model: string) => {
     if (!colorful) {
       return taxZoneColors[index];
     }
-    return taxModesByShortName[model].color;
+    return allTaxModes[model].color;
   };
   return (
     <>
@@ -87,7 +89,7 @@ export function TaxZones({
                 fontSize={12}
                 fontWeight={index === hoveredZoneIndex ? 700 : 500}
               >
-                {zone.model}
+                {t(allTaxModes[zone.model].name)}
               </Text>
             </g>
           </React.Fragment>

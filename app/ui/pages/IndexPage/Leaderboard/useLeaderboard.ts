@@ -1,5 +1,7 @@
 import { useMemo } from "react";
 import type { SharedInputs, YearSettings } from "~/constants/types";
+import type { I18n } from "~/i18n/i18n";
+import { useI18n } from "~/i18n/react";
 import {
   brezOmejitev,
   getNotes,
@@ -45,7 +47,8 @@ function izracunaj(
   modeId: string,
   mode: TaxModeSettings,
   sharedInputs: SharedInputs,
-  settings: YearSettings
+  settings: YearSettings,
+  i18n: I18n
 ): Izracun {
   const result = mode.calculator(sharedInputs, settings) as TaxModeResult &
     Rezultat;
@@ -53,7 +56,7 @@ function izracunaj(
     modeId,
     mode,
     result,
-    notes: getNotes(modeId, result, sharedInputs, settings),
+    notes: getNotes(modeId, result, sharedInputs, settings, i18n),
   };
 }
 
@@ -71,7 +74,7 @@ function vVrstico(
     Math.abs(sharedInputs.revenue - davki - stroski - ostane) > 1
   ) {
     console.warn(
-      `${mode.shortName}: ostane + davki + stroški se ne seštejejo v prihodke`,
+      `${modeId}: ostane + davki + stroški se ne seštejejo v prihodke`,
       { ostane, davki, stroski, prihodki: sharedInputs.revenue }
     );
   }
@@ -125,6 +128,7 @@ export function useLeaderboard({
   imaZaposlitev: boolean;
   dooIzbira?: DOOIzbira;
 }) {
+  const i18n = useI18n();
   return useMemo(() => {
     // Vrstice v vrstnem redu iz taxModes; d. o. o. je ena vrstica na mestu
     // prve strategije
@@ -137,7 +141,7 @@ export function useLeaderboard({
     };
 
     for (const [modeId, mode] of Object.entries(modes)) {
-      const pogoj = getPogojZaposlitve(modeId, zaposlitev);
+      const pogoj = getPogojZaposlitve(modeId, zaposlitev, i18n);
       if (mode.group === "DOO") {
         if (dooMesto === -1) {
           dooMesto = vrstice.length;
@@ -148,7 +152,7 @@ export function useLeaderboard({
         }
         if (!pogoj) {
           dooIzracuni.push(
-            izracunaj(modeId, mode, sharedInputs, currentSettings)
+            izracunaj(modeId, mode, sharedInputs, currentSettings, i18n)
           );
         }
         continue;
@@ -159,7 +163,7 @@ export function useLeaderboard({
           : {
               id: modeId,
               ...vVrstico(
-                izracunaj(modeId, mode, sharedInputs, currentSettings),
+                izracunaj(modeId, mode, sharedInputs, currentSettings, i18n),
                 sharedInputs
               ),
             }
@@ -212,5 +216,5 @@ export function useLeaderboard({
           : undefined,
       manjkaPlaca: imaZaposlitev && !zaposlitev.imaPlaco,
     };
-  }, [modes, sharedInputs, currentSettings, imaZaposlitev, dooIzbira]);
+  }, [modes, sharedInputs, currentSettings, imaZaposlitev, dooIzbira, i18n]);
 }

@@ -1,0 +1,1247 @@
+# English copy of obdavcen.si, written for English speakers living in
+# Slovenia: expats, digital nomads and remote workers deciding how to run
+# their work. Slovenian legal terms (s.p., d.o.o., regres, FURS) stay where
+# readers will meet them in real life; everything else is plain English.
+#
+# Keys must match sl.po. Run `yarn i18n` (or keep `yarn dev` running) after
+# editing.
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+# == meta ==
+
+msgid "meta.imageAlt"
+msgstr "obdavcen.si – tax and contributions for a flat-rate s.p., regular s.p. and d.o.o., compared"
+
+msgid "meta.home.title"
+msgstr "Slovenian tax calculator 2026: s.p. or d.o.o.?"
+
+msgid "meta.home.description"
+msgstr "Compare tax and social contributions for a flat-rate s.p., a regular s.p. and a d.o.o. in Slovenia in 2026. Enter your yearly revenue and expenses and see which one leaves you the most."
+
+msgid "meta.home.keywords"
+msgstr "Slovenia tax calculator, s.p. vs d.o.o., flat-rate s.p., normiranec, freelancer tax Slovenia, income tax 2026, d.o.o. dividends"
+
+# == nav ==
+
+msgid "nav.compare"
+msgstr "Compare"
+
+msgid "nav.news"
+msgstr "What's new in 2026"
+
+msgid "nav.investing"
+msgstr "Shares and ETFs"
+
+msgid "nav.inSlovenian"
+msgstr "in Slovenian"
+
+# == error ==
+
+msgid "error.title"
+msgstr "Error | obdavcen.si"
+
+msgid "error.heading"
+msgstr "Something went wrong"
+
+msgid "error.body"
+msgstr "Please try again in a moment."
+
+msgid "error.notFound.title"
+msgstr "Page not found | obdavcen.si"
+
+msgid "error.notFound.heading"
+msgstr "This page doesn't exist"
+
+msgid "error.notFound.body"
+msgstr "The link may be wrong, or the page has been taken down."
+
+msgid "error.backToCalculator"
+msgstr "Back to the calculator"
+
+# == mode ==
+# Names are the same in the comparison, the chart and every explanation.
+
+msgid "mode.SP"
+msgstr "Regular s.p."
+
+msgid "mode.SP.about"
+msgstr "You pay income tax and contributions on your profit."
+
+msgid "mode.NormiraniSP"
+msgstr "Flat-rate s.p."
+
+msgid "mode.NormiraniSP.about"
+msgstr "A fixed share of your revenue counts as expenses, so you never have to prove what you spent."
+
+msgid "mode.DOO"
+msgstr "d.o.o."
+
+msgid "mode.DOONajvecjaPlaca"
+msgstr "d.o.o. – all salary"
+
+msgid "mode.DOONajvecjaPlaca.strategy"
+msgstr "All salary"
+
+msgid "mode.DOONajvecjaPlaca.about"
+msgstr "You pay yourself all the profit as salary and take no dividends."
+
+msgid "mode.DOOMinimalnaPlaca"
+msgstr "d.o.o. – max dividends"
+
+msgid "mode.DOOMinimalnaPlaca.strategy"
+msgstr "Max dividends"
+
+msgid "mode.DOOMinimalnaPlaca.about"
+msgstr "You pay yourself the minimum wage and take the rest of the profit as dividends."
+
+msgid "mode.DOOPoljubnaPlaca"
+msgstr "d.o.o. – custom salary"
+
+msgid "mode.DOOPoljubnaPlaca.strategy"
+msgstr "Custom salary"
+
+msgid "mode.DOOPoljubnaPlaca.about"
+msgstr "You pick your own salary and take the rest of the profit as dividends."
+
+msgid "mode.TujiDelodajalec"
+msgstr "Employed by a foreign company"
+
+msgid "mode.TujiDelodajalec.about"
+msgstr "You pay the contributions and income tax on your salary yourself."
+
+msgid "mode.SlovenskiDelodajalec"
+msgstr "Employed by a Slovenian company"
+
+msgid "mode.SlovenskiDelodajalec.about"
+msgstr "Revenue here is everything you cost your employer: salary and contributions, holiday allowance, Christmas bonus and reimbursements."
+
+msgid "mode.PodjemnaPogodba"
+msgstr "Contract work"
+
+msgid "mode.PodjemnaPogodba.about"
+msgstr "A podjemna or avtorska pogodba for a specific job. No business to register."
+
+msgid "mode.PopoldanskiSP"
+msgstr "Side s.p."
+
+msgid "mode.PopoldanskiSP.about"
+msgstr "Flat monthly contributions, and the profit is taxed together with your salary."
+
+msgid "mode.NormiraniPopoldanskiSP"
+msgstr "Flat-rate side s.p."
+
+msgid "mode.NormiraniPopoldanskiSP.about"
+msgstr "Flat monthly contributions and a final tax that your salary doesn't affect."
+
+msgid "mode.DOOObZaposlitvi"
+msgstr "d.o.o. alongside a job"
+
+msgid "mode.DOOObZaposlitvi.about"
+msgstr "No salary: you take all the profit as dividends."
+
+# == term ==
+# Terms that recur across the comparison, breakdowns, settings and news.
+
+msgid "term.revenue"
+msgstr "Revenue"
+
+msgid "term.expenses"
+msgstr "Expenses"
+
+msgid "term.youKeep"
+msgstr "You keep"
+
+msgid "term.taxesAndContributions"
+msgstr "Tax and contributions"
+
+msgid "term.incomeTax"
+msgstr "Income tax"
+
+msgid "term.contributions"
+msgstr "Contributions"
+
+msgid "term.taxBase"
+msgstr "Taxable income"
+
+msgid "term.corporateTax"
+msgstr "Corporate income tax"
+
+msgid "term.dividendTax"
+msgstr "Dividend tax"
+
+msgid "term.dividends"
+msgstr "Dividends"
+
+msgid "term.generalRelief"
+msgstr "General allowance"
+
+msgid "term.dependantsRelief"
+msgstr "Dependants' allowance"
+
+msgid "term.pension"
+msgstr "Pension (PIZ)"
+
+msgid "term.health"
+msgstr "Health insurance"
+
+msgid "term.parental"
+msgstr "Parental protection"
+
+msgid "term.unemployment"
+msgstr "Unemployment insurance"
+
+msgid "term.injury"
+msgstr "Workplace injury"
+
+msgid "term.longTermCare"
+msgstr "Long-term care"
+
+msgid "term.ozp"
+msgstr "Compulsory health contribution (OZP)"
+
+msgid "term.insuranceBase"
+msgstr "Contribution base"
+
+msgid "term.deemedExpenses"
+msgstr "Deemed expenses"
+
+msgid "term.marginalRate"
+msgstr "Marginal rate"
+
+msgid "term.gross1"
+msgstr "Gross salary"
+
+msgid "term.gross2"
+msgstr "Total cost to the company"
+
+msgid "term.netSalary"
+msgstr "Net salary"
+
+msgid "term.meal"
+msgstr "Meal allowance"
+
+msgid "term.commute"
+msgstr "Commuting allowance"
+
+msgid "term.holidayAllowance"
+msgstr "Holiday allowance (regres)"
+
+msgid "term.christmasBonus"
+msgstr "Christmas bonus"
+
+msgid "term.performanceBonus"
+msgstr "Performance bonus"
+
+msgid "term.pdpz"
+msgstr "Supplementary pension insurance"
+
+msgid "term.minimumWage"
+msgstr "Minimum wage"
+
+msgid "term.perMonth"
+msgstr "{amount} a month"
+
+# == home ==
+
+msgid "home.note.lowRevenue"
+msgstr "Below {threshold} of revenue, the calculation assumes you're insured or employed full-time for the whole year. It leaves out part-time work, starting mid-year, health insurance paid by your municipality, and the lower minimum contribution base for an s.p. under ZIURS, which isn't in force yet."
+
+msgid "home.title"
+msgstr "Flat-rate s.p., regular s.p. or d.o.o.?"
+
+msgid "home.lead"
+msgstr "Enter what you expect to earn in a year and see which setup leaves you the most once {year} tax and social contributions are paid."
+
+msgid "home.audience"
+msgstr "Built mainly for people in Slovenia who work remotely for clients or employers abroad."
+
+msgid "home.chart.title"
+msgstr "Which option pays off at which revenue?"
+
+msgid "home.chart.caption"
+msgstr "The chart assumes you don't have a regular job."
+
+msgid "home.chart.onlyBest"
+msgstr "Show only the best option"
+
+msgid "home.assumptions.title"
+msgstr "What the numbers assume"
+
+msgid "home.note.beta"
+msgstr "This is an early version and may contain mistakes or inaccuracies. Treat the numbers with care."
+
+msgid "home.note.accounting"
+msgstr "Accounting fees aren't included. Add them to your expenses – they're usually higher for a d.o.o."
+
+msgid "home.assumption.audience"
+msgstr "The calculations are aimed at freelancers who mostly work for foreign companies on yearly contracts"
+
+msgid "home.assumption.informative"
+msgstr "Everything here is for guidance only. For advice that fits your situation, talk to an accountant or tax adviser"
+
+msgid "home.assumption.year"
+msgstr "The calculation follows the rules <em>for the 2026 tax year</em>, including the ZPZR-A amendment of March 2026, but not the ZIURS act, which goes to a referendum on 6 December 2026"
+
+msgid "home.assumption.doo"
+msgstr "For a d.o.o., the calculation assumes your company employs you, and includes <em>holiday allowance (regres), a Christmas bonus and a performance bonus</em>. You can change this in the settings"
+
+# == inputs ==
+
+msgid "inputs.settingsChanged"
+msgstr "Settings changed"
+
+msgid "inputs.salary.belowMinimum"
+msgstr "A full-time job pays at least {amount} gross a year (12 times the monthly minimum wage)."
+
+msgid "inputs.salary.perMonth"
+msgstr "{amount} gross a month"
+
+msgid "inputs.employment.question"
+msgstr "Do you already have a regular job?"
+
+msgid "inputs.employment.no"
+msgstr "No, this will be my only income"
+
+msgid "inputs.employment.yes"
+msgstr "Yes, this is on top of my salary"
+
+msgid "inputs.moreSettings"
+msgstr "More settings"
+
+msgid "inputs.moreSettingsWithTopics"
+msgstr "More settings (allowances, first year of an s.p., d.o.o.)"
+
+msgid "inputs.dialog.title"
+msgstr "More settings"
+
+msgid "inputs.dialog.close"
+msgstr "Close"
+
+msgid "inputs.salary.labelShort"
+msgstr "Gross salary"
+
+msgid "inputs.salary.label"
+msgstr "Yearly gross salary from your job"
+
+msgid "inputs.salary.placeholder"
+msgstr "e.g. {amount}"
+
+msgid "inputs.salary.compared"
+msgstr "We compare a side s.p., a flat-rate side s.p. and a d.o.o. you run alongside your job."
+
+msgid "inputs.revenue.label"
+msgstr "Yearly revenue"
+
+msgid "inputs.revenue.hint"
+msgstr "What you'll invoice in a year, excluding VAT. If you're employed, enter what you cost your employer per year: your gross salary if they're abroad, plus their contributions, holiday allowance and reimbursements if they're Slovenian."
+
+msgid "inputs.revenue.hintEmployed"
+msgstr "What your business brings in on top of your salary, excluding VAT."
+
+msgid "inputs.expenses.label"
+msgstr "Yearly expenses"
+
+msgid "inputs.expenses.hint"
+msgstr "Business costs such as equipment, software and accounting. With a regular s.p. or a d.o.o. they lower your tax. With the other options you pay them out of what you keep."
+
+msgid "inputs.increase"
+msgstr "Increase by {amount}"
+
+msgid "inputs.decrease"
+msgstr "Decrease by {amount}"
+
+# == settings ==
+
+msgid "settings.tab.reliefs"
+msgstr "Allowances"
+
+msgid "settings.tab.sp"
+msgstr "s.p."
+
+msgid "settings.tab.advanced"
+msgstr "Advanced"
+
+msgid "settings.sp.reduced.legend"
+msgstr "Lower contributions for a new s.p."
+
+msgid "settings.sp.reduced.none"
+msgstr "No reduction"
+
+msgid "settings.sp.reduced.first"
+msgstr "First year – pension contributions (PIZ) 50% lower"
+
+msgid "settings.sp.reduced.firstHint"
+msgstr "The first 12 months after you first register"
+
+msgid "settings.sp.reduced.second"
+msgstr "Second year – pension contributions (PIZ) 30% lower"
+
+msgid "settings.sp.reduced.secondHint"
+msgstr "Months 13 to 24 of trading"
+
+msgid "settings.sp.lastYear.label"
+msgstr "Last year's contributions (regular or flat-rate s.p.)"
+
+msgid "settings.sp.lastYear.placeholder"
+msgstr "Estimate for me"
+
+msgid "settings.sp.lastYear.minimum"
+msgstr "Minimum contributions"
+
+msgid "settings.sp.lastYear.normirani"
+msgstr "Flat-rate s.p., same revenue"
+
+msgid "settings.sp.lastYear.sp"
+msgstr "Regular s.p., same revenue"
+
+msgid "settings.sp.lastYear.choose"
+msgstr "Use"
+
+msgid "settings.sp.lastYear.hint"
+msgstr "Contributions depend on your profit and on what you paid last year. Leave this empty and we'll estimate it as if last year's revenue was the same."
+
+msgid "settings.doo.director.label"
+msgstr "Director without an employment contract"
+
+msgid "settings.doo.director.hint"
+msgstr "Turn this on if you direct your own company without an employment contract and aren't insured on any other basis (insurance basis 040, Article 16 of ZPIZ-2). Contributions are then charged on at least 90% of the average salary and at most 3.5 times the average salary. Holiday allowance, the Christmas bonus and the tax-free performance bonus are employee rights, so you don't get them. If your company employs you, you're insured as an employee (basis 001) and the minimum base is 60% of the average salary."
+
+msgid "settings.doo.meal.hint"
+msgstr "Lunch money for every working day: {perDay} a day × 21 days × 12 months = {perYear} a year. Tax-free up to the legal limit."
+
+msgid "settings.doo.commute.hint"
+msgstr "Travel to and from work: {perMonth} a month, {perYear} a year. Tax-free up to {perKm} per kilometre, and in any case up to at least {minPerMonth} a month."
+
+msgid "settings.doo.commute.amount"
+msgstr "Monthly commuting allowance"
+
+msgid "settings.doo.commute.amountHint"
+msgstr "Adjust it to your actual distance to work."
+
+msgid "settings.doo.employeesOnly"
+msgstr "Holiday allowance, Christmas bonus and performance bonus are only for people with an employment contract."
+
+msgid "settings.doo.holiday.label"
+msgstr "Holiday allowance (regres)"
+
+msgid "settings.doo.holiday.hint"
+msgstr "Tax-free up to 100% of the average salary ({amount})."
+
+msgid "settings.doo.christmas.label"
+msgstr "Christmas bonus (winter allowance)"
+
+msgid "settings.doo.christmas.hintExempt"
+msgstr "Half the minimum wage ({amount}), free of income tax and contributions."
+
+msgid "settings.doo.christmas.hintContributions"
+msgstr "Half the minimum wage ({amount}). No income tax, but contributions apply."
+
+msgid "settings.doo.bonus.hintShared"
+msgstr "Tax-free up to {amount}: 100% of the average salary, minus the Christmas bonus. Contributions apply."
+
+msgid "settings.doo.bonus.hintSeparate"
+msgstr "Tax-free up to {amount}, which is 100% of the average salary. Contributions apply."
+
+msgid "settings.doo.bonus.amount"
+msgstr "Bonus amount"
+
+msgid "settings.doo.bonus.amountHint"
+msgstr "Tax-free up to {amount}."
+
+msgid "settings.reliefs.children.legend"
+msgstr "Dependent children"
+
+msgid "settings.reliefs.children.hint"
+msgstr "The child allowance lowers your taxable income. It applies to a regular s.p. and to a d.o.o. salary, but not to a flat-rate s.p."
+
+msgid "settings.reliefs.children.amount"
+msgstr "Allowance: {amount} a year"
+
+msgid "settings.reliefs.partner.label"
+msgstr "Dependent spouse or partner"
+
+msgid "settings.reliefs.partner.hint"
+msgstr "Dependant's allowance: {amount} a year. Your spouse or partner must have no income of their own, or income below the legal limit."
+
+msgid "settings.reliefs.total"
+msgstr "Total dependants' allowance: <b>{amount} a year</b>"
+
+msgid "settings.reliefs.pdpz.label"
+msgstr "Supplementary pension insurance (PDPZ)"
+
+msgid "settings.reliefs.pdpz.hint"
+msgstr "Voluntary supplementary pension insurance. With an s.p. it lowers your taxable income; with a d.o.o. the company pays the premium. Up to 24% of your compulsory pension contributions (PIZ), and no more than {max} a year."
+
+msgid "settings.reliefs.pdpz.amount"
+msgstr "Yearly PDPZ payments"
+
+msgid "settings.reliefs.pdpz.amountHint"
+msgstr "Enter what you pay in, up to {max} a year."
+
+msgid "settings.advanced.averageSalary"
+msgstr "Average monthly salary"
+
+msgid "settings.advanced.averageSalaryHint"
+msgstr "Affects contributions and the minimum and maximum contribution base."
+
+msgid "settings.advanced.minimumWage"
+msgstr "Monthly minimum wage"
+
+msgid "settings.advanced.minimumWageHint"
+msgstr "Sets the salary in “{mode}” and the Christmas bonus."
+
+msgid "settings.source.zpiz"
+msgstr "Source: ZPIZ-2, Article 145 (in Slovenian)"
+
+msgid "settings.source.fursDirectors"
+msgstr "Source: FURS guidance on contributions for company owners (in Slovenian)"
+
+msgid "settings.source.fursReimbursements"
+msgstr "Source: FURS guidance on work-related reimbursements (in Slovenian)"
+
+msgid "settings.source.fursHoliday"
+msgstr "Source: FURS guidance on holiday allowance (in Slovenian)"
+
+msgid "settings.source.fursEmployment"
+msgstr "Source: FURS guidance on employment income (in Slovenian)"
+
+msgid "settings.source.fursBonus"
+msgstr "Source: FURS guidance on performance bonuses (in Slovenian)"
+
+msgid "settings.source.fursRates"
+msgstr "Source: FURS income tax rates and allowances for 2026 (in Slovenian)"
+
+# == leaderboard ==
+
+msgid "leaderboard.heading"
+msgstr "Your options compared"
+
+msgid "leaderboard.heading.job"
+msgstr "Your options alongside a regular job"
+
+msgid "leaderboard.summary.needsSalary"
+msgstr "Enter your annual gross salary from your job to compare the options you have alongside it."
+
+msgid "leaderboard.summary.needsRevenue"
+msgstr "Enter your revenue to compare the options."
+
+# <name> is an option's name, <amount> an amount
+msgid "leaderboard.summary.best"
+msgstr "On {revenue} of revenue, you keep the most with <name>{best}</name>: <amount>{yearly}</amount> a year, or <amount>{monthly}</amount> a month."
+
+msgid "leaderboard.summary.bestAlongsideJob"
+msgstr "Of {revenue} in extra revenue on top of your salary, you keep the most with <name>{best}</name>: <amount>{yearly}</amount> a year."
+
+# {caveat} is e.g. "it's only suitable for occasional work" (note.*.summary)
+msgid "leaderboard.summary.bestWithCaveat"
+msgstr "You keep the most with <name>{best}</name> ({bestYearly}), but {caveat}. Of the options without restrictions, <name>{alternative}</name> leaves you the most: <amount>{yearly}</amount> a year."
+
+msgid "leaderboard.info.alongsideJob"
+msgstr "Only the tax and contributions on your extra revenue are counted, not those on your salary."
+
+msgid "leaderboard.moreAbout"
+msgstr "More about it (in Slovenian)"
+
+msgid "leaderboard.why"
+msgstr "{reason} – why?"
+
+msgid "leaderboard.action.firstYearSP"
+msgstr "Use first-year rates"
+
+msgid "leaderboard.action.noReductionSP"
+msgstr "Use full rates"
+
+msgid "leaderboard.action.haveJob"
+msgstr "I have a regular job"
+
+msgid "leaderboard.action.enterSalary"
+msgstr "Enter your salary"
+
+msgid "leaderboard.action.noJob"
+msgstr "Calculate without a job"
+
+msgid "leaderboard.bar.loss"
+msgstr "Loss {amount}"
+
+msgid "leaderboard.bar.label"
+msgstr "You keep {kept} ({keptShare}), tax and contributions {taxes} ({taxesShare})"
+
+msgid "leaderboard.bar.labelWithExpenses"
+msgstr "You keep {kept} ({keptShare}), tax and contributions {taxes} ({taxesShare}), expenses {expenses} ({expensesShare})"
+
+msgid "leaderboard.doo.legend"
+msgstr "How do you take money out of the d.o.o.?"
+
+msgid "leaderboard.doo.youKeep"
+msgstr "You keep {amount}"
+
+msgid "leaderboard.doo.setSalary"
+msgstr "You set the salary"
+
+msgid "leaderboard.doo.best"
+msgstr "best"
+
+msgid "leaderboard.doo.salary"
+msgstr "Annual gross salary"
+
+msgid "leaderboard.doo.salaryMonthly"
+msgstr "{amount} gross a month"
+
+msgid "leaderboard.doo.showBest"
+msgstr "Show the best option"
+
+# == notes ==
+
+msgid "note.overLimit.short"
+msgstr "Over the {limit} cap"
+
+msgid "note.normirani.overLimit"
+msgstr "A flat-rate s.p. is only allowed up to {limit} of revenue."
+
+msgid "note.normiraniPopoldanski.overLimit"
+msgstr "A flat-rate side s.p. is only allowed up to {limit} of revenue."
+
+msgid "note.normirani.expensesHigher"
+msgstr "Your expenses ({expenses}) are higher than the deemed expenses ({deemed}). A flat-rate s.p. can't claim what you actually spend, so a regular s.p. may work out better."
+
+msgid "note.sp.firstYear"
+msgstr "Opening an s.p. for the first time? Your pension contributions (PIZ) are 50% lower in the first year and 30% lower in the second."
+
+msgid "note.sp.reducedFirst"
+msgstr "This includes the first-year cut: pension contributions (PIZ) are 50% lower."
+
+msgid "note.sp.reducedSecond"
+msgstr "This includes the second-year cut: pension contributions (PIZ) are 30% lower."
+
+msgid "note.loss.short"
+msgstr "Makes a loss"
+
+msgid "note.doo.lossAtSalary"
+msgstr "At the salary you chose, the d.o.o. makes a loss of {loss}, which you cover yourself."
+
+msgid "note.doo.lossAtSalary.summary"
+msgstr "it makes a loss at the salary you chose"
+
+msgid "note.doo.belowMinimum.short"
+msgstr "Can't cover the minimum wage"
+
+msgid "note.doo.belowMinimum"
+msgstr "At this revenue, the d.o.o. can't pay the minimum wage with contributions and allowances. It makes a loss of {loss}, which you cover yourself."
+
+msgid "note.doo.belowMinimum.summary"
+msgstr "it can't cover the minimum wage at this revenue"
+
+msgid "note.belowMinimumWage.short"
+msgstr "Below the minimum wage"
+
+msgid "note.doo.salaryBelowMinimum"
+msgstr "A full-time employee must earn at least the minimum wage: {amount} gross a year."
+
+msgid "note.doo.salaryBelowMinimum.summary"
+msgstr "the salary you chose is below the minimum wage"
+
+msgid "note.slovenianEmployer.belowMinimum"
+msgstr "A full-time employee must earn at least the minimum wage. With contributions, holiday allowance, Christmas bonus and reimbursements, that costs an employer about {cost} a year."
+
+msgid "note.slovenianEmployer.short"
+msgstr "Only if a Slovenian company hires you"
+
+msgid "note.slovenianEmployer"
+msgstr "Applies if a Slovenian company employs you. If your offer gives a gross salary, add the employer's contributions ({rate}), holiday allowance, Christmas bonus and meal allowance on top."
+
+msgid "note.slovenianEmployer.summary"
+msgstr "it only applies if a Slovenian company employs you"
+
+msgid "note.contract.short"
+msgstr "Occasional work only"
+
+msgid "note.contract"
+msgstr "Only suitable for occasional work. If you work for the same client all the time, it can count as disguised employment."
+
+msgid "note.contract.summary"
+msgstr "it's only suitable for occasional work"
+
+msgid "note.foreignEmployer.short"
+msgstr "Only if a foreign company hires you"
+
+msgid "note.foreignEmployer"
+msgstr "Applies if a foreign company employs you on an employment contract and has no branch in Slovenia. If you send invoices, this option isn't open to you."
+
+msgid "note.foreignEmployer.summary"
+msgstr "it only applies if a foreign company employs you"
+
+msgid "note.dooAlongsideJob.loss"
+msgstr "Your expenses are higher than your revenue, so the d.o.o. makes a loss of {loss}."
+
+msgid "note.dooAlongsideJob.loss.summary"
+msgstr "it makes a loss"
+
+msgid "note.needsJob.short"
+msgstr "Only alongside a regular job"
+
+msgid "note.needsJob.doo"
+msgstr "This applies if you have a regular job elsewhere and take no salary from the d.o.o."
+
+msgid "note.needsJob.sp"
+msgstr "You can open a side s.p. if you have a full-time job. To work it out, we need your salary from that job."
+
+msgid "note.needsSalary.short"
+msgstr "Enter your salary"
+
+msgid "note.needsSalary"
+msgstr "To work this out, we need your annual gross salary from your job."
+
+msgid "note.withoutJob.short"
+msgstr "Only without a regular job"
+
+# {row} is the name of the row with the calculation alongside a job
+msgid "note.withoutJob.sp"
+msgstr "With a full-time job, your s.p. is a side s.p.: you're insured through your job and only pay flat contributions. You'll find it in the “{row}” row."
+
+msgid "note.withoutJob.doo"
+msgstr "With a regular job, we compare a d.o.o. that pays you no salary. You'll find it in the “{row}” row."
+
+msgid "note.withoutJob.foreignEmployer"
+msgstr "This assumes the job with the foreign company is your only job."
+
+msgid "note.withoutJob.slovenianEmployer"
+msgstr "This assumes the job with the Slovenian company is your only job."
+
+msgid "note.withoutJob.contract"
+msgstr "This assumes you have no other job: it includes paying for your own health insurance, and the income isn't taxed together with a salary."
+
+msgid "note.withoutJob.other"
+msgstr "This assumes you have no regular job."
+
+# == breakdown ==
+
+msgid "breakdown.youKeep.tooltip"
+msgstr "Revenue − tax and contributions − expenses"
+
+msgid "breakdown.ozp.from"
+msgstr "{amount} from {date}"
+
+msgid "breakdown.flatContributions"
+msgstr "Flat-rate contributions"
+
+msgid "breakdown.flat.pensionInjury"
+msgstr "PIZ – injury at work"
+
+msgid "breakdown.flat.pensionInjury.tooltip"
+msgstr "A flat amount. Your s.p. doesn't add to your pension record."
+
+msgid "breakdown.flat.healthInjury"
+msgstr "Health – injury at work"
+
+msgid "breakdown.flat.healthInjury.tooltip"
+msgstr "0.53% of the average salary"
+
+msgid "breakdown.flat.health.tooltip"
+msgstr "6.36% of a quarter of the average salary"
+
+msgid "breakdown.flat.longTermCare.tooltip"
+msgstr "1% of a quarter of the average salary"
+
+msgid "breakdown.bracket.upTo"
+msgstr "Up to {amount}"
+
+msgid "breakdown.bracket.over"
+msgstr "Over {amount}"
+
+msgid "breakdown.band.upTo"
+msgstr "Revenue up to {amount}"
+
+msgid "breakdown.band.over"
+msgstr "Revenue over {amount}"
+
+msgid "breakdown.marginalRate"
+msgstr "{rate} marginal rate"
+
+msgid "breakdown.ofBase"
+msgstr "{rate} of the base"
+
+msgid "breakdown.taxBase.salary"
+msgstr "Gross salary − employee contributions − OZP − allowances"
+
+msgid "breakdown.taxBase.sp"
+msgstr "Revenue − expenses − contributions − allowances"
+
+msgid "breakdown.taxBase.deemed"
+msgstr "Revenue − deemed expenses"
+
+msgid "breakdown.deemedExpenses.share"
+msgstr "{share} of revenue"
+
+msgid "breakdown.incomeTax.final"
+msgstr "A final tax – your salary doesn't affect it"
+
+msgid "breakdown.pdpzRelief"
+msgstr "Supplementary pension allowance"
+
+msgid "breakdown.spRevenue"
+msgstr "s.p. revenue"
+
+msgid "breakdown.grossSalary"
+msgstr "Gross salary"
+
+msgid "breakdown.insuranceBase.tooltip"
+msgstr "Set by your profit, between the minimum and maximum base"
+
+msgid "breakdown.profitForContributions"
+msgstr "Profit used for contributions"
+
+msgid "breakdown.lastYearContributions"
+msgstr "Last year's contributions"
+
+msgid "breakdown.lastYearContributions.tooltip"
+msgstr "Estimated as if last year's revenue had been the same"
+
+msgid "breakdown.contributionsOnBase"
+msgstr "Contributions on the base"
+
+msgid "breakdown.contributionBase"
+msgstr "Contribution base"
+
+msgid "breakdown.contributionBase.director"
+msgstr "Your gross salary, but no less than 90% and no more than 3.5 times the average salary"
+
+msgid "breakdown.contributionBase.employee"
+msgstr "Your gross salary; employer contributions are due on at least 60% of the average salary"
+
+msgid "breakdown.employeeContributions"
+msgstr "Employee contributions (from salary)"
+
+msgid "breakdown.employeeContributions.tooltip"
+msgstr "{rate} plus OZP"
+
+msgid "breakdown.employerContributions"
+msgstr "Employer contributions (on top of salary)"
+
+msgid "breakdown.minimumBaseTopUp"
+msgstr "Top-up to the minimum base"
+
+msgid "breakdown.minimumBaseTopUp.tooltip"
+msgstr "The company pays the employee contributions on the gap up to 60% of the average salary"
+
+msgid "breakdown.christmasContributions"
+msgstr "Contributions on the Christmas bonus"
+
+msgid "breakdown.bonusContributions"
+msgstr "Contributions on the performance bonus"
+
+msgid "breakdown.bothContributions.tooltip"
+msgstr "Employee and employer contributions"
+
+msgid "breakdown.gross2.tooltip"
+msgstr "Gross salary plus employer contributions"
+
+msgid "breakdown.companyLoss"
+msgstr "Company loss"
+
+msgid "breakdown.companyLoss.tooltip"
+msgstr "You cover it yourself"
+
+msgid "breakdown.dividends.tooltip"
+msgstr "After corporate income tax and dividend tax"
+
+msgid "breakdown.meal.tooltip"
+msgstr "Lunch money for working days – tax-free"
+
+msgid "breakdown.commute.tooltip"
+msgstr "Travel costs to work – tax-free"
+
+msgid "breakdown.holidayAllowance.tooltip"
+msgstr "Annual holiday pay – tax-free up to the average monthly salary"
+
+msgid "breakdown.pdpz.tooltip"
+msgstr "Premium paid by the company – tax-free up to 24% of your compulsory pension contributions, {max} at most"
+
+msgid "breakdown.christmasBonus.tooltip"
+msgstr "Also called zimski regres (winter allowance)"
+
+msgid "breakdown.performanceBonus.tooltip"
+msgstr "Tax-free up to the average monthly salary"
+
+msgid "breakdown.corporateTax.tooltip"
+msgstr "Tax on the company's profit"
+
+msgid "breakdown.corporateTax.profit"
+msgstr "Tax on the company's profit of {amount}"
+
+msgid "breakdown.expenses.notDeductible"
+msgstr "Not tax-deductible – they come out of your net salary"
+
+msgid "breakdown.expenses.lowerProfit"
+msgstr "They reduce the company's profit"
+
+msgid "breakdown.expenses.lowerTaxBase"
+msgstr "They reduce your taxable income"
+
+msgid "breakdown.expenses.deemedInstead"
+msgstr "They don't lower your tax – deemed expenses count instead"
+
+msgid "breakdown.expenses.contractDeemed"
+msgstr "Actual expenses don't count – only a standard {rate} is deducted"
+
+msgid "breakdown.payout.sp"
+msgstr "You move the profit from your business account to your personal one, with no further tax."
+
+msgid "breakdown.payout.sideSp"
+msgstr "You move the profit from your business account to your personal one, with no further tax. Your salary from your job isn't included here."
+
+msgid "breakdown.payout.contract"
+msgstr "The client pays you the full contract amount, and you pay the tax and contributions yourself."
+
+msgid "breakdown.payout.foreignEmployer"
+msgstr "Your employer pays you the full gross salary. You pay all the contributions, including the employer's share, and the income tax yourself."
+
+msgid "breakdown.payout.slovenianEmployer"
+msgstr "Your employer pays you your net salary, holiday allowance, Christmas bonus and reimbursements, and handles the contributions and income tax."
+
+msgid "breakdown.payout.doo"
+msgstr "The company pays you a net salary, dividends and other payments that are tax-free up to the legal limits."
+
+msgid "breakdown.payout.dooJob"
+msgstr "You take the company's profit as dividends, which don't change the income tax on your salary. Your salary from your job isn't included here."
+
+msgid "breakdown.payout.dooJobLoss"
+msgstr "The company makes a loss, which you cover yourself. Your salary from your job isn't included here."
+
+msgid "breakdown.contract.contributions"
+msgstr "Contributions on the contract"
+
+msgid "breakdown.contract.contributions.tooltip"
+msgstr "Base: {base}, which is your income minus a standard {rate} for expenses"
+
+msgid "breakdown.contract.pensionRecipient"
+msgstr "PIZ – your share"
+
+msgid "breakdown.contract.pensionPayer"
+msgstr "PIZ – client's share"
+
+msgid "breakdown.contract.pensionPayer.tooltip"
+msgstr "You pay this too, because a foreign client doesn't withhold Slovenian tax"
+
+msgid "breakdown.contract.selfHealth"
+msgstr "Health insurance (self-paid)"
+
+msgid "breakdown.contract.selfHealth.tooltip"
+msgstr "A contract doesn't come with health insurance. Unless you're covered some other way, you insure yourself."
+
+msgid "breakdown.contract.selfLongTermCare"
+msgstr "Long-term care (self-paid)"
+
+msgid "breakdown.contract.selfLongTermCare.tooltip"
+msgstr "As a self-payer you also pay {amount} a month (1% of a quarter of the average salary)"
+
+msgid "breakdown.contract.incomeTax.tooltip"
+msgstr "Taxable income {base}, after {deemed} of standard expenses. The 25% withheld up front is only an advance payment."
+
+msgid "breakdown.contract.amount"
+msgstr "Contract total"
+
+msgid "breakdown.foreign.employeeContributions.tooltip"
+msgstr "Base: {base}, at least 60% of the average salary"
+
+msgid "breakdown.foreign.employerContributions.tooltip"
+msgstr "You pay these yourself, because a foreign employer doesn't pay contributions in Slovenia"
+
+msgid "breakdown.foreign.incomeTax.tooltip"
+msgstr "Taxable income {base}. FURS tells you how much advance tax to pay."
+
+msgid "breakdown.side.incomeTax"
+msgstr "Extra income tax from the s.p."
+
+msgid "breakdown.side.incomeTax.tooltip"
+msgstr "Income tax on salary and s.p. together − income tax on the salary alone"
+
+msgid "breakdown.side.taxBase"
+msgstr "s.p. taxable income"
+
+msgid "breakdown.side.taxBase.description"
+msgstr "Revenue − expenses − contributions"
+
+msgid "breakdown.side.taxTotal"
+msgstr "Income tax on salary and s.p."
+
+msgid "breakdown.side.taxSalaryOnly"
+msgstr "Income tax on the salary alone"
+
+# == chart ==
+
+msgid "chart.tooltip.best"
+msgstr "Best option: {name}"
+
+msgid "chart.tooltip.revenue"
+msgstr "Revenue: {amount}"
+
+msgid "chart.tooltip.youKeep"
+msgstr "You keep: {amount} ({share})"
+
+msgid "chart.tooltip.taxes"
+msgstr "Tax and contributions: {amount} ({share})"
+
+msgid "chart.tooltip.expenses"
+msgstr "Expenses: {amount} ({share})"
+
+msgid "chart.table.form"
+msgstr "Option"
+
+# == contact ==
+
+msgid "contact.title"
+msgstr "Get in touch"
+
+msgid "contact.body"
+msgstr "Spotted a mistake, or have an idea for making this page better? Let me know."
+
+msgid "contact.github"
+msgstr "Open an issue on GitHub"
+
+# == footer ==
+
+msgid "footer.social"
+msgstr "Find me on social media"
+
+msgid "footer.github"
+msgstr "Source code on GitHub"
+
+msgid "footer.x"
+msgstr "My profile on X"
+
+msgid "footer.linkedin"
+msgstr "My LinkedIn profile"
+
+msgid "footer.grandpacad"
+msgstr "Got a 3D printer? My new project is for anyone who can't be bothered with 3D modelling, or doesn't know how."
+
+msgid "footer.stanovanjskiProblem"
+msgstr "How much home can you afford? Try our friends' calculator."
+
+# == news ==
+
+msgid "meta.news.title"
+msgstr "What's new in 2026 | obdavcen.si"
+
+msgid "meta.news.description"
+msgstr "Everything that changed in the Slovenian tax calculator for 2026: new tax rates, more ways of working to compare and more settings to fine-tune your numbers."
+
+msgid "news.back"
+msgstr "Back to the calculator"
+
+msgid "news.title"
+msgstr "What's new in 2026"
+
+msgid "news.lead"
+msgstr "Every change to the calculator for the 2026 tax year, in one place."
+
+msgid "news.openSource.title"
+msgstr "The calculator is open source"
+
+msgid "news.openSource.body"
+msgstr "The source code is public at <repo>github.com/meznaric/obdavcen.si</repo> under the AGPL-3.0 licence. Found a mistake in a calculation or in the text? Open an issue or send a pull request."
+
+msgid "news.forms.title"
+msgstr "New options to compare"
+
+msgid "news.forms.foreignEmployer"
+msgstr "Here, revenue is your yearly gross salary. A foreign employer doesn't run Slovenian payroll, so you pay both the employee's and the employer's contributions yourself (40.20% in total), plus OZP. Income tax is paid in advance, as assessed by FURS. This option also appears in the chart."
+
+msgid "news.forms.contract"
+msgstr "A podjemna or avtorska pogodba with a foreign client as your only income. {deemedExpenses} of it counts as expenses, and you pay all the contributions yourself, on {base} of the income. On top of that comes self-paid health insurance ({health} a month), the matching long-term care contribution ({longTermCare} a month) and OZP. The income is taxed in your annual income tax assessment. This option also appears in the chart. Fixed: the calculator used to put self-payers in the wrong insurance category, so it showed contributions that were too high."
+
+msgid "news.withJob.title"
+msgstr "If you already have a job"
+
+msgid "news.withJob.body"
+msgstr "Answer <question>“{question}”</question> with Yes and enter the gross salary from your job, and the calculator compares the options you can run alongside it. It only counts the extra tax and contributions on top of your salary, so these options aren't in the chart. <article>More about the side s.p. (in Slovenian)</article>"
+
+msgid "news.withJob.sideSp"
+msgstr "An s.p. you run on the side while working full-time. You only pay flat contributions (about {contributions} a year in 2026), and the profit is added to your salary and taxed at your marginal income tax rate."
+
+msgid "news.withJob.flatRateSideSp"
+msgstr "Deemed expenses are {deemed1} of revenue up to {limit1}, {deemed2} up to {limit2} and {deemed3} above that. The tax is final: {lowRate} of taxable income up to {threshold} and {highRate} above it, and your salary doesn't change it. You can use it while your average revenue over the last two years is no more than {maxRevenue}. ZIURS would change this (see below)."
+
+msgid "news.withJob.doo"
+msgstr "You're already insured through your job, so the d.o.o. pays you no salary and no contributions. The profit is taxed at {corporateTax} corporate income tax (DDPO), and paying it out costs another {dividendTax} in dividend tax: {total} in total, whatever your salary."
+
+msgid "news.features.title"
+msgstr "New calculator features"
+
+msgid "news.features.hint"
+msgstr "You'll find most of them under “{moreSettings}” in the calculator."
+
+msgid "news.doo.title"
+msgstr "d.o.o.: more options"
+
+msgid "news.doo.status.title"
+msgstr "Your status as owner"
+
+msgid "news.doo.status"
+msgstr "By default, you're employed by your own d.o.o. Contributions are due on at least 60% of the average salary, and you can also be paid a holiday allowance (regres), a Christmas bonus and a performance bonus. Or you can be a managing director without an employment contract (Article 16 of ZPIZ-2, the pension act). Contributions are then due on at least 90% and at most 3.5 times the average salary, and there's no unemployment insurance to pay. A director without a contract can't receive a holiday allowance, Christmas bonus or performance bonus."
+
+msgid "news.doo.meal"
+msgstr "Lunch money for every working day ({perDay} a day), tax-free up to the legal limit. It costs the company less than paying you the same as salary."
+
+msgid "news.doo.holiday.title"
+msgstr "Holiday allowance (regres)"
+
+msgid "news.doo.holiday"
+msgstr "A yearly payment every employee is entitled to, tax-free up to 100% of the average salary ({amount}). It's included in the total cost. A director without an employment contract doesn't get one."
+
+msgid "news.doo.commute.title"
+msgstr "Commuting allowance"
+
+msgid "news.doo.commute"
+msgstr "Travel to and from work, tax-free up to €0.21 per kilometre and in any case up to €140 a month. You can set the monthly amount to match your actual commute."
+
+msgid "news.doo.christmas.title"
+msgstr "Christmas bonus"
+
+msgid "news.doo.christmas"
+msgstr "For employees only. Half the minimum wage ({amount}), free of income tax and contributions. From 2026 it shares one tax-free limit with the performance bonus."
+
+msgid "news.doo.bonus"
+msgstr "For employees only. Tax-free up to 100% of the average salary, minus any Christmas bonus. Contributions still apply. You can set the amount yourself."
+
+msgid "news.sp.title"
+msgstr "s.p.: new settings"
+
+msgid "news.sp.status.title"
+msgstr "Insurance status"
+
+msgid "news.sp.status"
+msgstr "An s.p. is insured under Article 15 of ZPIZ-2: the contribution base is 75% of profit, but no less than 60% and no more than 3.5 times the average salary."
+
+msgid "news.sp.reduced.title"
+msgstr "Lower contributions for a new s.p."
+
+msgid "news.sp.reduced"
+msgstr "In your first year, pension and disability (PIZ) contributions are 50% lower, and in your second year 30% lower. This only applies if you're self-employed for the first time."
+
+msgid "news.reliefs.title"
+msgstr "Tax allowances: new options"
+
+msgid "news.reliefs.children.title"
+msgstr "Dependent children"
+
+msgid "news.reliefs.children"
+msgstr "An extra allowance for each child you support, from {first} for the first to {fifth} for the fifth. It lowers your taxable income."
+
+msgid "news.reliefs.partner.title"
+msgstr "Dependent spouse or partner"
+
+msgid "news.reliefs.partner"
+msgstr "An allowance of {amount} a year for a spouse or partner you support who isn't employed, doesn't run a business and earns less than the allowance itself."
+
+msgid "news.reliefs.pdpz.title"
+msgstr "Supplementary pension insurance (PDPZ)"
+
+msgid "news.reliefs.pdpz"
+msgstr "Voluntary supplementary pension insurance. With an s.p. it lowers your taxable income; with a d.o.o. the company pays it as a business expense. Up to 24% of your compulsory PIZ contributions, and no more than {max} a year."
+
+msgid "news.openCalculator"
+msgstr "Open the calculator"
+
+msgid "news.values.title"
+msgstr "Updated tax figures"
+
+msgid "news.normirani.title"
+msgstr "Flat-rate s.p.: a big change"
+
+msgid "news.normirani.alert.title"
+msgstr "Flat-rate tax is now progressive"
+
+msgid "news.normirani.alert.body"
+msgstr "From 2026 there are two brackets: {lowRate} on taxable income up to {threshold} (that's {thresholdRevenue} of revenue) and {highRate} above it. The revenue limit goes up to {maxRevenue}, averaged over the last two years."
+
+msgid "news.normirani.rate"
+msgstr "Tax rate"
+
+msgid "news.normirani.rate.flat"
+msgstr "Flat {rate}"
+
+msgid "news.normirani.rate.progressive"
+msgstr "{lowRate} up to {threshold}, {highRate} above"
+
+msgid "news.normirani.limit"
+msgstr "Revenue limit"
+
+msgid "news.normirani.limit.previousYear"
+msgstr "{amount} (last year's revenue)"
+
+msgid "news.normirani.limit.twoYears"
+msgstr "{amount} (average of the last two years)"
+
+msgid "news.ziurs.title"
+msgstr "ZIURS isn't included yet"
+
+msgid "news.ziurs.body"
+msgstr "ZIURS, a new law that goes to a referendum on 6 December 2026, would change the deemed expenses of flat-rate s.p.s for 2026 (80%, 70% or 40% depending on revenue) and scrap the 35% bracket. The calculator follows the law in force today (ZPZR). If ZIURS passes, we'll update it. <more>More on gov.si (in Slovenian)</more>"
+
+msgid "news.incomeTax.title"
+msgstr "Income tax brackets"
+
+msgid "news.incomeTax.lead"
+msgstr "The brackets have been raised in line with inflation:"
+
+msgid "news.incomeTax.rate"
+msgstr "Rate"
+
+msgid "news.incomeTax.upTo"
+msgstr "up to {amount}"
+
+msgid "news.incomeTax.above"
+msgstr "over {amount}"
+
+msgid "news.other.title"
+msgstr "Other figures"
+
+msgid "news.other.averageSalary"
+msgstr "Average salary (basis for contributions)"
+
+msgid "news.other.averageSalary.value"
+msgstr "{amount} ({january} in January)"
+
+msgid "news.other.ozp"
+msgstr "OZP (monthly)"
+
+msgid "news.other.ozp.change"
+msgstr "{amount} from {date}"
+
+msgid "news.other.pdpzMax"
+msgstr "Maximum PDPZ allowance"
+
+msgid "news.ltc.title"
+msgstr "Long-term care contribution"
+
+msgid "news.ltc.alert.title"
+msgstr "A new contribution since 1 July 2025"
+
+msgid "news.ltc.alert.body"
+msgstr "{employee} is paid by the employee and {employer} by the employer. With an s.p. you pay both, so {total} in total. 2026 is the first full year it applies."
+
+msgid "news.bonuses.title"
+msgstr "Christmas bonus and performance bonus"
+
+msgid "news.bonuses.christmas"
+msgstr "Christmas bonus: contributions"
+
+msgid "news.bonuses.christmas.exempt"
+msgstr "None up to half the minimum wage"
+
+msgid "news.bonuses.christmas.charged"
+msgstr "Contributions apply"
+
+msgid "news.bonuses.bonus"
+msgstr "Performance bonus"
+
+msgid "news.bonuses.bonus.separate"
+msgstr "Its own limit, separate from the Christmas bonus"
+
+msgid "news.bonuses.bonus.shared"
+msgstr "Shares one limit with the Christmas bonus"
+

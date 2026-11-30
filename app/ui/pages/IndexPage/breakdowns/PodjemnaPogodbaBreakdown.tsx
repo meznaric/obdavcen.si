@@ -3,11 +3,10 @@ import {
   TreeBreakdown,
   type TreeItem,
 } from "~/ui/common/TreeBreakdown/TreeBreakdown";
-import { evri, evriInCenti, stopnja } from "~/utils/numberFormat";
+import { useI18n } from "~/i18n/react";
 import { getPodjemnaPogodbaData } from "~/utils/taxCalculator/podjemnaPogodba";
 import {
   davkiInPrispevkiItem,
-  kakoGaDobis,
   ostaneTiRacunItem,
   stroskiItems,
 } from "~/utils/treedata";
@@ -17,6 +16,8 @@ export function PodjemnaPogodbaBreakdown({
   currentSettings,
   sharedInputs,
 }: BreakdownProps) {
+  const i18n = useI18n();
+  const { t, fmt } = i18n;
   const {
     totalTax,
     cistiPrihodki,
@@ -35,92 +36,100 @@ export function PodjemnaPogodbaBreakdown({
     mejnaStopnja,
   } = getPodjemnaPogodbaData(sharedInputs, currentSettings);
   const prihodki = sharedInputs.revenue;
-  const normiraniDelez = stopnja(currentSettings.pogodbaNormiraniStroski);
+  const normiraniDelez = fmt.rate(currentSettings.pogodbaNormiraniStroski);
 
   const treeData: TreeItem[] = [
-    davkiInPrispevkiItem(totalTax, prihodki, [
+    davkiInPrispevkiItem(i18n, totalTax, prihodki, [
       {
-        label: "Prispevki od pogodbe",
-        tooltip: `Osnova ${evri(osnova)}: dohodek − ${normiraniDelez} normiranih stroškov`,
-        value: evri(prispevkiOdPogodbe),
+        label: t("breakdown.contract.contributions"),
+        tooltip: t("breakdown.contract.contributions.tooltip", {
+          base: fmt.eur(osnova),
+          rate: normiraniDelez,
+        }),
+        value: fmt.eur(prispevkiOdPogodbe),
         icon: <SaveMoneyEuroIcon className="size-5" />,
         color: "red",
         children: [
           {
-            label: "PIZ prejemnik",
-            value: evri(pizPrejemnik),
-            subValue: stopnja(currentSettings.pogodbaPIZPrejemnik),
+            label: t("breakdown.contract.pensionRecipient"),
+            value: fmt.eur(pizPrejemnik),
+            subValue: fmt.rate(currentSettings.pogodbaPIZPrejemnik),
             color: "red",
           },
           {
-            label: "PIZ izplačevalec",
-            tooltip: "Plačaš ga sam, ker tuji naročnik ni plačnik davka",
-            value: evri(pizIzplacevalec),
-            subValue: stopnja(currentSettings.pogodbaPIZIzplacevalec),
+            label: t("breakdown.contract.pensionPayer"),
+            tooltip: t("breakdown.contract.pensionPayer.tooltip"),
+            value: fmt.eur(pizIzplacevalec),
+            subValue: fmt.rate(currentSettings.pogodbaPIZIzplacevalec),
             color: "red",
           },
           {
-            label: "Zdravstveno zavarovanje",
-            value: evri(zz),
-            subValue: stopnja(currentSettings.pogodbaZZ),
+            label: t("term.health"),
+            value: fmt.eur(zz),
+            subValue: fmt.rate(currentSettings.pogodbaZZ),
             color: "red",
           },
           {
-            label: "Dolgotrajna oskrba",
-            value: evri(dolgotrajnaOskrba),
-            subValue: osnova > 0 ? stopnja(dolgotrajnaOskrba / osnova) : undefined,
+            label: t("term.longTermCare"),
+            value: fmt.eur(dolgotrajnaOskrba),
+            subValue: osnova > 0 ? fmt.rate(dolgotrajnaOskrba / osnova) : undefined,
             color: dolgotrajnaOskrba > 0 ? "red" : "gray",
             muted: dolgotrajnaOskrba <= 0,
           },
         ],
       },
       {
-        label: "Zdravstveno zavarovanje (samoplačnik)",
-        tooltip:
-          "Pogodba ti ne zagotavlja zdravstvenega zavarovanja – če nimaš druge podlage, se zavaruješ sam",
-        value: evri(zzSamoplacnik),
+        label: t("breakdown.contract.selfHealth"),
+        tooltip: t("breakdown.contract.selfHealth.tooltip"),
+        value: fmt.eur(zzSamoplacnik),
         icon: <HealthIcon className="size-5" />,
         color: "red",
       },
       {
-        label: "Dolgotrajna oskrba (samoplačnik)",
-        tooltip: `Kot samoplačnik plačaš še ${evriInCenti(doSamoplacnik / 12)} na mesec (1\u00a0% od 25\u00a0% povprečne letne plače)`,
-        value: evri(doSamoplacnik),
+        label: t("breakdown.contract.selfLongTermCare"),
+        tooltip: t("breakdown.contract.selfLongTermCare.tooltip", {
+          amount: fmt.cents(doSamoplacnik / 12),
+        }),
+        value: fmt.eur(doSamoplacnik),
         icon: <HealthIcon className="size-5" />,
         color: doSamoplacnik > 0 ? "red" : "gray",
         muted: doSamoplacnik <= 0,
       },
       {
-        label: "Obvezni zdravstveni prispevek (OZP)",
-        value: evri(ozp),
+        label: t("term.ozp"),
+        value: fmt.eur(ozp),
         icon: <HealthIcon className="size-5" />,
         color: "red",
       },
       {
-        label: "Dohodnina",
-        tooltip: `Davčna osnova ${evri(davcnaOsnova)} (normirani stroški ${evri(normiraniStroski)}). 25-odstotna akontacija je le predplačilo.`,
-        value: evri(dohodnina),
-        subValue: `mejna stopnja ${stopnja(mejnaStopnja)}`,
+        label: t("term.incomeTax"),
+        tooltip: t("breakdown.contract.incomeTax.tooltip", {
+          base: fmt.eur(davcnaOsnova),
+          deemed: fmt.eur(normiraniStroski),
+        }),
+        value: fmt.eur(dohodnina),
+        subValue: t("breakdown.marginalRate", { rate: fmt.rate(mejnaStopnja) }),
         icon: <BankIcon className="size-5" />,
         color: "red",
       },
     ]),
     ...stroskiItems(
+      i18n,
       sharedInputs,
-      `Dejanski stroški niso priznani – upošteva se le ${normiraniDelez} normiranih stroškov`
+      t("breakdown.expenses.contractDeemed", { rate: normiraniDelez })
     ),
-    ostaneTiRacunItem({
+    ostaneTiRacunItem(i18n, {
       ostane: cistiPrihodki,
       prihodki,
-      prihodkiLabel: "Znesek pogodb",
-      kakoGaDobis: kakoGaDobis.podjemna,
+      prihodkiLabel: t("breakdown.contract.amount"),
+      kakoGaDobis: t("breakdown.payout.contract"),
       stroski: sharedInputs.expenses,
       odbitki: [
         {
-          label: "Prispevki",
+          label: t("term.contributions"),
           znesek: prispevkiOdPogodbe + zzSamoplacnik + doSamoplacnik + ozp,
         },
-        { label: "Dohodnina", znesek: dohodnina },
+        { label: t("term.incomeTax"), znesek: dohodnina },
       ],
     }),
   ];

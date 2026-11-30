@@ -1,4 +1,5 @@
 import { SharedInputs, YearSettings } from "~/constants/types";
+import type { TextKey } from "~/i18n/i18n";
 import { getNormiraniSPData } from "./taxCalculator/normiraniSp";
 import { getSPData } from "./taxCalculator/sp";
 import { AnalyzableData } from "./taxCalculator/types";
@@ -16,17 +17,18 @@ import { getSlovenskiDelodajalecData } from "./taxCalculator/slovenskiDelodajale
 // prihodki − davki in prispevki − stroški
 export type TaxModeResult = AnalyzableData & { cistiPrihodki: number };
 
+// Besedila so ključi prevodov (app/i18n/locales), npr. t(mode.name)
 export type TaxModeSettings = {
   // Ime oblike – enako v primerjavi, grafu in opisih
-  shortName: string;
+  name: TextKey;
   // Kratek opis v eni vrstici (»Kaj je to?«)
-  about: string;
-  // Članek z razlago oblike
+  about: TextKey;
+  // Članek z razlago oblike (le v slovenščini)
   articlePath?: string;
   // Strategije d. o. o. so v primerjavi združene v eno vrstico
   group?: "DOO";
   // Ime strategije znotraj skupine (gumb za izbiro strategije)
-  strategy?: string;
+  strategy?: TextKey;
   color: string;
   calculator: (
     sharedInputs: SharedInputs,
@@ -37,63 +39,62 @@ export type TaxModeSettings = {
 
 const taxModes: Record<string, TaxModeSettings> = {
   SP: {
-    shortName: "S.\u00a0p.",
-    about: "Dohodnino in prispevke plačaš od dobička.",
+    name: "mode.SP",
+    about: "mode.SP.about",
     articlePath: "/izplacilo/sp",
     color: "#f97316",
     calculator: getSPData,
   },
   NormiraniSP: {
-    shortName: "Normirani s.\u00a0p.",
-    about: "Del prihodkov se prizna kot normirani odhodki, stroškov ne dokazuješ.",
+    name: "mode.NormiraniSP",
+    about: "mode.NormiraniSP.about",
     articlePath: "/izplacilo/normirani-sp",
     color: "#eab308",
     calculator: getNormiraniSPData,
     getMaxRevenue: (settings) => settings.normiranMaxRevenue,
   },
   DOONajvecjaPlaca: {
-    shortName: "D.\u00a0o.\u00a0o. – največja plača",
-    about: "Ves dobiček izplačaš kot plačo, brez dividend.",
+    name: "mode.DOONajvecjaPlaca",
+    about: "mode.DOONajvecjaPlaca.about",
     articlePath: "/izplacilo/doo",
     group: "DOO",
-    strategy: "Največja plača",
+    strategy: "mode.DOONajvecjaPlaca.strategy",
     color: "#22c55e",
     calculator: getDOONajvecjaPlacaData,
   },
   DOOMinimalnaPlaca: {
-    shortName: "D.\u00a0o.\u00a0o. – največ dividend",
-    about: "Minimalna plača, preostanek dobička kot dividende.",
+    name: "mode.DOOMinimalnaPlaca",
+    about: "mode.DOOMinimalnaPlaca.about",
     articlePath: "/izplacilo/doo",
     group: "DOO",
-    strategy: "Največ dividend",
+    strategy: "mode.DOOMinimalnaPlaca.strategy",
     color: "#0d9488",
     calculator: getDOOMinimalnaPlacaData,
   },
   DOOPoljubnaPlaca: {
-    shortName: "D.\u00a0o.\u00a0o. – plača po izbiri",
-    about: "Plačo izbereš sam, preostanek dobička izplačaš kot dividende.",
+    name: "mode.DOOPoljubnaPlaca",
+    about: "mode.DOOPoljubnaPlaca.about",
     articlePath: "/izplacilo/doo",
     group: "DOO",
-    strategy: "Plača po izbiri",
+    strategy: "mode.DOOPoljubnaPlaca.strategy",
     color: "#3d4998",
     calculator: getDOOPoljubnaPlacaData,
   },
   TujiDelodajalec: {
-    shortName: "Zaposlitev pri tujem delodajalcu",
-    about: "Prispevke in dohodnino od plače plačaš sam.",
+    name: "mode.TujiDelodajalec",
+    about: "mode.TujiDelodajalec.about",
     color: "#6366f1",
     calculator: getTujiDelodajalecData,
   },
   SlovenskiDelodajalec: {
-    shortName: "Zaposlitev v slovenskem podjetju",
-    about:
-      "Prihodki so ves strošek delodajalca zate: plača s prispevki, regres, božičnica in povračila.",
+    name: "mode.SlovenskiDelodajalec",
+    about: "mode.SlovenskiDelodajalec.about",
     color: "#0891b2",
     calculator: getSlovenskiDelodajalecData,
   },
   PodjemnaPogodba: {
-    shortName: "Podjemna ali avtorska pogodba",
-    about: "Pogodba za posamezno delo, brez odprtja dejavnosti.",
+    name: "mode.PodjemnaPogodba",
+    about: "mode.PodjemnaPogodba.about",
     color: "#78716c",
     calculator: getPodjemnaPogodbaData,
   },
@@ -105,35 +106,29 @@ const taxModes: Record<string, TaxModeSettings> = {
 // oblikami, kjer je dejavnost edini vir dohodka.
 export const zaposlitevTaxModes: Record<string, TaxModeSettings> = {
   PopoldanskiSP: {
-    shortName: "Popoldanski s.\u00a0p.",
-    about: "Pavšalni prispevki, dobiček se obdavči skupaj s plačo.",
+    name: "mode.PopoldanskiSP",
+    about: "mode.PopoldanskiSP.about",
     articlePath: "/izplacilo/popoldanski-sp",
     color: "#ec4899",
     calculator: getPopoldanskiSPData,
   },
   NormiraniPopoldanskiSP: {
-    shortName: "Normirani popoldanski s.\u00a0p.",
-    about: "Pavšalni prispevki in dokončen davek, plača nanj ne vpliva.",
+    name: "mode.NormiraniPopoldanskiSP",
+    about: "mode.NormiraniPopoldanskiSP.about",
     articlePath: "/izplacilo/popoldanski-sp",
     color: "#a855f7",
     calculator: getNormiraniPopoldanskiSPData,
     getMaxRevenue: (settings) => settings.normiranPopoldanskiMaxRevenue,
   },
   DOOObZaposlitvi: {
-    shortName: "D.\u00a0o.\u00a0o. ob zaposlitvi",
-    about: "Brez plače, ves dobiček izplačaš kot dividende.",
+    name: "mode.DOOObZaposlitvi",
+    about: "mode.DOOObZaposlitvi.about",
     articlePath: "/izplacilo/doo",
     color: "#0ea5e9",
     calculator: getDOOObZaposlitviData,
   },
 };
 
-// Imena uporabljajo nedeljive presledke (\u00a0), da se »s. p.« in »d. o. o.«
-// ne prelomita čez vrstico.
 export const allTaxModes = { ...taxModes, ...zaposlitevTaxModes };
-
-export const taxModesByShortName = Object.fromEntries(
-  Object.entries(allTaxModes).map(([, mode]) => [mode.shortName, mode])
-);
 
 export default taxModes;

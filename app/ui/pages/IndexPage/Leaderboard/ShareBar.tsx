@@ -1,4 +1,5 @@
-import { celiOdstotki, delez, evri } from "~/utils/numberFormat";
+import { useI18n } from "~/i18n/react";
+import { celiOdstotki } from "~/utils/numberFormat";
 
 interface ShareBarProps {
   prihodki: number;
@@ -30,6 +31,7 @@ function vidnostZneska(besedilo: string) {
   presežejo prihodke, zato trak napolnita sorazmerno in sta prečrtana.
 */
 export function ShareBar({ prihodki, ostane, davki, stroski }: ShareBarProps) {
+  const { t, fmt } = useI18n();
   const izguba = ostane < 0;
   const [ostaneOdstotek, davkiOdstotek, stroskiOdstotek] = izguba
     ? [
@@ -44,28 +46,43 @@ export function ShareBar({ prihodki, ostane, davki, stroski }: ShareBarProps) {
   const segmenti = [
     {
       key: "ostane",
-      besedilo: evri(ostane),
+      besedilo: fmt.eur(ostane),
       sirina: izguba ? 0 : sirina(ostane),
       className: "bg-(--bar-ostane) justify-start",
     },
     {
       key: "davki",
       // Pri izgubi je zelenega dela ni, zato izgubo izpišemo tu
-      besedilo: izguba ? `Izguba ${evri(-ostane)}` : evri(davki),
+      besedilo: izguba
+        ? t("leaderboard.bar.loss", { amount: fmt.eur(-ostane) })
+        : fmt.eur(davki),
       sirina: sirina(davki),
       className: "bg-(--bar-davki) justify-end",
       vzorec: izguba,
     },
     {
       key: "stroski",
-      besedilo: evri(stroski),
+      besedilo: fmt.eur(stroski),
       sirina: sirina(stroski),
       className: "bg-(--bar-stroski) justify-end",
       vzorec: true,
     },
   ];
 
-  const opis = `Ostane ti ${evri(ostane)} (${izguba ? delez(ostane / prihodki) : `${ostaneOdstotek}\u00a0%`}), davki in prispevki ${evri(davki)} (${davkiOdstotek}\u00a0%)${stroski > 0 ? `, stroški ${evri(stroski)} (${stroskiOdstotek}\u00a0%)` : ""}`;
+  const deli = {
+    kept: fmt.eur(ostane),
+    keptShare: fmt.share(izguba ? ostane / prihodki : ostaneOdstotek / 100),
+    taxes: fmt.eur(davki),
+    taxesShare: fmt.share(davkiOdstotek / 100),
+  };
+  const opis =
+    stroski > 0
+      ? t("leaderboard.bar.labelWithExpenses", {
+          ...deli,
+          expenses: fmt.eur(stroski),
+          expensesShare: fmt.share(stroskiOdstotek / 100),
+        })
+      : t("leaderboard.bar.label", deli);
 
   return (
     <span

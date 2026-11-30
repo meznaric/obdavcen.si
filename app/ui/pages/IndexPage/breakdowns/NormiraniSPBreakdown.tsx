@@ -4,11 +4,10 @@ import {
   type TreeItem,
 } from "~/ui/common/TreeBreakdown/TreeBreakdown";
 import izracunDohodnine from "~/utils/dohodnina";
-import { delez, evri } from "~/utils/numberFormat";
+import { useI18n } from "~/i18n/react";
 import { getNormiraniSPData } from "~/utils/taxCalculator/normiraniSp";
 import {
   davkiInPrispevkiItem,
-  kakoGaDobis,
   ostaneTiRacunItem,
   razrediItems,
   spPrispevkiItem,
@@ -20,6 +19,8 @@ export function NormiraniSPBreakdown({
   currentSettings,
   sharedInputs,
 }: BreakdownProps) {
+  const i18n = useI18n();
+  const { t, fmt } = i18n;
   const {
     totalTax,
     normiraniTax,
@@ -39,35 +40,38 @@ export function NormiraniSPBreakdown({
   const prihodki = sharedInputs.revenue;
 
   const treeData: TreeItem[] = [
-    davkiInPrispevkiItem(totalTax, prihodki, [
+    davkiInPrispevkiItem(i18n, totalTax, prihodki, [
       {
-        label: "Dohodnina",
-        value: evri(normiraniTax),
+        label: t("term.incomeTax"),
+        value: fmt.eur(normiraniTax),
         icon: <BankIcon className="size-5" />,
         color: "red",
         children: [
           {
-            label: "Davčna osnova",
-            value: evri(taxBase),
+            label: t("term.taxBase"),
+            value: fmt.eur(taxBase),
             icon: <CapStraightIcon className="size-5" />,
             color: "gray",
-            description: "Prihodki − normirani odhodki",
+            description: t("breakdown.taxBase.deemed"),
             children: [
               {
-                label: "Normirani odhodki",
+                label: t("term.deemedExpenses"),
                 tooltip:
                   prihodki > 0
-                    ? `${delez(normiraniOdhodki / prihodki)} prihodkov`
+                    ? t("breakdown.deemedExpenses.share", {
+                        share: fmt.share(normiraniOdhodki / prihodki),
+                      })
                     : undefined,
-                value: evri(normiraniOdhodki),
+                value: fmt.eur(normiraniOdhodki),
                 color: "blue",
               },
             ],
           },
-          ...razrediItems(bracket),
+          ...razrediItems(i18n, bracket),
         ],
       },
       spPrispevkiItem({
+        i18n,
         prispevki,
         zavarovalnaOsnova,
         prispevkiRate,
@@ -76,18 +80,15 @@ export function NormiraniSPBreakdown({
         settings: currentSettings,
       }),
     ]),
-    ...stroskiItems(
-      sharedInputs,
-      "Ne znižajo davkov – namesto njih se priznajo normirani odhodki"
-    ),
-    ostaneTiRacunItem({
+    ...stroskiItems(i18n, sharedInputs, t("breakdown.expenses.deemedInstead")),
+    ostaneTiRacunItem(i18n, {
       ostane: cistiPrihodki,
       prihodki,
-      kakoGaDobis: kakoGaDobis.sp,
+      kakoGaDobis: t("breakdown.payout.sp"),
       stroski: sharedInputs.expenses,
       odbitki: [
-        { label: "Prispevki", znesek: prispevki },
-        { label: "Dohodnina", znesek: normiraniTax },
+        { label: t("term.contributions"), znesek: prispevki },
+        { label: t("term.incomeTax"), znesek: normiraniTax },
       ],
     }),
   ];

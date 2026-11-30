@@ -17,8 +17,10 @@ import {
   SharedInputs,
   YearSettings,
 } from "~/constants/types";
+import type { Locale } from "~/i18n/config";
+import { intlLocales } from "~/i18n/format";
+import type { I18n } from "~/i18n/i18n";
 import { TreeItem } from "~/ui/common/TreeBreakdown/TreeBreakdown";
-import { evri, evriInCenti, evriInDelez, stopnja } from "./numberFormat";
 import {
   getZavarovanecRate,
   getDelodajalecRate,
@@ -31,71 +33,84 @@ const iconClassName = "size-5";
 
 // Prispevek po stopnji od osnove, npr. »PIZ 2.756 € / 15,5 %«
 export function prispevekItem(
+  { fmt }: I18n,
   label: string,
   rate: number,
   osnova: number
 ): TreeItem {
   return {
     label,
-    subValue: stopnja(rate),
-    value: evri(osnova * rate),
+    subValue: fmt.rate(rate),
+    value: fmt.eur(osnova * rate),
     color: "red",
   };
 }
 
+// Datum spremembe mesečnega zneska: »1. 3.« v slovenščini, »1 March« v angleščini
+const datumSpremembe: Record<Locale, Intl.DateTimeFormatOptions> = {
+  sl: { day: "numeric", month: "numeric" },
+  en: { day: "numeric", month: "long" },
+};
+
 // Obvezni zdravstveni prispevek (OZP) – letni znesek in mesečni pavšali
-export function ozpItem(settings: PrispevkiSettings): TreeItem {
+export function ozpItem(i18n: I18n, settings: PrispevkiSettings): TreeItem {
+  const { t, fmt, locale } = i18n;
+  const datum = new Intl.DateTimeFormat(intlLocales[locale], datumSpremembe[locale]);
   const tooltip = settings.zavarovanecOZP
     .map(({ odMeseca, znesek }, index) =>
       index === 0
-        ? `${evriInCenti(znesek)} na mesec`
-        : `${evriInCenti(znesek)} od 1. ${odMeseca}.`
+        ? t("term.perMonth", { amount: fmt.cents(znesek) })
+        : t("breakdown.ozp.from", {
+            amount: fmt.cents(znesek),
+            date: datum.format(new Date(2000, odMeseca - 1, 1)),
+          })
     )
     .join(", ");
   return {
     icon: <HealthIcon className={iconClassName} />,
-    label: "Obvezni zdravstveni prispevek (OZP)",
+    label: t("term.ozp"),
     tooltip,
-    value: evri(getOZPLetno(settings)),
+    value: fmt.eur(getOZPLetno(settings)),
     color: "red",
   };
 }
 
 // Pavšalni prispevki popoldanskega s. p. (zavarovan na podlagi zaposlitve)
 export function getPopoldanskiPrispevkiTreeItem(
+  { t, fmt }: I18n,
   prispevki: ReturnType<typeof getPopoldanskiPrispevki>
 ): TreeItem {
   return {
-    label: "Prispevki (pavšal)",
-    value: evri(prispevki.skupaj),
+    label: t("breakdown.flatContributions"),
+    value: fmt.eur(prispevki.skupaj),
     icon: <SaveMoneyEuroIcon className={iconClassName} />,
     color: "red",
     children: [
       {
-        label: "PIZ – poškodbe pri delu",
-        tooltip: "Pavšal, pokojninska doba iz s. p. ne teče",
-        value: evri(prispevki.piz),
+        label: t("breakdown.flat.pensionInjury"),
+        tooltip: t("breakdown.flat.pensionInjury.tooltip"),
+        value: fmt.eur(prispevki.piz),
         color: "red",
       },
       {
-        label: "ZZ – poškodbe pri delu",
-        tooltip: "0,53 % povprečne plače",
-        value: evri(prispevki.zzPoskodbe),
+        label: t("breakdown.flat.healthInjury"),
+        tooltip: t("breakdown.flat.healthInjury.tooltip"),
+        value: fmt.eur(prispevki.zzPoskodbe),
         color: "red",
       },
       {
         icon: <HealthIcon className={iconClassName} />,
-        label: "Zdravstveno zavarovanje",
-        tooltip: "6,36 % od 25 % povprečne plače",
-        value: evri(prispevki.zz),
+        label: t("term.health"),
+        tooltip: t("breakdown.flat.health.tooltip"),
+        value: fmt.eur(prispevki.zz),
         color: "red",
       },
       ...(prispevki.dolgotrajnaOskrba > 0
         ? [
             {
-              label: "Dolgotrajna oskrba",
-              tooltip: "1 % od 25 % povprečne plače",
-              value: evri(prispevki.dolgotrajnaOskrba),
+              label: t("term.longTermCare"),
+              tooltip: t("breakdown.flat.longTermCare.tooltip"),
+              value: fmt.eur(prispevki.dolgotrajnaOskrba),
               color: "red" as const,
             },
           ]
@@ -109,13 +124,14 @@ export function getPopoldanskiPrispevkiTreeItem(
   »Davki in prispevki«, »Stroški« in »Ostane ti«. Deleži so od prihodkov.
 */
 export function davkiInPrispevkiItem(
+  { t, fmt }: I18n,
   totalTax: number,
   prihodki: number,
   children: TreeItem[]
 ): TreeItem {
   return {
-    label: "Davki in prispevki",
-    value: evriInDelez(totalTax, prihodki),
+    label: t("term.taxesAndContributions"),
+    value: fmt.eurShare(totalTax, prihodki),
     icon: <ChartDecreaseIcon className={iconClassName} />,
     color: "red",
     children,
@@ -123,14 +139,15 @@ export function davkiInPrispevkiItem(
 }
 
 export function stroskiItems(
+  { t, fmt }: I18n,
   sharedInputs: SharedInputs,
   tooltip?: string
 ): TreeItem[] {
   if (sharedInputs.expenses <= 0) return [];
   return [
     {
-      label: "Stroški",
-      value: evriInDelez(sharedInputs.expenses, sharedInputs.revenue),
+      label: t("term.expenses"),
+      value: fmt.eurShare(sharedInputs.expenses, sharedInputs.revenue),
       icon: <Invoice01Icon className={iconClassName} />,
       color: "gray",
       tooltip,
@@ -139,16 +156,18 @@ export function stroskiItems(
 }
 
 export function ostaneTiItem(
+  { t, fmt }: I18n,
   ostane: number,
   prihodki: number,
   children?: TreeItem[],
   description?: string
 ): TreeItem {
   return {
-    label: "Ostane ti",
-    tooltip: "Prihodki − davki in prispevki − stroški",
-    value: evriInDelez(ostane, prihodki),
-    subValue: ostane > 0 ? `${evri(ostane / 12)} na mesec` : undefined,
+    label: t("term.youKeep"),
+    tooltip: t("breakdown.youKeep.tooltip"),
+    value: fmt.eurShare(ostane, prihodki),
+    subValue:
+      ostane > 0 ? t("term.perMonth", { amount: fmt.eur(ostane / 12) }) : undefined,
     icon: <Coins02Icon className={iconClassName} />,
     color: ostane >= 0 ? "green" : "yellow",
     description,
@@ -162,33 +181,37 @@ export function ostaneTiItem(
   do zneska. Postavke se seštejejo v »Ostane ti«, tako kot pri d. o. o. plača,
   dividende in povračila.
 */
-export function ostaneTiRacunItem({
-  ostane,
-  prihodki,
-  kakoGaDobis,
-  prihodkiLabel = "Prihodki",
-  odbitki,
-  stroski,
-}: {
-  ostane: number;
-  prihodki: number;
-  kakoGaDobis: string;
-  prihodkiLabel?: string;
-  odbitki: { label: string; znesek: number }[];
-  stroski: number;
-}): TreeItem {
+export function ostaneTiRacunItem(
+  i18n: I18n,
+  {
+    ostane,
+    prihodki,
+    kakoGaDobis,
+    prihodkiLabel = i18n.t("term.revenue"),
+    odbitki,
+    stroski,
+  }: {
+    ostane: number;
+    prihodki: number;
+    kakoGaDobis: string;
+    prihodkiLabel?: string;
+    odbitki: { label: string; znesek: number }[];
+    stroski: number;
+  }
+): TreeItem {
+  const { t, fmt } = i18n;
   const racun: TreeItem[] = [
     {
       label: prihodkiLabel,
-      value: evri(prihodki),
+      value: fmt.eur(prihodki),
       icon: <Coins01Icon className={iconClassName} />,
       color: "gray",
     },
     ...(stroski > 0
       ? [
           {
-            label: "Stroški",
-            value: evri(-stroski),
+            label: t("term.expenses"),
+            value: fmt.eur(-stroski),
             icon: <Invoice01Icon className={iconClassName} />,
             color: "gray" as const,
           },
@@ -198,38 +221,27 @@ export function ostaneTiRacunItem({
       .filter(({ znesek }) => znesek >= 0.5)
       .map(({ label, znesek }) => ({
         label,
-        value: evri(-znesek),
+        value: fmt.eur(-znesek),
         icon: <ChartDecreaseIcon className={iconClassName} />,
         color: "red" as const,
       })),
   ];
-  return ostaneTiItem(ostane, prihodki, racun, kakoGaDobis);
+  return ostaneTiItem(i18n, ostane, prihodki, racun, kakoGaDobis);
 }
-
-const dvigDobicka =
-  "Dobiček dvigneš s poslovnega računa kot zasebni dvig, brez dodatnega davka.";
-
-export const kakoGaDobis = {
-  sp: dvigDobicka,
-  popoldanskiSp: `${dvigDobicka} Plača iz zaposlitve tu ni vključena.`,
-  podjemna:
-    "Naročnik ti izplača celoten znesek pogodbe, davke in prispevke plačaš sam.",
-  tujiDelodajalec:
-    "Delodajalec ti izplača celotno plačo, prispevke (tudi delodajalčeve) in dohodnino plačaš sam.",
-  slovenskiDelodajalec:
-    "Delodajalec ti izplača neto plačo, regres, božičnico in povračila, prispevke in dohodnino pa obračuna in plača sam.",
-};
 
 // Davčni razredi: »Do 72.000 €« / »Nad 72.000 €«, stopnja in plačani znesek
 export function razrediItems(
+  { t, fmt }: I18n,
   bracket: (IncomeTaxBrackets[number] & { toPay: number })[]
 ): TreeItem[] {
   return bracket.map(({ percentage, toPay, maxNumber }, index) => ({
     label: maxNumber
-      ? `Do ${evri(maxNumber)}`
-      : `Nad ${evri(bracket[index - 1]?.maxNumber ?? 0)}`,
-    subValue: stopnja(percentage),
-    value: evri(toPay),
+      ? t("breakdown.bracket.upTo", { amount: fmt.eur(maxNumber) })
+      : t("breakdown.bracket.over", {
+          amount: fmt.eur(bracket[index - 1]?.maxNumber ?? 0),
+        }),
+    subValue: fmt.rate(percentage),
+    value: fmt.eur(toPay),
     icon: <Layers02Icon className={iconClassName} />,
     color: toPay > 0 ? ("red" as const) : ("gray" as const),
     muted: toPay <= 0,
@@ -242,6 +254,7 @@ export function razrediItems(
   v skupni znesek tudi pri znižanih prispevkih za PIZ v prvih dveh letih.
 */
 export function spPrispevkiItem({
+  i18n,
   prispevki,
   zavarovalnaOsnova,
   prispevkiRate,
@@ -249,6 +262,7 @@ export function spPrispevkiItem({
   dobicek,
   settings,
 }: {
+  i18n: I18n;
   prispevki: number;
   zavarovalnaOsnova: number;
   prispevkiRate: number;
@@ -256,24 +270,25 @@ export function spPrispevkiItem({
   dobicek: number;
   settings: YearSettings;
 }): TreeItem {
+  const { t, fmt } = i18n;
   const s = settings;
   const odOsnove = zavarovalnaOsnova * prispevkiRate;
   const ostali = [
     {
-      label: "Zdravstveno zavarovanje",
+      label: t("term.health"),
       rate: s.zavarovanecZZZSrate + s.delodajalecZZZSrate,
     },
     {
-      label: "Starševsko varstvo",
+      label: t("term.parental"),
       rate: s.zavarovanecStarsevsko + s.delodajalecStarsevsko,
     },
     {
-      label: "Zaposlovanje",
+      label: t("term.unemployment"),
       rate: s.zavarovanecBrezposelnost + s.delodajalecBrezposelnost,
     },
-    { label: "Poškodbe pri delu", rate: s.delodajalecPoskodbe },
+    { label: t("term.injury"), rate: s.delodajalecPoskodbe },
     {
-      label: "Dolgotrajna oskrba",
+      label: t("term.longTermCare"),
       rate: s.zavarovanecDOrate + s.delodajalecDOrate,
     },
   ].filter(({ rate }) => rate > 0);
@@ -283,42 +298,42 @@ export function spPrispevkiItem({
   );
 
   return {
-    label: "Prispevki",
-    value: evri(prispevki),
+    label: t("term.contributions"),
+    value: fmt.eur(prispevki),
     icon: <SaveMoneyEuroIcon className={iconClassName} />,
     color: "red",
     children: [
-      ozpItem(settings),
+      ozpItem(i18n, settings),
       {
-        label: "Zavarovalna osnova",
-        tooltip: "Iz dobička, med najnižjo in najvišjo osnovo",
-        value: evri(zavarovalnaOsnova),
+        label: t("term.insuranceBase"),
+        tooltip: t("breakdown.insuranceBase.tooltip"),
+        value: fmt.eur(zavarovalnaOsnova),
         icon: <CalculateIcon className={iconClassName} />,
         color: "gray",
         children: [
           {
-            label: "Dobiček za izračun prispevkov",
-            value: evri(dobicek),
+            label: t("breakdown.profitForContributions"),
+            value: fmt.eur(dobicek),
             color: "gray",
           },
           {
-            label: "Lanski prispevki",
-            tooltip: "Ocena, če si imel lani enake prihodke",
-            value: evri(lanskiPrispevki),
+            label: t("breakdown.lastYearContributions"),
+            tooltip: t("breakdown.lastYearContributions.tooltip"),
+            value: fmt.eur(lanskiPrispevki),
             color: "gray",
           },
         ],
       },
       {
-        label: "Prispevki od zavarovalne osnove",
-        value: evri(odOsnove),
-        subValue: stopnja(prispevkiRate),
+        label: t("breakdown.contributionsOnBase"),
+        value: fmt.eur(odOsnove),
+        subValue: fmt.rate(prispevkiRate),
         icon: <CalculateIcon className={iconClassName} />,
         color: "red",
         children: [
-          prispevekItem("PIZ", pizRate, zavarovalnaOsnova),
+          prispevekItem(i18n, t("term.pension"), pizRate, zavarovalnaOsnova),
           ...ostali.map(({ label, rate }) =>
-            prispevekItem(label, rate, zavarovalnaOsnova)
+            prispevekItem(i18n, label, rate, zavarovalnaOsnova)
           ),
         ],
       },
@@ -350,37 +365,55 @@ function getDOOOsnove(result: DOOResult, settings: YearSettings) {
   return { zavarovanecBase, prispevkiBase, ozp };
 }
 
-function prispevkiZavarovancaItems(osnova: number, s: PrispevkiSettings) {
-  return [
-    prispevekItem("PIZ", s.zavarovanecPIZrate, osnova),
-    prispevekItem("Zdravstveno zavarovanje", s.zavarovanecZZZSrate, osnova),
-    prispevekItem("Starševsko varstvo", s.zavarovanecStarsevsko, osnova),
-    prispevekItem("Zaposlovanje", s.zavarovanecBrezposelnost, osnova),
-    ...(s.zavarovanecDOrate > 0
-      ? [prispevekItem("Dolgotrajna oskrba", s.zavarovanecDOrate, osnova)]
-      : []),
-  ].filter((item) => item.subValue !== stopnja(0));
+// Postavke z ničelno stopnjo (npr. zaposlovanje pri poslovodji) izpustimo
+function brezNicelnih(i18n: I18n, items: TreeItem[]) {
+  const nic = i18n.fmt.rate(0);
+  return items.filter((item) => item.subValue !== nic);
 }
 
-function prispevkiDelodajalcaItems(osnova: number, s: PrispevkiSettings) {
-  return [
-    prispevekItem("PIZ", s.delodajalecPIZrate, osnova),
-    prispevekItem("Zdravstveno zavarovanje", s.delodajalecZZZSrate, osnova),
-    prispevekItem("Starševsko varstvo", s.delodajalecStarsevsko, osnova),
-    prispevekItem("Zaposlovanje", s.delodajalecBrezposelnost, osnova),
-    prispevekItem("Poškodbe pri delu", s.delodajalecPoskodbe, osnova),
-    ...(s.delodajalecDOrate > 0
-      ? [prispevekItem("Dolgotrajna oskrba", s.delodajalecDOrate, osnova)]
+function prispevkiZavarovancaItems(
+  i18n: I18n,
+  osnova: number,
+  s: PrispevkiSettings
+) {
+  const { t } = i18n;
+  return brezNicelnih(i18n, [
+    prispevekItem(i18n, t("term.pension"), s.zavarovanecPIZrate, osnova),
+    prispevekItem(i18n, t("term.health"), s.zavarovanecZZZSrate, osnova),
+    prispevekItem(i18n, t("term.parental"), s.zavarovanecStarsevsko, osnova),
+    prispevekItem(i18n, t("term.unemployment"), s.zavarovanecBrezposelnost, osnova),
+    ...(s.zavarovanecDOrate > 0
+      ? [prispevekItem(i18n, t("term.longTermCare"), s.zavarovanecDOrate, osnova)]
       : []),
-  ].filter((item) => item.subValue !== stopnja(0));
+  ]);
+}
+
+function prispevkiDelodajalcaItems(
+  i18n: I18n,
+  osnova: number,
+  s: PrispevkiSettings
+) {
+  const { t } = i18n;
+  return brezNicelnih(i18n, [
+    prispevekItem(i18n, t("term.pension"), s.delodajalecPIZrate, osnova),
+    prispevekItem(i18n, t("term.health"), s.delodajalecZZZSrate, osnova),
+    prispevekItem(i18n, t("term.parental"), s.delodajalecStarsevsko, osnova),
+    prispevekItem(i18n, t("term.unemployment"), s.delodajalecBrezposelnost, osnova),
+    prispevekItem(i18n, t("term.injury"), s.delodajalecPoskodbe, osnova),
+    ...(s.delodajalecDOrate > 0
+      ? [prispevekItem(i18n, t("term.longTermCare"), s.delodajalecDOrate, osnova)]
+      : []),
+  ]);
 }
 
 export function getDOOTreeData({
+  i18n,
   result,
   sharedInputs,
   currentSettings,
   oblika = "doo",
 }: {
+  i18n: I18n;
   result: DOOResult;
   sharedInputs: SharedInputs;
   currentSettings: YearSettings;
@@ -388,6 +421,7 @@ export function getDOOTreeData({
   // brez davka od dobička in dividend; stroške plačaš iz neto plače
   oblika?: "doo" | "slovenskiDelodajalec";
 }): TreeItem[] {
+  const { t, fmt } = i18n;
   const zaposlitev = oblika === "slovenskiDelodajalec";
   const {
     totalTax,
@@ -434,40 +468,41 @@ export function getDOOTreeData({
 
   const prispevkiChildren: TreeItem[] = [
     {
-      label: "Osnova za prispevke",
-      value: evri(prispevkiBase),
+      label: t("breakdown.contributionBase"),
+      value: fmt.eur(prispevkiBase),
       tooltip: isDruzbenikPoslovodja
-        ? "Bruto plača I, najmanj 90 % in največ 3,5-kratnik povprečne plače"
-        : "Bruto plača I; prispevki delodajalca najmanj od 60 % povprečne plače",
+        ? t("breakdown.contributionBase.director")
+        : t("breakdown.contributionBase.employee"),
       icon: <CalculateIcon className={iconClassName} />,
       color: "gray",
     },
     {
-      label: "Prispevki zavarovanca (iz plače)",
-      tooltip: `${stopnja(zavarovanecRate)} in OZP`,
-      value: evri(gross1Tax),
+      label: t("breakdown.employeeContributions"),
+      tooltip: t("breakdown.employeeContributions.tooltip", {
+        rate: fmt.rate(zavarovanecRate),
+      }),
+      value: fmt.eur(gross1Tax),
       icon: <SaveMoneyEuroIcon className={iconClassName} />,
       color: "red",
       children: [
-        ...(ozp > 0 ? [ozpItem(currentSettings)] : []),
-        ...prispevkiZavarovancaItems(zavarovanecBase, prispevkiSettings),
+        ...(ozp > 0 ? [ozpItem(i18n, currentSettings)] : []),
+        ...prispevkiZavarovancaItems(i18n, zavarovanecBase, prispevkiSettings),
       ],
     },
     {
-      label: "Prispevki delodajalca (na plačo)",
-      tooltip: stopnja(getDelodajalecRate(prispevkiSettings)),
-      value: evri(gross2Tax),
+      label: t("breakdown.employerContributions"),
+      tooltip: fmt.rate(getDelodajalecRate(prispevkiSettings)),
+      value: fmt.eur(gross2Tax),
       icon: <SaveMoneyEuroIcon className={iconClassName} />,
       color: "red",
       children: [
-        ...prispevkiDelodajalcaItems(prispevkiBase, prispevkiSettings),
+        ...prispevkiDelodajalcaItems(i18n, prispevkiBase, prispevkiSettings),
         ...(razlikaDoNajnizjeOsnove >= 0.5
           ? [
               {
-                label: "Razlika do najnižje osnove",
-                tooltip:
-                  "Prispevke zavarovanca od razlike do 60 % povprečne plače plača podjetje",
-                value: evri(razlikaDoNajnizjeOsnove),
+                label: t("breakdown.minimumBaseTopUp"),
+                tooltip: t("breakdown.minimumBaseTopUp.tooltip"),
+                value: fmt.eur(razlikaDoNajnizjeOsnove),
                 color: "red" as const,
               },
             ]
@@ -477,9 +512,9 @@ export function getDOOTreeData({
     ...(bozicnicaEmployeeContrib + bozicnicaEmployerContrib > 0
       ? [
           {
-            label: "Prispevki od božičnice",
-            tooltip: "Prispevki zavarovanca in delodajalca",
-            value: evri(bozicnicaEmployeeContrib + bozicnicaEmployerContrib),
+            label: t("breakdown.christmasContributions"),
+            tooltip: t("breakdown.bothContributions.tooltip"),
+            value: fmt.eur(bozicnicaEmployeeContrib + bozicnicaEmployerContrib),
             icon: <SaveMoneyEuroIcon className={iconClassName} />,
             color: "red" as const,
           },
@@ -488,9 +523,9 @@ export function getDOOTreeData({
     ...(nagradaEmployeeContrib + nagradaEmployerContrib > 0
       ? [
           {
-            label: "Prispevki od nagrade",
-            tooltip: "Prispevki zavarovanca in delodajalca",
-            value: evri(nagradaEmployeeContrib + nagradaEmployerContrib),
+            label: t("breakdown.bonusContributions"),
+            tooltip: t("breakdown.bothContributions.tooltip"),
+            value: fmt.eur(nagradaEmployeeContrib + nagradaEmployerContrib),
             icon: <SaveMoneyEuroIcon className={iconClassName} />,
             color: "red" as const,
           },
@@ -500,20 +535,20 @@ export function getDOOTreeData({
 
   const ostaneChildren: TreeItem[] = [
     {
-      label: "Neto plača",
-      value: evri(salaryNet),
+      label: t("term.netSalary"),
+      value: fmt.eur(salaryNet),
       icon: <Coins01Icon className={iconClassName} />,
       color: "green",
       children: [
         {
-          label: "Bruto plača I",
-          value: evri(salaryGross1),
+          label: t("term.gross1"),
+          value: fmt.eur(salaryGross1),
           color: "gray",
         },
         {
-          label: "Bruto plača II",
-          tooltip: "Strošek podjetja: bruto plača I in prispevki delodajalca",
-          value: evri(salaryGross2),
+          label: t("term.gross2"),
+          tooltip: t("breakdown.gross2.tooltip"),
+          value: fmt.eur(salaryGross2),
           color: "gray",
         },
       ],
@@ -521,9 +556,9 @@ export function getDOOTreeData({
     ...(izguba
       ? [
           {
-            label: "Izguba podjetja",
-            tooltip: "Pokriješ jo sam",
-            value: evri(dividendsNet),
+            label: t("breakdown.companyLoss"),
+            tooltip: t("breakdown.companyLoss.tooltip"),
+            value: fmt.eur(dividendsNet),
             icon: <Alert01Icon className={iconClassName} />,
             color: "yellow" as const,
           },
@@ -531,9 +566,9 @@ export function getDOOTreeData({
       : dividendsNet >= 0.5
         ? [
             {
-              label: "Dividende",
-              tooltip: "Po davku od dobička in davku od dividend",
-              value: evri(dividendsNet),
+              label: t("term.dividends"),
+              tooltip: t("breakdown.dividends.tooltip"),
+              value: fmt.eur(dividendsNet),
               icon: <Coins01Icon className={iconClassName} />,
               color: "green" as const,
             },
@@ -542,40 +577,42 @@ export function getDOOTreeData({
     ...[
       {
         amount: malicaLetna,
-        label: "Malica",
-        tooltip: "Povračilo stroškov prehrane – neobdavčeno",
+        label: t("term.meal"),
+        tooltip: t("breakdown.meal.tooltip"),
       },
       {
         amount: prevozniStroskiLetni,
-        label: "Prevoz na delo",
-        tooltip: "Povračilo stroškov prevoza – neobdavčeno",
+        label: t("term.commute"),
+        tooltip: t("breakdown.commute.tooltip"),
       },
       {
         amount: regresLetni,
-        label: "Regres",
-        tooltip: "Regres za letni dopust – neobdavčen do 100 % povprečne plače",
+        label: t("term.holidayAllowance"),
+        tooltip: t("breakdown.holidayAllowance.tooltip"),
       },
       {
         amount: pdpzLetni,
-        label: "Dodatno pokojninsko zavarovanje",
-        tooltip: `Premija, ki jo plača podjetje – neobdavčena do 24\u00a0% obveznih prispevkov za PIZ (največ ${evri(currentSettings.pdpzMaxZnesek)})`,
+        label: t("term.pdpz"),
+        tooltip: t("breakdown.pdpz.tooltip", {
+          max: fmt.eur(currentSettings.pdpzMaxZnesek),
+        }),
       },
       {
         amount: bozicnicaNet,
-        label: "Božičnica",
-        tooltip: "Božičnica oziroma zimski regres",
+        label: t("term.christmasBonus"),
+        tooltip: t("breakdown.christmasBonus.tooltip"),
       },
       {
         amount: nagradaNet,
-        label: "Nagrada za poslovno uspešnost",
-        tooltip: "Neobdavčena do povprečne plače",
+        label: t("term.performanceBonus"),
+        tooltip: t("breakdown.performanceBonus.tooltip"),
       },
     ]
       .filter(({ amount }) => amount > 0)
       .map(({ amount, label, tooltip }) => ({
         label,
         tooltip,
-        value: evri(amount),
+        value: fmt.eur(amount),
         icon: <Coins01Icon className={iconClassName} />,
         color: "green" as const,
       })),
@@ -583,8 +620,8 @@ export function getDOOTreeData({
     ...(zaposlitev && sharedInputs.expenses > 0
       ? [
           {
-            label: "Stroški",
-            value: evri(-sharedInputs.expenses),
+            label: t("term.expenses"),
+            value: fmt.eur(-sharedInputs.expenses),
             icon: <Invoice01Icon className={iconClassName} />,
             color: "gray" as const,
           },
@@ -593,44 +630,43 @@ export function getDOOTreeData({
   ];
 
   return [
-    davkiInPrispevkiItem(totalTax, prihodki, [
+    davkiInPrispevkiItem(i18n, totalTax, prihodki, [
       {
-        label: "Dohodnina",
+        label: t("term.incomeTax"),
         color: "red",
-        value: evri(dohodnina),
+        value: fmt.eur(dohodnina),
         icon: <BankIcon className={iconClassName} />,
         children: [
           {
-            label: "Davčna osnova",
-            value: evri(dohodninaBase),
+            label: t("term.taxBase"),
+            value: fmt.eur(dohodninaBase),
             icon: <CapStraightIcon className={iconClassName} />,
             color: "gray",
-            description:
-              "Bruto plača I − prispevki zavarovanca − OZP − olajšave",
+            description: t("breakdown.taxBase.salary"),
             children: [
               {
-                label: "Splošna olajšava",
+                label: t("term.generalRelief"),
                 color: "blue",
-                value: evri(taxRelief),
+                value: fmt.eur(taxRelief),
               },
               ...(olajsavaVzdrzevani > 0
                 ? [
                     {
-                      label: "Olajšava za vzdrževane družinske člane",
+                      label: t("term.dependantsRelief"),
                       color: "blue" as const,
-                      value: evri(olajsavaVzdrzevani),
+                      value: fmt.eur(olajsavaVzdrzevani),
                     },
                   ]
                 : []),
             ],
           },
-          ...razrediItems(bracket),
+          ...razrediItems(i18n, bracket),
         ],
       },
       {
-        label: "Prispevki",
+        label: t("term.contributions"),
         color: "red",
-        value: evri(totalPrispevki),
+        value: fmt.eur(totalPrispevki),
         icon: <SaveMoneyEuroIcon className={iconClassName} />,
         children: prispevkiChildren,
       },
@@ -638,18 +674,18 @@ export function getDOOTreeData({
         ? []
         : [
             {
-              label: "Davek od dohodkov pravnih oseb",
-              tooltip: "Davek od dobička podjetja",
-              subValue: stopnja(currentSettings.ddpoTaxRate),
-              value: evri(dobicekTax),
+              label: t("term.corporateTax"),
+              tooltip: t("breakdown.corporateTax.tooltip"),
+              subValue: fmt.rate(currentSettings.ddpoTaxRate),
+              value: fmt.eur(dobicekTax),
               icon: <ChartDecreaseIcon className={iconClassName} />,
               color: dobicekTax > 0.5 ? ("red" as const) : ("gray" as const),
               muted: dobicekTax <= 0.5,
             },
             {
-              label: "Davek od dividend",
-              subValue: stopnja(currentSettings.dividendsTaxRate),
-              value: evri(dividendsTax),
+              label: t("term.dividendTax"),
+              subValue: fmt.rate(currentSettings.dividendsTaxRate),
+              value: fmt.eur(dividendsTax),
               icon: <ChartDecreaseIcon className={iconClassName} />,
               color:
                 dividendsTax > 0.5 ? ("red" as const) : ("gray" as const),
@@ -658,18 +694,20 @@ export function getDOOTreeData({
           ]),
     ]),
     ...stroskiItems(
+      i18n,
       sharedInputs,
       zaposlitev
-        ? "Niso davčno priznani – plačaš jih iz neto plače"
-        : "Znižajo dobiček podjetja"
+        ? t("breakdown.expenses.notDeductible")
+        : t("breakdown.expenses.lowerProfit")
     ),
     ostaneTiItem(
+      i18n,
       cistiPrihodki,
       prihodki,
       ostaneChildren,
       zaposlitev
-        ? kakoGaDobis.slovenskiDelodajalec
-        : "Iz podjetja dobiš neto plačo, dividende in druga izplačila, ki so do zakonskih zneskov neobdavčena."
+        ? t("breakdown.payout.slovenianEmployer")
+        : t("breakdown.payout.doo")
     ),
   ];
 }

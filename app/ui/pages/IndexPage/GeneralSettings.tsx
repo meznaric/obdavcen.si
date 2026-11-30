@@ -17,7 +17,7 @@ import useVisibilityState from "~/hooks/useVisibilityState";
 import { Button } from "~/ui/common/Button/Button";
 import CurrencyInput from "~/ui/common/Input/CurrencyInput";
 import { Text } from "~/ui/common/Text/Text";
-import { evri } from "~/utils/numberFormat";
+import { useI18n } from "~/i18n/react";
 import ExtraSettings from "./ExtraSettings";
 import type {
   UpdateCurrentSettings,
@@ -34,6 +34,9 @@ interface GeneralSettingsProps {
   haveSettingsChanged: boolean;
 }
 
+// Korak gumbov +/− in puščic gor/dol
+const KORAK = 1000;
+
 // Znesek v celih evrih z gumboma +/− in puščicama gor/dol (po 1.000 €)
 const useCurrencyInput = (
   value: number,
@@ -42,8 +45,8 @@ const useCurrencyInput = (
 ) => {
   const omeji = (v: number) => Math.min(Math.max(v, min), max);
 
-  const increase = () => onChange(omeji(value + 1000));
-  const decrease = () => onChange(omeji(value - 1000));
+  const increase = () => onChange(omeji(value + KORAK));
+  const decrease = () => onChange(omeji(value - KORAK));
 
   const handleChange = (v: number) => onChange(omeji(v));
 
@@ -61,10 +64,11 @@ const useCurrencyInput = (
 };
 
 function YouHaveChanges() {
+  const { t } = useI18n();
   return (
     <span className="flex items-center gap-2 text-sm text-accent">
       <Alert02Icon className="size-5" aria-hidden="true" />
-      Spremenjene nastavitve
+      {t("inputs.settingsChanged")}
     </span>
   );
 }
@@ -79,6 +83,7 @@ function PlacaDescription({
   zaposlitevBruto: number;
   minimalnaPlaca: number;
 }) {
+  const { t, fmt } = useI18n();
   if (zaposlitevBruto <= 0) return null;
   const letnaMinimalnaPlaca = minimalnaPlaca * 12;
   if (zaposlitevBruto < letnaMinimalnaPlaca) {
@@ -87,14 +92,15 @@ function PlacaDescription({
         variant="caption"
         className="mt-1 block text-amber-800 dark:text-amber-300"
       >
-        Za polni delovni čas je letna bruto plača najmanj{" "}
-        {evri(letnaMinimalnaPlaca)} (12 minimalnih plač).
+        {t("inputs.salary.belowMinimum", {
+          amount: fmt.eur(letnaMinimalnaPlaca),
+        })}
       </Text>
     );
   }
   return (
     <Text variant="caption" className="mt-1 block">
-      {evri(zaposlitevBruto / 12)} bruto na mesec
+      {t("inputs.salary.perMonth", { amount: fmt.eur(zaposlitevBruto / 12) })}
     </Text>
   );
 }
@@ -106,11 +112,12 @@ function ZaposlitevQuestion({
   imaZaposlitev: boolean;
   onChange: (imaZaposlitev: boolean) => void;
 }) {
+  const { t } = useI18n();
   const name = useId();
   const labelId = useId();
   const options = [
-    { value: false, label: "Ne, to bo moj edini dohodek" },
-    { value: true, label: "Da, to bo dodaten dohodek" },
+    { value: false, label: t("inputs.employment.no") },
+    { value: true, label: t("inputs.employment.yes") },
   ];
   return (
     // id je sidro za povezave /#zaposlitev (članek, novosti); scroll-mt pusti
@@ -125,7 +132,7 @@ function ZaposlitevQuestion({
         id={labelId}
         className="block shrink-0 px-1 py-2 text-sm font-medium sm:py-0"
       >
-        Že imaš redno zaposlitev?
+        {t("inputs.employment.question")}
       </span>
       <span className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap">
         {options.map(({ value, label }) => (
@@ -153,6 +160,7 @@ function ZaposlitevQuestion({
 }
 
 export function GeneralSettings(props: GeneralSettingsProps) {
+  const { t } = useI18n();
   const [componentRef, visibilityState] = useVisibilityState();
   const isAbove = visibilityState === "above";
   const {
@@ -213,7 +221,7 @@ export function GeneralSettings(props: GeneralSettingsProps) {
                 ) : (
                   <ArrowDown01Icon className="size-5" aria-hidden="true" />
                 )}
-                Več nastavitev
+                {t("inputs.moreSettings")}
               </Button>
               {haveSettingsChanged && <YouHaveChanges />}
             </div>
@@ -266,7 +274,7 @@ export function GeneralSettings(props: GeneralSettingsProps) {
             onClick={() => dialogRef.current?.showModal()}
           >
             <Settings03Icon className="size-5" aria-hidden="true" />
-            Več nastavitev (olajšave, prvo leto s.&nbsp;p., d.&nbsp;o.&nbsp;o.)
+            {t("inputs.moreSettingsWithTopics")}
           </Button>
           {haveSettingsChanged && <YouHaveChanges />}
         </div>
@@ -277,15 +285,15 @@ export function GeneralSettings(props: GeneralSettingsProps) {
         >
           <div className="modal-box">
             <h3 id="dodatne-nastavitve" className="text-lg font-bold">
-              Dodatne nastavitve
+              {t("inputs.dialog.title")}
             </h3>
             {extraSettings}
             <form method="dialog">
-              <Button variant="accent">Zapri</Button>
+              <Button variant="accent">{t("inputs.dialog.close")}</Button>
             </form>
           </div>
           <form method="dialog" className="modal-backdrop">
-            <button>Zapri</button>
+            <button>{t("inputs.dialog.close")}</button>
           </form>
         </dialog>
       </div>
@@ -303,6 +311,7 @@ function PlacaField({
   compact,
   labelClassName,
 }: GeneralSettingsProps & { compact?: boolean; labelClassName?: string }) {
+  const { t, fmt } = useI18n();
   const zaposlitevBruto = sharedInputs.zaposlitevBruto ?? 0;
   const placaInput = useCurrencyInput(zaposlitevBruto, (value) =>
     updateSharedInputs({ zaposlitevBruto: value })
@@ -326,16 +335,17 @@ function PlacaField({
           />
         }
         id={compact ? undefined : PLACA_INPUT_ID}
-        label={compact ? "Bruto plača" : "Letna bruto plača iz zaposlitve"}
-        placeholder="npr. 30.000 €"
+        label={
+          compact ? t("inputs.salary.labelShort") : t("inputs.salary.label")
+        }
+        placeholder={t("inputs.salary.placeholder", { amount: fmt.eur(30000) })}
         value={zaposlitevBruto}
         onChange={placaInput.handleChange}
         description={
           compact ? undefined : (
             <>
               <Text variant="caption" className="mt-1 block">
-                Primerjamo popoldanski s.&nbsp;p., normirani popoldanski s.&nbsp;p. in
-                d.&nbsp;o.&nbsp;o. ob zaposlitvi.
+                {t("inputs.salary.compared")}
               </Text>
               <PlacaDescription
                 zaposlitevBruto={zaposlitevBruto}
@@ -353,6 +363,7 @@ function CurrencyFields(
   props: GeneralSettingsProps & { labelClassName?: string; compact?: boolean }
 ) {
   const { sharedInputs, updateSharedInputs, labelClassName, compact } = props;
+  const { t, fmt } = useI18n();
   const revenueInput = useCurrencyInput(sharedInputs.revenue, (revenue) =>
     updateSharedInputs({ revenue })
   );
@@ -380,16 +391,16 @@ function CurrencyFields(
               onDecrease={revenueInput.decrease}
             />
           }
-          label="Letni prihodki"
-          placeholder="0 €"
+          label={t("inputs.revenue.label")}
+          placeholder={fmt.eur(0)}
           value={sharedInputs.revenue}
           onChange={revenueInput.handleChange}
           description={
             compact
               ? undefined
               : sharedInputs.imaZaposlitev
-                ? "Prihodki iz dejavnosti poleg plače, brez DDV."
-                : "Kar boš na leto zaračunal, brez DDV. Pri zaposlitvi vpiši, koliko te na leto stane delodajalec: pri tujem bruto plačo, pri slovenskem tudi njegove prispevke, regres in povračila."
+                ? t("inputs.revenue.hintEmployed")
+                : t("inputs.revenue.hint")
           }
         />
       </div>
@@ -410,14 +421,14 @@ function CurrencyFields(
               onDecrease={expensesInput.decrease}
             />
           }
-          label="Letni stroški"
-          placeholder="0 €"
+          label={t("inputs.expenses.label")}
+          placeholder={fmt.eur(0)}
           value={sharedInputs.expenses}
           onChange={expensesInput.handleChange}
           description={
             compact
               ? undefined
-              : "Poslovni stroški, npr. oprema, programi in računovodstvo. Pri s. p. (razen normiranega) in d. o. o. znižajo davke, pri drugih oblikah jih plačaš iz tega, kar ti ostane."
+              : t("inputs.expenses.hint")
           }
         />
       </div>
@@ -433,6 +444,7 @@ function Steppers({
   onIncrease: () => void;
   onDecrease: () => void;
 }) {
+  const { t, fmt } = useI18n();
   const handle =
     (action: () => void) => (e: React.MouseEvent<HTMLButtonElement>) => {
       e.preventDefault();
@@ -443,7 +455,7 @@ function Steppers({
     <span className="flex aspect-[2] h-full flex-row select-none">
       <button
         type="button"
-        aria-label="Povečaj za 1.000 €"
+        aria-label={t("inputs.increase", { amount: fmt.eur(KORAK) })}
         onClick={handle(onIncrease)}
         className="aspect-square border-x border-base-300 text-base-content hover:bg-base-200"
       >
@@ -451,7 +463,7 @@ function Steppers({
       </button>
       <button
         type="button"
-        aria-label="Zmanjšaj za 1.000 €"
+        aria-label={t("inputs.decrease", { amount: fmt.eur(KORAK) })}
         onClick={handle(onDecrease)}
         className="aspect-square rounded-r-md text-base-content hover:bg-base-200"
       >

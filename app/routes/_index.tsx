@@ -1,38 +1,32 @@
 import type { MetaFunction } from "react-router";
+import { pages } from "~/i18n/config";
 import { IndexPage } from "~/ui/pages/IndexPage/IndexPage";
-import { SITE_NAME, SITE_URL, seo } from "~/utils/seo";
+import { SITE_NAME, SITE_URL, i18nFromMatches, pageSeo } from "~/utils/seo";
 
-const description =
-  "Primerjaj davke in prispevke za normirani s. p., s. p. in d. o. o. v letu 2026. Vnesi letne prihodke in stroške ter poglej, pri kateri obliki ti ostane največ.";
-
-export const meta: MetaFunction = () => [
-  ...seo({
-    title: "Kalkulator davkov 2026: normirani s. p., s. p. ali d. o. o.?",
-    description,
-    path: "/",
-  }),
-  {
-    name: "keywords",
-    content:
-      "kalkulator davkov, normirani sp, sp prispevki, doo dividende, izračun plače, dohodnina 2026, davki za freelancerje",
-  },
-  { name: "author", content: "Vito Meznaric" },
-  {
-    "script:ld+json": {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      name: SITE_NAME,
-      url: SITE_URL,
-      description,
-      inLanguage: "sl",
-      applicationCategory: "FinanceApplication",
-      operatingSystem: "Any",
-      isAccessibleForFree: true,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-      author: { "@type": "Person", name: "Vito Meznaric" },
+export const meta: MetaFunction = ({ matches }) => {
+  const i18n = i18nFromMatches(matches);
+  const description = i18n.t("meta.home.description");
+  return [
+    ...pageSeo(i18n, "home", { title: i18n.t("meta.home.title"), description }),
+    { name: "keywords", content: i18n.t("meta.home.keywords") },
+    { name: "author", content: "Vito Meznaric" },
+    {
+      "script:ld+json": {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: SITE_NAME,
+        url: new URL(pages.home[i18n.locale], SITE_URL).toString(),
+        description,
+        inLanguage: i18n.locale,
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "Any",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+        author: { "@type": "Person", name: "Vito Meznaric" },
+      },
     },
-  },
-];
+  ];
+};
 
 export default function Index() {
   return <IndexPage />;

@@ -3,6 +3,7 @@ import {
   AlertDiamondIcon,
   ChartDecreaseIcon,
 } from "hugeicons-react";
+import { useI18n } from "~/i18n/react";
 import { Text } from "~/ui/common/Text/Text";
 import { ToggleOption } from "~/ui/common/ToggleOption/ToggleOption";
 import Footer from "~/ui/common/Footer/Footer";
@@ -14,6 +15,9 @@ import GraphArea from "./GraphArea";
 import { Leaderboard } from "./Leaderboard/Leaderboard";
 import WhatsNext from "./WhatsNext";
 import { useSharedInputs } from "./useSharedInputs";
+
+// Pod to mejo izračun predpostavlja zavarovanje za vse leto (opomba spodaj)
+const NIZKI_PRIHODKI = 20000;
 
 function Opomba({ children }: { children: React.ReactNode }) {
   return (
@@ -28,6 +32,7 @@ function Opomba({ children }: { children: React.ReactNode }) {
 }
 
 export function IndexPage() {
+  const { t, fmt } = useI18n();
   const {
     updateSharedInputs,
     sharedInputs,
@@ -52,14 +57,12 @@ export function IndexPage() {
       */}
       <div className="container mx-auto max-w-5xl p-4 [&>:not([hidden])~:not([hidden])]:mt-4">
         <header className="mx-auto max-w-3xl space-y-2 pb-4 text-center sm:pb-6">
-          <Text variant="h1">Normirani s.&nbsp;p., s.&nbsp;p. ali d.&nbsp;o.&nbsp;o.?</Text>
+          <Text variant="h1">{t("home.title")}</Text>
           <Text className="text-lg">
-            Vnesi svoje letne prihodke in poglej, pri kateri obliki ti po
-            plačilu davkov in prispevkov za leto 2026 ostane največ.
+            {t("home.lead", { year: currentSettings.year })}
           </Text>
           <Text variant="caption" className="hidden sm:block">
-            Namenjeno predvsem tistim, ki delajo na daljavo za tuje naročnike
-            ali delodajalce.
+            {t("home.audience")}
           </Text>
         </header>
 
@@ -84,14 +87,14 @@ export function IndexPage() {
 
         <section aria-labelledby="graf" className="pt-16">
           <Text variant="h2" id="graf" className="block text-center">
-            Pri katerih prihodkih se splača katera oblika?
+            {t("home.chart.title")}
           </Text>
           <Text variant="caption" className="mt-2 block text-center">
-            Graf velja za primer, ko nimaš redne zaposlitve.
+            {t("home.chart.caption")}
           </Text>
           <ToggleOption
             className="mx-auto mt-2"
-            label="Pokaži samo najugodnejšo obliko"
+            label={t("home.chart.onlyBest")}
             value={showOnlyBestRate}
             onValueChange={setShowOnlyBestRate}
           />
@@ -105,25 +108,17 @@ export function IndexPage() {
 
         <section aria-labelledby="kaj-upostevamo" className="space-y-4 pt-16">
           <Text variant="h2" id="kaj-upostevamo" className="block text-center">
-            Kaj upoštevamo
+            {t("home.assumptions.title")}
           </Text>
           <Assumptions />
           <ul className="space-y-4 rounded-md bg-base-100 p-4 shadow-xl">
+            <Opomba>{t("home.note.beta")}</Opomba>
             <Opomba>
-              To je začetna različica, ki lahko vsebuje napake ali netočnosti,
-              zato priporočamo previdnost pri uporabi informacij.
+              {t("home.note.lowRevenue", {
+                threshold: fmt.eur(NIZKI_PRIHODKI),
+              })}
             </Opomba>
-            <Opomba>
-              Pri prihodkih pod 20.000&nbsp;€ izračun predpostavlja, da si vse
-              leto zavarovan oziroma zaposlen za polni delovni čas. Ne upošteva
-              krajšega delovnega časa, začetka poslovanja med letom,
-              zdravstvenega zavarovanja, ki ga plača občina, in znižanja
-              najnižje osnove za prispevke s.&nbsp;p. po ZIURS, ki še ne velja.
-            </Opomba>
-            <Opomba>
-              Stroški računovodstva niso všteti – vpiši jih med stroške (pri
-              d.&nbsp;o.&nbsp;o. so običajno višji).
-            </Opomba>
+            <Opomba>{t("home.note.accounting")}</Opomba>
           </ul>
         </section>
 

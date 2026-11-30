@@ -28,6 +28,8 @@
     "rootDirs": [".", "./.react-router/types"],
 
     // Vite takes care of building everything, not tsc.
-    "noEmit": true
+    "noEmit": true,
+    // tools/ runs directly on Node, which needs the .ts extension in imports
+    "allowImportingTsExtensions": true
   }
 }

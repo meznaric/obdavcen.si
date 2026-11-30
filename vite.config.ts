@@ -4,6 +4,7 @@ import { defineConfig } from "vite";
 import mdx from "@mdx-js/rollup";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkMdxFrontmatter from "remark-mdx-frontmatter";
+import { poCatalogs } from "./tools/i18n/vite-plugin.ts";
 
 type MdastNode = { type: string; value?: string; children?: MdastNode[] };
 
@@ -26,6 +27,11 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   plugins: [
+    // Prevodi iz app/i18n/locales/*.po; ob gradnji jih preveri in pripravi
+    poCatalogs({
+      dir: "app/i18n/locales",
+      schemaFile: "app/i18n/messages.generated.ts",
+    }),
     tailwindcss(),
     // MDX mora teči pred React Routerjem, da ta dobi že prevedene module poti
     { enforce: "pre", ...mdx({ remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkNedeljiveKrajsave] }) },

@@ -3,11 +3,10 @@ import {
   TreeBreakdown,
   type TreeItem,
 } from "~/ui/common/TreeBreakdown/TreeBreakdown";
-import { evri } from "~/utils/numberFormat";
+import { useI18n } from "~/i18n/react";
 import { getSPData } from "~/utils/taxCalculator/sp";
 import {
   davkiInPrispevkiItem,
-  kakoGaDobis,
   ostaneTiRacunItem,
   razrediItems,
   spPrispevkiItem,
@@ -16,6 +15,8 @@ import {
 import type { BreakdownProps } from "./types";
 
 export function SPBreakdown({ currentSettings, sharedInputs }: BreakdownProps) {
+  const i18n = useI18n();
+  const { t, fmt } = i18n;
   const {
     totalTax,
     taxBase,
@@ -34,17 +35,17 @@ export function SPBreakdown({ currentSettings, sharedInputs }: BreakdownProps) {
   const prihodki = sharedInputs.revenue;
 
   const odbitki: TreeItem[] = [
-    { label: "Stroški", value: evri(sharedInputs.expenses) },
-    { label: "Prispevki", value: evri(prispevki) },
-    { label: "Splošna olajšava", value: evri(taxRelief) },
+    { label: t("term.expenses"), value: fmt.eur(sharedInputs.expenses) },
+    { label: t("term.contributions"), value: fmt.eur(prispevki) },
+    { label: t("term.generalRelief"), value: fmt.eur(taxRelief) },
     {
-      label: "Olajšava za vzdrževane družinske člane",
-      value: evri(olajsavaVzdrzevani),
+      label: t("term.dependantsRelief"),
+      value: fmt.eur(olajsavaVzdrzevani),
       hidden: olajsavaVzdrzevani <= 0,
     },
     {
-      label: "Olajšava za dodatno pokojninsko zavarovanje",
-      value: evri(pdpzOlajsava),
+      label: t("breakdown.pdpzRelief"),
+      value: fmt.eur(pdpzOlajsava),
       hidden: pdpzOlajsava <= 0,
     },
   ]
@@ -52,25 +53,26 @@ export function SPBreakdown({ currentSettings, sharedInputs }: BreakdownProps) {
     .map(({ label, value }) => ({ label, value, color: "blue" as const }));
 
   const treeData: TreeItem[] = [
-    davkiInPrispevkiItem(totalTax, prihodki, [
+    davkiInPrispevkiItem(i18n, totalTax, prihodki, [
       {
-        label: "Dohodnina",
+        label: t("term.incomeTax"),
         color: "red",
-        value: evri(dohodnina),
+        value: fmt.eur(dohodnina),
         icon: <BankIcon className="size-5" />,
         children: [
           {
-            label: "Davčna osnova",
-            value: evri(taxBase),
+            label: t("term.taxBase"),
+            value: fmt.eur(taxBase),
             icon: <CapStraightIcon className="size-5" />,
             color: "gray",
-            description: "Prihodki − stroški − prispevki − olajšave",
+            description: t("breakdown.taxBase.sp"),
             children: odbitki,
           },
-          ...razrediItems(bracket),
+          ...razrediItems(i18n, bracket),
         ],
       },
       spPrispevkiItem({
+        i18n,
         prispevki,
         zavarovalnaOsnova,
         prispevkiRate,
@@ -79,15 +81,15 @@ export function SPBreakdown({ currentSettings, sharedInputs }: BreakdownProps) {
         settings: currentSettings,
       }),
     ]),
-    ...stroskiItems(sharedInputs, "Znižajo davčno osnovo"),
-    ostaneTiRacunItem({
+    ...stroskiItems(i18n, sharedInputs, t("breakdown.expenses.lowerTaxBase")),
+    ostaneTiRacunItem(i18n, {
       ostane: cistiPrihodki,
       prihodki,
-      kakoGaDobis: kakoGaDobis.sp,
+      kakoGaDobis: t("breakdown.payout.sp"),
       stroski: sharedInputs.expenses,
       odbitki: [
-        { label: "Prispevki", znesek: prispevki },
-        { label: "Dohodnina", znesek: dohodnina },
+        { label: t("term.contributions"), znesek: prispevki },
+        { label: t("term.incomeTax"), znesek: dohodnina },
       ],
     }),
   ];

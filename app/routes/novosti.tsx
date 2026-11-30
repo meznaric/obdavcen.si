@@ -1,5 +1,6 @@
 import type { MetaFunction } from "react-router";
 import { Link } from "react-router";
+import type { ReactNode } from "react";
 import {
   ArrowLeft02Icon,
   CheckmarkCircle01Icon,
@@ -7,206 +8,228 @@ import {
   AlertCircleIcon,
 } from "hugeicons-react";
 import Footer from "~/ui/common/Footer/Footer";
-import { incomeTaxBrackets as incomeTaxBrackets2025 } from "~/constants/2025/incomeTaxBrackets";
-import { incomeTaxBrackets as incomeTaxBrackets2026 } from "~/constants/2026/incomeTaxBrackets";
-import formatCurrency from "~/utils/formatCurrency";
-import { seo } from "~/utils/seo";
+import { settingsByYear } from "~/constants";
+import type { IncomeTaxBrackets, MesecniZneski } from "~/constants/types";
+import { defaultLocale, type Locale } from "~/i18n/config";
+import { intlLocales } from "~/i18n/format";
+import type { I18n } from "~/i18n/i18n";
+import { T, useI18n } from "~/i18n/react";
+import { getPopoldanskiPrispevki } from "~/utils/prispevki";
+import { i18nFromMatches, pageSeo } from "~/utils/seo";
 
-export const meta: MetaFunction = () =>
-  seo({
-    title: "Novosti 2026 v davčnem kalkulatorju | obdavcen.si",
-    description:
-      "Pregled vseh sprememb in novosti v davčnem kalkulatorju za leto 2026 – nove davčne stopnje, razširjen kalkulator in več možnosti optimizacije.",
-    path: "/novosti",
+// Številke na strani so iz konstant obeh let, da se ujemajo s kalkulatorjem
+const prej = settingsByYear[2025];
+const zdaj = settingsByYear[2026];
+
+export const meta: MetaFunction = ({ matches }) => {
+  const i18n = i18nFromMatches(matches);
+  return pageSeo(i18n, "news", {
+    title: i18n.t("meta.news.title"),
+    description: i18n.t("meta.news.description"),
   });
+};
+
+const zadnji = (zneski: MesecniZneski) => zneski[zneski.length - 1].znesek;
 
 export default function Novosti() {
+  const i18n = useI18n();
+  const { t, fmt, href, locale } = i18n;
+  // Članki in gov.si so le v slovenščini
+  const slovenskaStran = locale === defaultLocale ? undefined : defaultLocale;
+
+  const [normiranNizji, normiranVisji] = zdaj.normiranTaxBrackets;
+  const normiranMeja = normiranNizji.maxNumber ?? 0;
+  // Prihodki, pri katerih davčna osnova doseže mejo razreda: nad mejo
+  // normiranih odhodkov so ti največji (80 % od 60.000 €)
+  const normiranMejaPrihodkov =
+    normiranMeja +
+    (zdaj.normiranOdhodkiMaxPrihodki * zdaj.normiranSPAcceptedExpenses) / 100;
+  const [odhodki1, odhodki2, odhodki3] = zdaj.normiranPopoldanskiOdhodki;
+  const [popoldanskiNizji, popoldanskiVisji] =
+    zdaj.normiranPopoldanskiTaxBrackets;
+
   return (
     <div className="p-4 gap-4 flex flex-col">
       <div className="flex justify-center">
-        <Link to="/" className="btn btn-sm btn-ghost gap-2">
+        <Link to={href("home")} className="btn btn-sm btn-ghost gap-2">
           <ArrowLeft02Icon className="size-4" />
-          Nazaj na kalkulator
+          {t("news.back")}
         </Link>
       </div>
 
       <article className="prose mx-auto mt-8 max-md:max-w-full">
-        <h1>Novosti 2026</h1>
-        <p className="lead">
-          Pregled vseh sprememb davčnega kalkulatorja za leto 2026.
-        </p>
+        <h1>{t("news.title")}</h1>
+        <p className="lead">{t("news.lead")}</p>
 
         <div className="alert alert-success not-prose mb-4" role="alert">
           <NewsIcon className="w-6 h-6" />
           <div>
-            <strong>Projekt je odprtokoden</strong>
+            <strong>{t("news.openSource.title")}</strong>
             <br />
             <span className="text-sm">
-              Izvorna koda kalkulatorja je javno dostopna na{" "}
-              <a
-                href="https://github.com/meznaric/obdavcen.si"
-                className="link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                github.com/meznaric/obdavcen.si
-              </a>{" "}
-              pod licenco AGPL-3.0. Če opaziš napako v izračunu ali besedilu, si
-              vabljen, da prijaviš težavo (issue) ali oddaš predlog sprememb
-              (pull request).
+              <T
+                id="news.openSource.body"
+                tags={{
+                  repo: (
+                    <ZunanjaPovezava href="https://github.com/meznaric/obdavcen.si" />
+                  ),
+                }}
+              />
             </span>
           </div>
         </div>
 
-        <h2>Nove oblike v kalkulatorju</h2>
+        <h2>{t("news.forms.title")}</h2>
 
-        <Feature title="Zaposlitev pri tujem delodajalcu">
-          Prihodki so letna bruto plača. Ker tuji delodajalec v Sloveniji ne
-          obračunava plač, sam plačaš prispevke delavca in delodajalca (skupaj
-          40,20 %) ter OZP, dohodnino pa po odločbi FURS. Prikazana je tudi v
-          grafu.
+        <Feature title={t("mode.TujiDelodajalec")}>
+          {t("news.forms.foreignEmployer")}
         </Feature>
 
-        <Feature title="Podjemna ali avtorska pogodba">
-          Pogodba s tujim naročnikom kot edini dohodek: 10 % normiranih
-          stroškov, vse prispevke (od 90 % dohodka) plačaš sam, poleg tega pa
-          še zdravstveno zavarovanje samoplačnika (37,79 € na mesec),
-          prispevek za dolgotrajno oskrbo samoplačnika (6,34 € na mesec) in
-          OZP. Dohodek se obdavči z letno dohodnino. Prikazana je tudi v grafu.
-          Popravek: prej je kalkulator za samoplačnika uporabljal napačno
-          kategorijo zavarovanja in zato prikazoval previsoke prispevke.
+        <Feature title={t("mode.PodjemnaPogodba")}>
+          {t("news.forms.contract", {
+            deemedExpenses: fmt.rate(zdaj.pogodbaNormiraniStroski),
+            base: fmt.rate(1 - zdaj.pogodbaNormiraniStroski),
+            health: fmt.cents(zadnji(zdaj.samoplacniskiZZ)),
+            longTermCare: fmt.cents(zadnji(zdaj.samoplacniskiDO)),
+          })}
         </Feature>
 
-        <h3>Ob redni zaposlitvi</h3>
+        <h3>{t("news.withJob.title")}</h3>
         <p>
-          Ko pri vprašanju{" "}
-          <Link to="/#zaposlitev">»Že imaš redno zaposlitev?«</Link> izbereš
-          »Da« in vneseš letno bruto plačo iz zaposlitve, se prikaže primerjava
-          oblik, ki jih lahko imaš ob zaposlitvi. Primerjava upošteva samo
-          dodatne davke in prispevke ob plači, zato te oblike niso vključene v
-          graf.{" "}
-          <Link to="/izplacilo/popoldanski-sp">Več o popoldanskem s.&nbsp;p.</Link>
+          <T
+            id="news.withJob.body"
+            values={{ question: t("inputs.employment.question") }}
+            tags={{
+              question: <Link to={`${href("home")}#zaposlitev`} />,
+              article: (
+                <Link to="/izplacilo/popoldanski-sp" hrefLang={slovenskaStran} />
+              ),
+            }}
+          />
         </p>
 
-        <Feature title="Popoldanski s.&nbsp;p.">
-          s.&nbsp;p. kot postranski poklic ob zaposlitvi za polni delovni čas. Plačaš
-          le pavšalne prispevke (leta 2026 okoli 1.347 € na leto), dobiček pa se
-          prišteje plači in obdavči po tvoji mejni dohodninski stopnji.
+        <Feature title={t("mode.PopoldanskiSP")}>
+          {t("news.withJob.sideSp", {
+            contributions: fmt.eur(getPopoldanskiPrispevki(zdaj).skupaj),
+          })}
         </Feature>
 
-        <Feature title="Normirani popoldanski s.&nbsp;p.">
-          Normirani odhodki 80 % do 12.500 €, 40 % do 30.000 € in 0 % nad tem.
-          Dokončen davek 20 % do 33.000 € davčne osnove in 35 % nad tem; plača
-          nanj ne vpliva. Meja: povprečje prihodkov zadnjih dveh let do 50.000 €.
-          Zakon ZIURS bi to spremenil (glej spodaj).
+        <Feature title={t("mode.NormiraniPopoldanskiSP")}>
+          {t("news.withJob.flatRateSideSp", {
+            deemed1: fmt.rate(odhodki1.percentage),
+            limit1: fmt.eur(odhodki1.maxNumber ?? 0),
+            deemed2: fmt.rate(odhodki2.percentage),
+            limit2: fmt.eur(odhodki2.maxNumber ?? 0),
+            deemed3: fmt.rate(odhodki3.percentage),
+            lowRate: fmt.rate(popoldanskiNizji.percentage),
+            threshold: fmt.eur(popoldanskiNizji.maxNumber ?? 0),
+            highRate: fmt.rate(popoldanskiVisji.percentage),
+            maxRevenue: fmt.eur(zdaj.normiranPopoldanskiMaxRevenue),
+          })}
         </Feature>
 
-        <Feature title="D.&nbsp;o.&nbsp;o. ob zaposlitvi">
-          Ker si zavarovan prek zaposlitve, ti d.&nbsp;o.&nbsp;o. ne izplačuje plače in ne
-          plačuje prispevkov. Dobiček se obdavči z 22 % DDPO, izplačilo pa s
-          25 % davka od dividend – skupaj 41,5 %, ne glede na višino plače.
+        <Feature title={t("mode.DOOObZaposlitvi")}>
+          {t("news.withJob.doo", {
+            corporateTax: fmt.rate(zdaj.ddpoTaxRate),
+            dividendTax: fmt.rate(zdaj.dividendsTaxRate),
+            total: fmt.rate(
+              1 - (1 - zdaj.ddpoTaxRate) * (1 - zdaj.dividendsTaxRate)
+            ),
+          })}
         </Feature>
 
-        <h2>Nove funkcije kalkulatorja</h2>
+        <h2>{t("news.features.title")}</h2>
 
         <blockquote>
-          Večina novih funkcij je na voljo v razdelku »Več nastavitev« v kalkulatorju.
+          {t("news.features.hint", { moreSettings: t("inputs.moreSettings") })}
         </blockquote>
 
+        <h3>{t("news.doo.title")}</h3>
 
-        <h3>D.&nbsp;o.&nbsp;o. – razširjene možnosti</h3>
-
-        <Feature title="Status lastnika">
-          Privzeto si v svoji d.&nbsp;o.&nbsp;o. zaposlen: prispevke plačaš najmanj od
-          60 % povprečne plače, prejmeš pa lahko tudi regres, zimski regres in
-          nagrado za poslovno uspešnost. Izbereš lahko tudi status poslovodje
-          brez pogodbe o zaposlitvi (16. člen ZPIZ-2): osnova za prispevke je
-          najmanj 90 % in največ 3,5-kratnik povprečne plače, prispevka za
-          zavarovanje za primer brezposelnosti pa ne plačaš. Regresa, zimskega
-          regresa in nagrade za poslovno uspešnost poslovodja ne more prejeti.
+        <Feature title={t("news.doo.status.title")}>
+          {t("news.doo.status")}
         </Feature>
 
-        <Feature title="Malica">
-          Povračilo stroškov prehrane med delom (7,96 €/dan). Neobdavčeno do
-          zakonske meje – zmanjša stroške plače za podjetje.
+        <Feature title={t("term.meal")}>
+          {t("news.doo.meal", { perDay: fmt.cents(zdaj.malicaDnevniZnesek) })}
         </Feature>
 
-        <Feature title="Regres za letni dopust">
-          Obvezno letno izplačilo za zaposlene – neobdavčeno do 100 % povprečne
-          plače (2.536,03 €). Vključeno v izračun skupnih stroškov. Poslovodja
-          brez pogodbe o zaposlitvi do regresa ni upravičen.
+        <Feature title={t("news.doo.holiday.title")}>
+          {t("news.doo.holiday", {
+            amount: fmt.cents(zdaj.povprecnaPlacaDavcnoLeto),
+          })}
         </Feature>
 
-        <Feature title="Prevozni stroški">
-          Povračilo stroškov prevoza na delo – neobdavčeno do 0,21 € na
-          kilometer, vsak mesec pa najmanj do 140 €. Mesečni znesek lahko
-          prilagodiš dejanski razdalji.
+        <Feature title={t("news.doo.commute.title")}>
+          {t("news.doo.commute")}
         </Feature>
 
-        <Feature title="Božičnica / zimski regres">
-          Le za zaposlene. Pol minimalne plače (740,94 €) – brez dohodnine in
-          prispevkov. Od leta 2026 ima z nagrado za poslovno uspešnost skupno
-          mejo, do katere je neobdavčena.
+        <Feature title={t("news.doo.christmas.title")}>
+          {t("news.doo.christmas", {
+            amount: fmt.cents(zdaj.minimalnaPlaca / 2),
+          })}
         </Feature>
 
-        <Feature title="Nagrada za poslovno uspešnost">
-          Le za zaposlene. Neobdavčena do 100 % povprečne plače, zmanjšane za
-          božičnico. Prispevki se obračunajo. Znesek lahko nastaviš sam.
+        <Feature title={t("term.performanceBonus")}>
+          {t("news.doo.bonus")}
         </Feature>
 
-        <h3>S.&nbsp;p. – nove nastavitve</h3>
+        <h3>{t("news.sp.title")}</h3>
 
-        <Feature title="Status zavarovanca">
-          S.&nbsp;p. je zavarovan po 15. členu ZPIZ-2: zavarovalna osnova je 75 %
-          dobička, vendar najmanj 60 % in največ 3,5-kratnik povprečne plače.
+        <Feature title={t("news.sp.status.title")}>
+          {t("news.sp.status")}
         </Feature>
 
-        <Feature title="Znižani prispevki za nove s.&nbsp;p.">
-          Prvo leto: 50-odstotno znižanje prispevkov za PIZ. Drugo leto:
-          30-odstotno znižanje. Velja za tiste, ki se samozaposlijo prvič.
+        <Feature title={t("news.sp.reduced.title")}>
+          {t("news.sp.reduced")}
         </Feature>
 
-        <h3>Olajšave – nove možnosti</h3>
+        <h3>{t("news.reliefs.title")}</h3>
 
-        <Feature title="Vzdrževani otroci">
-          Posebna olajšava za vzdrževane otroke – od 2.995,83 € za prvega do
-          9.782,51 € za petega otroka. Zmanjša davčno osnovo za dohodnino.
+        <Feature title={t("news.reliefs.children.title")}>
+          {t("news.reliefs.children", {
+            first: fmt.cents(zdaj.olajsavaZaOtroka[0]),
+            fifth: fmt.cents(zdaj.olajsavaZaOtroka[4]),
+          })}
         </Feature>
 
-        <Feature title="Vzdrževani zakonec/partner">
-          Olajšava 2.995,83 € na leto za vzdrževanega zakonca ali partnerja, ki ni
-          zaposlen, ne opravlja dejavnosti in ima lastne dohodke nižje od
-          zneska olajšave.
+        <Feature title={t("news.reliefs.partner.title")}>
+          {t("news.reliefs.partner", {
+            amount: fmt.cents(zdaj.olajsavaZaDrugeClane),
+          })}
         </Feature>
 
-        <Feature title="Dodatno pokojninsko zavarovanje (PDPZ)">
-          Prostovoljno dodatno pokojninsko zavarovanje – pri s.&nbsp;p. zmanjša davčno
-          osnovo, pri d.&nbsp;o.&nbsp;o. je strošek podjetja. Največ 24 % obveznih
-          prispevkov za PIZ in ne več kot 3.224,18 € na leto.
+        <Feature title={t("news.reliefs.pdpz.title")}>
+          {t("news.reliefs.pdpz", { max: fmt.cents(zdaj.pdpzMaxZnesek) })}
         </Feature>
 
         <hr />
 
         <div className="text-center not-prose">
-          <Link to="/" className="btn btn-lg">
-            Odpri kalkulator
+          <Link to={href("home")} className="btn btn-lg">
+            {t("news.openCalculator")}
           </Link>
         </div>
 
-        <h2>Posodobljene davčne vrednosti</h2>
+        <h2>{t("news.values.title")}</h2>
 
-        <h3>Normirani s.&nbsp;p. – velika sprememba</h3>
+        <h3>{t("news.normirani.title")}</h3>
         <div
           className="alert alert-warning not-prose mb-4"
           role="alert"
         >
           <AlertCircleIcon className="w-6 h-6" />
           <div>
-            <strong>Progresivna obdavčitev za normirance</strong>
+            <strong>{t("news.normirani.alert.title")}</strong>
             <br />
             <span className="text-sm">
-              Od leta 2026 velja progresivna lestvica: 20 % do 72.000 € davčne osnove (oziroma 120.000 € prihodkov),
-              35 % nad tem zneskom. Limit prihodkov se dvigne na 120.000 € (povprečje zadnjih dveh let).
+              {t("news.normirani.alert.body", {
+                lowRate: fmt.rate(normiranNizji.percentage),
+                threshold: fmt.eur(normiranMeja),
+                thresholdRevenue: fmt.eur(normiranMejaPrihodkov),
+                highRate: fmt.rate(normiranVisji.percentage),
+                maxRevenue: fmt.eur(zdaj.normiranMaxRevenue),
+              })}
             </span>
           </div>
         </div>
@@ -215,20 +238,28 @@ export default function Novosti() {
           <thead>
             <tr>
               <th></th>
-              <th>2025</th>
-              <th>2026</th>
+              <th>{prej.year}</th>
+              <th>{zdaj.year}</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Davčna stopnja</td>
-              <td>Enotna 20 %</td>
-              <td>20 % do 72.000 €, 35 % nad tem</td>
+              <td>{t("news.normirani.rate")}</td>
+              <td>{opisStopnje(i18n, prej.normiranTaxBrackets)}</td>
+              <td>{opisStopnje(i18n, zdaj.normiranTaxBrackets)}</td>
             </tr>
             <tr>
-              <td>Limit prihodkov</td>
-              <td>60.000 € (prihodki preteklega leta)</td>
-              <td>120.000 € (povprečje zadnjih dveh let)</td>
+              <td>{t("news.normirani.limit")}</td>
+              <td>
+                {t("news.normirani.limit.previousYear", {
+                  amount: fmt.eur(prej.normiranMaxRevenue),
+                })}
+              </td>
+              <td>
+                {t("news.normirani.limit.twoYears", {
+                  amount: fmt.eur(zdaj.normiranMaxRevenue),
+                })}
+              </td>
             </tr>
           </tbody>
         </table>
@@ -239,120 +270,137 @@ export default function Novosti() {
         >
           <AlertCircleIcon className="w-6 h-6" />
           <div>
-            <strong>Zakon ZIURS še ni upoštevan</strong>
+            <strong>{t("news.ziurs.title")}</strong>
             <br />
             <span className="text-sm">
-              Zakon ZIURS, o katerem bo 6. 12. 2026 potekal zakonodajni referendum, bi za
-              leto 2026 normirancem spremenil normirane odhodke (80 %, 70 % in
-              40 % po prihodkovnih razredih) in odpravil 35-odstotni razred.
-              Kalkulator upošteva veljavni zakon (ZPZR); če bo ZIURS potrjen, bomo
-              izračune posodobili.{" "}
-              <a
-                href="https://www.gov.si/novice/2026-10-16-ugotavljanje-davcne-osnove-z-normiranimi-odhodki-v-letu-2026-v-povezavi-z-interventnim-zakonom-ziurs/"
-                className="link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Več na gov.si
-              </a>
+              <T
+                id="news.ziurs.body"
+                tags={{
+                  more: (
+                    <ZunanjaPovezava
+                      href="https://www.gov.si/novice/2026-10-16-ugotavljanje-davcne-osnove-z-normiranimi-odhodki-v-letu-2026-v-povezavi-z-interventnim-zakonom-ziurs/"
+                      hrefLang={slovenskaStran}
+                    />
+                  ),
+                }}
+              />
             </span>
           </div>
         </div>
 
-        <h3>Dohodninska lestvica</h3>
-        <p>Razredi so se uskladili z inflacijo:</p>
+        <h3>{t("news.incomeTax.title")}</h3>
+        <p>{t("news.incomeTax.lead")}</p>
         <table>
           <thead>
             <tr>
-              <th>Stopnja</th>
-              <th>2025</th>
-              <th>2026</th>
+              <th>{t("news.incomeTax.rate")}</th>
+              <th>{prej.year}</th>
+              <th>{zdaj.year}</th>
             </tr>
           </thead>
           <tbody>
-            {incomeTaxBrackets2026.map((razred, i) => (
+            {zdaj.incomeTaxBrackets.map((razred, i) => (
               <tr key={razred.percentage}>
-                <td>{Math.round(razred.percentage * 100)} %</td>
-                <td>{opisRazreda(incomeTaxBrackets2025, i)}</td>
-                <td>{opisRazreda(incomeTaxBrackets2026, i)}</td>
+                <td>{fmt.rate(razred.percentage)}</td>
+                <td>{opisRazreda(i18n, prej.incomeTaxBrackets, i)}</td>
+                <td>{opisRazreda(i18n, zdaj.incomeTaxBrackets, i)}</td>
               </tr>
             ))}
           </tbody>
         </table>
 
-        <h3>Druge davčne vrednosti</h3>
+        <h3>{t("news.other.title")}</h3>
         <table>
           <thead>
             <tr>
               <th></th>
-              <th>2025</th>
-              <th>2026</th>
+              <th>{prej.year}</th>
+              <th>{zdaj.year}</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Splošna olajšava</td>
-              <td>5.260,00 €</td>
-              <td>5.551,93 €</td>
+              <td>{t("term.generalRelief")}</td>
+              <td>{fmt.cents(prej.generalTaxRelief)}</td>
+              <td>{fmt.cents(zdaj.generalTaxRelief)}</td>
             </tr>
             <tr>
-              <td>Povprečna plača (osnova za prispevke)</td>
-              <td>2.394,92 € (januarja 2.220,95 €)</td>
-              <td>2.536,03 € (januarja 2.394,92 €)</td>
+              <td>{t("news.other.averageSalary")}</td>
+              {[prej, zdaj].map((leto) => (
+                <td key={leto.year}>
+                  {t("news.other.averageSalary.value", {
+                    amount: fmt.cents(leto.averageIncomeLastYear),
+                    january: fmt.cents(leto.averageIncomeJanuar),
+                  })}
+                </td>
+              ))}
             </tr>
             <tr>
-              <td>Minimalna plača</td>
-              <td>1.277,72 €</td>
-              <td>1.481,88 €</td>
+              <td>{t("term.minimumWage")}</td>
+              <td>{fmt.cents(prej.minimalnaPlaca)}</td>
+              <td>{fmt.cents(zdaj.minimalnaPlaca)}</td>
             </tr>
             <tr>
-              <td>OZP (mesečno)</td>
-              <td>35,00 €, od 1. 3. 37,17 €</td>
-              <td>37,17 €, od 1. 3. 39,36 €</td>
+              <td>{t("news.other.ozp")}</td>
+              <td>{ozpMesecno(i18n, prej.zavarovanecOZP)}</td>
+              <td>{ozpMesecno(i18n, zdaj.zavarovanecOZP)}</td>
             </tr>
             <tr>
-              <td>Najvišja olajšava za PDPZ</td>
-              <td>3.054,65 €</td>
-              <td>3.224,18 €</td>
+              <td>{t("news.other.pdpzMax")}</td>
+              <td>{fmt.cents(prej.pdpzMaxZnesek)}</td>
+              <td>{fmt.cents(zdaj.pdpzMaxZnesek)}</td>
             </tr>
           </tbody>
         </table>
 
-        <h3>Prispevek za dolgotrajno oskrbo</h3>
+        <h3>{t("news.ltc.title")}</h3>
         <div
           className="alert alert-info not-prose mb-4"
           role="alert"
         >
           <NewsIcon className="w-6 h-6" />
           <div>
-            <strong>Nov prispevek od 1. 7. 2025</strong>
+            <strong>{t("news.ltc.alert.title")}</strong>
             <br />
             <span className="text-sm">
-              Prispevek za dolgotrajno oskrbo – 1 % zavarovanec + 1 % delodajalec.
-              Za s.&nbsp;p. skupaj 2 %. V letu 2026 velja celo leto.
+              {t("news.ltc.alert.body", {
+                employee: fmt.rate(zdaj.zavarovanecDOrate),
+                employer: fmt.rate(zdaj.delodajalecDOrate),
+                total: fmt.rate(zdaj.zavarovanecDOrate + zdaj.delodajalecDOrate),
+              })}
             </span>
           </div>
         </div>
 
-        <h3>Božičnica in nagrada</h3>
+        <h3>{t("news.bonuses.title")}</h3>
         <table>
           <thead>
             <tr>
               <th></th>
-              <th>2025</th>
-              <th>2026</th>
+              <th>{prej.year}</th>
+              <th>{zdaj.year}</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Božičnica – prispevki</td>
-              <td>Brez prispevkov do ½ minimalne plače</td>
-              <td>Brez prispevkov do ½ minimalne plače</td>
+              <td>{t("news.bonuses.christmas")}</td>
+              {[prej, zdaj].map((leto) => (
+                <td key={leto.year}>
+                  {leto.bozicnicaOprostPrispevkov
+                    ? t("news.bonuses.christmas.exempt")
+                    : t("news.bonuses.christmas.charged")}
+                </td>
+              ))}
             </tr>
             <tr>
-              <td>Nagrada za posl. uspešnost</td>
-              <td>Ločena meja od božičnice</td>
-              <td>Skupna meja z božičnico</td>
+              <td>{t("news.bonuses.bonus")}</td>
+              {[prej, zdaj].map((leto) => (
+                <td key={leto.year}>
+                  {leto.bozicnicaLocenOdNagrade
+                    ? t("news.bonuses.bonus.separate")
+                    : t("news.bonuses.bonus.shared")}
+                </td>
+              ))}
             </tr>
           </tbody>
         </table>
@@ -365,15 +413,73 @@ export default function Novosti() {
   );
 }
 
+// »Enotna 20 %« oziroma »20 % do 72.000 €, 35 % nad tem«
+function opisStopnje({ t, fmt }: I18n, razredi: IncomeTaxBrackets) {
+  const [nizji, visji] = razredi;
+  if (!visji) {
+    return t("news.normirani.rate.flat", { rate: fmt.rate(nizji.percentage) });
+  }
+  return t("news.normirani.rate.progressive", {
+    lowRate: fmt.rate(nizji.percentage),
+    threshold: fmt.eur(nizji.maxNumber ?? 0),
+    highRate: fmt.rate(visji.percentage),
+  });
+}
+
 // »do 9.721 €« oziroma »nad 82.346 €« za zadnji razred
-function opisRazreda(
-  razredi: { percentage: number; maxNumber?: number }[],
-  i: number
-) {
+function opisRazreda({ t, fmt }: I18n, razredi: IncomeTaxBrackets, i: number) {
   const meja = razredi[i]?.maxNumber;
-  if (meja !== undefined) return `do ${formatCurrency(meja, true)}`;
+  if (meja !== undefined) {
+    return t("news.incomeTax.upTo", { amount: fmt.eur(meja) });
+  }
   const prejsnja = razredi[i - 1]?.maxNumber ?? 0;
-  return `nad ${formatCurrency(prejsnja, true)}`;
+  return t("news.incomeTax.above", { amount: fmt.eur(prejsnja) });
+}
+
+// Prvi dan meseca: »1. 3.« v slovenščini, »1 March« v angleščini
+const zacetekMeseca: Record<Locale, Intl.DateTimeFormatOptions> = {
+  sl: { day: "numeric", month: "numeric" },
+  en: { day: "numeric", month: "long" },
+};
+
+// »35,00 €, od 1. 3. 37,17 €«
+function ozpMesecno({ t, fmt, locale }: I18n, zneski: MesecniZneski) {
+  return zneski
+    .map(({ odMeseca, znesek }, i) =>
+      i === 0
+        ? fmt.cents(znesek)
+        : t("news.other.ozp.change", {
+            date: new Date(2000, odMeseca - 1, 1).toLocaleDateString(
+              intlLocales[locale],
+              zacetekMeseca[locale]
+            ),
+            amount: fmt.cents(znesek),
+          })
+    )
+    .join(", ");
+}
+
+// Zunanja povezava v novem zavihku; besedilo doda sporočilo prevoda
+function ZunanjaPovezava({
+  href,
+  hrefLang,
+  children,
+}: {
+  href: string;
+  hrefLang?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      hrefLang={hrefLang}
+      className="link"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {children}
+    </a>
+  );
 }
 
 function Feature({

@@ -8,6 +8,7 @@ export interface TaxModelData {
   expenseRate: number;
   cistiPrihodkiRate: number;
   effectiveTaxRate: number;
+  // Ključ oblike v taxModes
   taxModel: string;
 }
 
@@ -20,6 +21,7 @@ export type DataPoint = {
 export interface TaxZone {
   start: number;
   end: number;
+  // Ključ oblike v taxModes
   model: string;
 }
 

@@ -1,3 +1,4 @@
+import { useI18n } from "~/i18n/react";
 import { TreeBreakdown } from "~/ui/common/TreeBreakdown/TreeBreakdown";
 import { getDOOMinimalnaPlacaData } from "~/utils/taxCalculator/dooMinimalnaPlaca";
 import { getDOONajvecjaPlacaData } from "~/utils/taxCalculator/dooNajvecjaPlaca";
@@ -21,10 +22,11 @@ export function DOOBreakdown({
   currentSettings,
   sharedInputs,
 }: BreakdownProps & { strategija: DOOStrategija }) {
+  const i18n = useI18n();
   const result = kalkulatorji[strategija](sharedInputs, currentSettings);
   return (
     <TreeBreakdown
-      items={getDOOTreeData({ result, sharedInputs, currentSettings })}
+      items={getDOOTreeData({ i18n, result, sharedInputs, currentSettings })}
     />
   );
 }

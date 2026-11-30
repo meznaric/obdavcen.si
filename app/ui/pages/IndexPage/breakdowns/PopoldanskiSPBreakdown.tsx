@@ -8,12 +8,11 @@ import {
   TreeBreakdown,
   type TreeItem,
 } from "~/ui/common/TreeBreakdown/TreeBreakdown";
-import { evri, stopnja } from "~/utils/numberFormat";
+import { useI18n } from "~/i18n/react";
 import { getPopoldanskiSPData } from "~/utils/taxCalculator/popoldanskiSp";
 import {
   davkiInPrispevkiItem,
   getPopoldanskiPrispevkiTreeItem,
-  kakoGaDobis,
   ostaneTiRacunItem,
   stroskiItems,
 } from "~/utils/treedata";
@@ -23,6 +22,8 @@ export function PopoldanskiSPBreakdown({
   currentSettings,
   sharedInputs,
 }: BreakdownProps) {
+  const i18n = useI18n();
+  const { t, fmt } = i18n;
   const {
     totalTax,
     dohodnina,
@@ -36,53 +37,53 @@ export function PopoldanskiSPBreakdown({
   const prihodki = sharedInputs.revenue;
 
   const treeData: TreeItem[] = [
-    davkiInPrispevkiItem(totalTax, prihodki, [
+    davkiInPrispevkiItem(i18n, totalTax, prihodki, [
       {
-        label: "Dohodnina zaradi s. p.",
-        tooltip: "Dohodnina od plače in s. p. − dohodnina samo od plače",
-        value: evri(dohodnina),
+        label: t("breakdown.side.incomeTax"),
+        tooltip: t("breakdown.side.incomeTax.tooltip"),
+        value: fmt.eur(dohodnina),
         icon: <BankIcon className="size-5" />,
         color: "red",
         children: [
           {
-            label: "Davčna osnova s. p.",
-            value: evri(davcnaOsnovaSP),
+            label: t("breakdown.side.taxBase"),
+            value: fmt.eur(davcnaOsnovaSP),
             icon: <CapStraightIcon className="size-5" />,
             color: "gray",
-            description: "Prihodki − stroški − prispevki",
+            description: t("breakdown.side.taxBase.description"),
           },
           {
-            label: "Dohodnina od plače in s. p.",
-            value: evri(dohodninaSkupaj),
+            label: t("breakdown.side.taxTotal"),
+            value: fmt.eur(dohodninaSkupaj),
             icon: <Layers02Icon className="size-5" />,
             color: "gray",
           },
           {
-            label: "Dohodnina samo od plače",
-            value: evri(dohodninaSamoPlaca),
+            label: t("breakdown.side.taxSalaryOnly"),
+            value: fmt.eur(dohodninaSamoPlaca),
             icon: <Layers02Icon className="size-5" />,
             color: "gray",
           },
           {
-            label: "Mejna stopnja",
-            value: stopnja(mejnaStopnja),
+            label: t("term.marginalRate"),
+            value: fmt.rate(mejnaStopnja),
             icon: <CalculateIcon className="size-5" />,
             color: "gray",
           },
         ],
       },
-      getPopoldanskiPrispevkiTreeItem(prispevki),
+      getPopoldanskiPrispevkiTreeItem(i18n, prispevki),
     ]),
-    ...stroskiItems(sharedInputs, "Znižajo davčno osnovo"),
-    ostaneTiRacunItem({
+    ...stroskiItems(i18n, sharedInputs, t("breakdown.expenses.lowerTaxBase")),
+    ostaneTiRacunItem(i18n, {
       ostane: cistiPrihodki,
       prihodki,
-      prihodkiLabel: "Prihodki s.\u00a0p.",
-      kakoGaDobis: kakoGaDobis.popoldanskiSp,
+      prihodkiLabel: t("breakdown.spRevenue"),
+      kakoGaDobis: t("breakdown.payout.sideSp"),
       stroski: sharedInputs.expenses,
       odbitki: [
-        { label: "Prispevki (pavšal)", znesek: prispevki.skupaj },
-        { label: "Dohodnina zaradi s.\u00a0p.", znesek: dohodnina },
+        { label: t("breakdown.flatContributions"), znesek: prispevki.skupaj },
+        { label: t("breakdown.side.incomeTax"), znesek: dohodnina },
       ],
     }),
   ];

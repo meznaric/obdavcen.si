@@ -10,6 +10,9 @@ import {
 } from "hugeicons-react";
 import { twMerge } from "tailwind-merge";
 import type { YearSettings } from "~/constants/types";
+import { defaultLocale } from "~/i18n/config";
+import type { I18n } from "~/i18n/i18n";
+import { useI18n } from "~/i18n/react";
 import type { Note, NoteAkcija, NoteLevel } from "~/utils/eligibility";
 import { DOOBreakdown } from "../breakdowns/DOOBreakdown";
 import { DOOObZaposlitviBreakdown } from "../breakdowns/DOOObZaposlitviBreakdown";
@@ -67,6 +70,7 @@ function NoteCallout({
   note: Note;
   onAkcija: (akcija: NoteAkcija) => void;
 }) {
+  const { t } = useI18n();
   if (note.level === "namig") {
     return (
       <p className="flex items-start gap-2 text-sm text-muted">
@@ -82,7 +86,7 @@ function NoteCallout({
               className="link link-accent font-medium whitespace-nowrap"
               onClick={() => onAkcija(note.akcija!)}
             >
-              {akcijaLabels[note.akcija]}
+              {t(akcijaLabels[note.akcija])}
             </button>
           )}
         </span>
@@ -116,14 +120,16 @@ interface LeaderboardRowProps {
   onDOOIzbira: (izbira: DOOIzbira) => void;
 }
 
-// »D. o. o. – največ dividend« → ime »D. o. o.« in strategija »največ
-// dividend«; zatemnjena vrstica d. o. o. strategije nima
-function deliIme(vrstica: Vrstica) {
+// Vrstica d. o. o. ima ime skupine (»D. o. o.«) in strategijo z malo
+// začetnico (»največ dividend«); zatemnjena vrstica d. o. o. strategije nima
+function deliIme(vrstica: Vrstica, { t, locale }: I18n) {
   const { mode, doo } = vrstica;
-  if (mode.group !== "DOO" || !mode.strategy) return { ime: mode.shortName };
+  if (mode.group !== "DOO" || !mode.strategy) return { ime: t(mode.name) };
   return {
-    ime: mode.shortName.split(" – ")[0],
-    strategija: doo ? mode.strategy.toLowerCase() : undefined,
+    ime: t("mode.DOO"),
+    strategija: doo
+      ? t(mode.strategy).toLocaleLowerCase(locale)
+      : undefined,
   };
 }
 
@@ -139,6 +145,8 @@ export function LeaderboardRow({
   dooIzbira,
   onDOOIzbira,
 }: LeaderboardRowProps) {
+  const i18n = useI18n();
+  const { t, locale } = i18n;
   const buttonId = useId();
   const panelId = useId();
   const { mode, ostane, davki, stroski, notes, izkljucena, doo } = vrstica;
@@ -146,7 +154,7 @@ export function LeaderboardRow({
   const oznake = notes.filter((note) => note.level !== "namig");
   const namigi = notes.filter((note) => note.level === "namig");
   const razlog = notes.find((note) => note.level === "izkljuceno");
-  const { ime, strategija } = deliIme(vrstica);
+  const { ime, strategija } = deliIme(vrstica, i18n);
   const odprta = isExpanded && !izkljucena;
 
   /*
@@ -257,13 +265,15 @@ export function LeaderboardRow({
                 />
               ))}
               <p className="text-sm">
-                {mode.about}{" "}
+                {t(mode.about)}{" "}
                 {mode.articlePath && (
+                  // Članki so le v slovenščini
                   <Link
                     to={mode.articlePath}
+                    hrefLang={locale === defaultLocale ? undefined : defaultLocale}
                     className="link link-accent inline-flex items-center gap-0.5 font-medium whitespace-nowrap"
                   >
-                    Več o obliki
+                    {t("leaderboard.moreAbout")}
                     <ArrowRight01Icon className="size-4" aria-hidden="true" />
                   </Link>
                 )}

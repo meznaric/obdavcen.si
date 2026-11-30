@@ -1,32 +1,34 @@
 import { Text } from "../Text/Text";
 import { Link } from "react-router";
 import { NewTwitterIcon, Linkedin02Icon, ArrowRight01Icon, Github01Icon } from "hugeicons-react";
+import { useI18n } from "~/i18n/react";
 
 export default function Footer() {
+  const { t } = useI18n();
   return (
     <>
       <div className="text-center pt-32 space-y-8">
-        <Text variant="bodyLarge">Najdi me na družbenih omrežjih</Text>
+        <Text variant="bodyLarge">{t("footer.social")}</Text>
       </div>
       <div className="flex justify-center mt-8 gap-4 pb-4">
         <Link
           to="https://github.com/meznaric/obdavcen.si"
           className="bg-[#F0F6FB] rounded-full p-2 hover:bg-gray-400"
-          aria-label="Izvorna koda na GitHubu"
+          aria-label={t("footer.github")}
         >
           <Github01Icon className="w-8 h-8 text-[#02040A]" />
         </Link>
         <Link
           to="https://twitter.com/otivdev"
           className="bg-[#000000] rounded-full p-2 hover:bg-gray-400"
-          aria-label="Profil na omrežju X"
+          aria-label={t("footer.x")}
         >
           <NewTwitterIcon className="w-8 h-8 text-[#ffffff]" />
         </Link>
         <Link
           to="https://linkedin.com/in/meznaric"
           className="bg-[#0077b5] rounded-full p-2 hover:bg-gray-400"
-          aria-label="Profil na LinkedInu"
+          aria-label={t("footer.linkedin")}
         >
           <Linkedin02Icon className="w-8 h-8 text-[#f5f5f5]" />
         </Link>
@@ -45,9 +47,7 @@ export default function Footer() {
                 GrandpaCAD.com
               </span>
             </h2>
-            <p>
-              Imaš 3D-tiskalnik? To je moj novi projekt za vse, ki se jim ne da ali ne znajo modelirati.
-            </p>
+            <p>{t("footer.grandpacad")}</p>
           </div>
         <ArrowRight01Icon className="size-8 sm:size-16 shrink-0 ml-auto" />
         </div>
@@ -62,9 +62,7 @@ export default function Footer() {
                 Stanovanjski<wbr /><span className="opacity-80">Problem</span><wbr />.com
               </span>
             </h2>
-            <p>
-              Kakšno stanovanje si lahko privoščiš? Kalkulator naših prijateljev!
-            </p>
+            <p>{t("footer.stanovanjskiProblem")}</p>
           </div>
         <ArrowRight01Icon className="size-8 sm:size-16 shrink-0 ml-auto" />
         </div>

@@ -9,7 +9,8 @@
     "dev": "react-router dev",
     "lint": "eslint --cache --cache-location ./node_modules/.cache/eslint .",
     "start": "react-router-serve ./build/server/index.js",
-    "typecheck": "react-router typegen && tsc"
+    "i18n": "node tools/i18n/cli.ts",
+    "typecheck": "node tools/i18n/cli.ts && react-router typegen && tsc"
   },
   "dependencies": {
     "@react-input/number-format": "^2.0.3",

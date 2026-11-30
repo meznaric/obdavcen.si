@@ -8,6 +8,7 @@ import {
   AlertCircleIcon,
 } from "hugeicons-react";
 import Footer from "~/ui/common/Footer/Footer";
+import { LanguageSwitcher } from "~/ui/common/LanguageSwitcher/LanguageSwitcher";
 import { settingsByYear } from "~/constants";
 import type { IncomeTaxBrackets, MesecniZneski } from "~/constants/types";
 import { defaultLocale, type Locale } from "~/i18n/config";
@@ -50,11 +51,12 @@ export default function Novosti() {
 
   return (
     <div className="p-4 gap-4 flex flex-col">
-      <div className="flex justify-center">
+      <div className="flex justify-center gap-2">
         <Link to={href("home")} className="btn btn-sm btn-ghost gap-2">
           <ArrowLeft02Icon className="size-4" />
           {t("news.back")}
         </Link>
+        <LanguageSwitcher />
       </div>
 
       <article className="prose mx-auto mt-8 max-md:max-w-full">

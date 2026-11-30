@@ -10,8 +10,11 @@
 // https://www.fu.gov.si/fileadmin/Internet/Davki_in_druge_dajatve/Podrocja/Dohodnina/Dohodek_iz_kapitala/Opis/Obresti_dividende_in_dobicek_iz_kapitala.doc
 
 export const vlaganjeLeto = 2026;
-// Datum, ko so bili podatki na strani nazadnje preverjeni.
-export const vlaganjePreverjeno = "18. 11. 2026";
+// Datum, ko so bili podatki na strani nazadnje preverjeni. Datume izpiše fmt.date.
+export const vlaganjePreverjeno = "2026-11-18";
+
+/** Dan v letu (rok, ki se vsako leto ponovi); izpiše ga fmt.dayMonth. */
+export type DanVLetu = { dan: number; mesec: number };
 
 export type StopnjaPoImetnistvu = {
   // Število dopolnjenih let imetništva, od katerega velja stopnja.
@@ -62,8 +65,7 @@ export const zdaDividendeKonvencija = 0.15;
 // Rok za Doh-KDVP, Doh-Div, Doh-Obr in napoved za IFI: 28. februar za preteklo
 // leto (če je to sobota ali nedelja, naslednji delovni dan; za 2025 je bil rok 2. 3. 2026).
 // https://www.gov.si/assets/organi-v-sestavi/FURS/Novice-2026/Javni-poziv-rok-je-2.3.2026.pdf
-// Oblika za rabo v stavku "do 28. februarja".
-export const rokNapovedi = "28. februarja";
+export const rokNapovedi: DanVLetu = { dan: 28, mesec: 2 };
 
 // Plačilni račun v tujini je treba prijaviti FURS v 8 dneh od odprtja (DR-Račun),
 // 49. in 55. člen ZFU (https://pisrs.si/pregledPredpisa?id=ZAKO6792).
@@ -74,7 +76,7 @@ export const prijavaTujegaRacunaDni = 8;
 // kot 5 izplačilih v Doh-Div (FURS, navodili za Doh-KDVP in Doh-Div).
 export const eOddajaObveznaNad = { kdvpPoslov: 10, divIzplacil: 5 };
 // Odločbo FURS izda do 30. aprila, davek plačaš v 30 dneh od vročitve.
-export const rokOdlocbe = "30. aprila";
+export const rokOdlocbe: DanVLetu = { dan: 30, mesec: 4 };
 export const rokPlacilaDni = 30;
 
 // Samoprijava (63. člen ZDavP-2): obresti 3 % letno od izteka roka do oddaje.
@@ -102,7 +104,7 @@ export const izvedeniInstrumentiPrvoLeto2025 = 0.4;
 // https://pisrs.si/pregledPredpisa?id=ZAKO9154
 // https://www.gov.si/assets/ministrstva/MF/Financni-sistem/DOKUMENTI/Dodatna-pojasnila-o-Zakonu-o-individualnih-nalozbenih-racunih.pdf
 export const inr = {
-  veljaOd: "5. 3. 2026",
+  veljaOd: "2026-03-05",
   // Donos (vrednost − vplačila) se obdavči ob izplačilu z INR.
   stopnja: 0.15,
   // Prvo izplačilo po vsaj 15 letih od odprtja (brez vmesnih izplačil) je oproščeno.

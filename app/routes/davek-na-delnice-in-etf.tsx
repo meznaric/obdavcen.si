@@ -1,20 +1,44 @@
-import type { MetaFunction } from "react-router";
-import { faq, faqJsonLd } from "~/ui/pages/VlaganjePage/Faq/faq";
-import { lestvicaKratka } from "~/ui/pages/VlaganjePage/stopnje";
+import {
+  useLoaderData,
+  type LoaderFunctionArgs,
+  type MetaFunction,
+  type ShouldRevalidateFunction,
+} from "react-router";
+import { dobicekIzKapitalaStopnje, vlaganjeLeto } from "~/constants/2026/vlaganje";
+import { pageMessages, requestLocale } from "~/i18n/catalogs.server";
+import { PageMessages } from "~/i18n/react";
+import { faqJsonLd, faqVnosi } from "~/ui/pages/VlaganjePage/Faq/faq";
 import { VlaganjePage } from "~/ui/pages/VlaganjePage/VlaganjePage";
-import { vlaganjeLeto } from "~/constants/2026/vlaganje";
-import { seo } from "~/utils/seo";
+import { i18nFromMatches, pageSeo } from "~/utils/seo";
 
-export const meta: MetaFunction = () => [
-  ...seo({
-    title: `Davek na delnice in ETF ${vlaganjeLeto}: kalkulator, Doh-KDVP, dividende in INR`,
-    description: `Koliko davka plačaš ob prodaji delnic ali ETF? Kalkulator (${lestvicaKratka}), primerjava z INR in preverjeni odgovori o Doh-KDVP, Doh-Div, W-8BEN in prijavi tujih računov.`,
-    path: "/davek-na-delnice-in-etf",
-    type: "article",
-  }),
-  { "script:ld+json": faqJsonLd(faq) },
-];
+// Besedila strani (ključi etf.*) pridejo le s to stranjo, ne z vsako.
+export function loader({ request }: LoaderFunctionArgs) {
+  return { messages: pageMessages("etf", requestLocale(request)) };
+}
+
+// Besedila so odvisna le od jezika, ta pa je za vsako pot stalen
+export const shouldRevalidate: ShouldRevalidateFunction = ({
+  defaultShouldRevalidate,
+}) => import.meta.env.DEV && defaultShouldRevalidate;
+
+export const meta: MetaFunction<typeof loader> = ({ matches }) => {
+  const i18n = i18nFromMatches(matches);
+  const rates = dobicekIzKapitalaStopnje.map((s) => s.stopnja * 100).join("/");
+  return [
+    ...pageSeo(i18n, "etf", {
+      title: i18n.t("etf.meta.title", { year: vlaganjeLeto }),
+      description: i18n.t("etf.meta.description", { rates }),
+      type: "article",
+    }),
+    { "script:ld+json": faqJsonLd(faqVnosi(i18n), i18n.locale) },
+  ];
+};
 
 export default function DavekNaDelniceInEtf() {
-  return <VlaganjePage />;
+  const { messages } = useLoaderData<typeof loader>();
+  return (
+    <PageMessages messages={messages}>
+      <VlaganjePage />
+    </PageMessages>
+  );
 }

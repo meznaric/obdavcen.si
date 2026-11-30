@@ -6,18 +6,17 @@ import {
   normiraniStroskiDelez,
   vlaganjeLeto,
 } from "~/constants/2026/vlaganje";
+import { useI18n } from "~/i18n/react";
 import { Card } from "~/ui/common/Card/Card";
 import { Text } from "~/ui/common/Text/Text";
-import { evri, odstotek } from "../format";
-import { pragoviBesedilo } from "../stopnje";
+import { pragoviLet } from "../stopnje";
 import { GrafPoLetih } from "./GrafPoLetih";
 import { PlanerRezultat } from "./PlanerRezultat";
 import { PlanerVnos } from "./PlanerVnos";
 import { usePlaner } from "./usePlaner";
 
-const ns = odstotek(normiraniStroskiDelez);
-
 export function Planer() {
+  const { t, fmt } = useI18n();
   const planer = usePlaner();
   const { vnos, navaden, inr: rezultatInr, potek, posodobi } = planer;
 
@@ -27,12 +26,11 @@ export function Planer() {
         <Card className="card-body lg:col-span-2">
           <Text variant="h2" as="h2" className="text-2xl flex items-center gap-2">
             <Calculator01Icon className="size-7 text-accent" />
-            Planer vlaganja
+            {t("etf.planner.title")}
           </Text>
           {/* grow-0: daisyUI v card-body raztegne odstavke (flex-grow). */}
           <Text variant="bodySmall" className="grow-0">
-            Vnesi, koliko boš vložil in kdaj boš denar potreboval. Planer izračuna,
-            koliko ti po plačilu davkov ostane na navadnem borznem računu in koliko na INR.
+            {t("etf.planner.intro")}
           </Text>
           <PlanerVnos {...planer} />
           <Predpostavke />
@@ -44,15 +42,13 @@ export function Planer() {
 
       <Card className="card-body">
         <Text variant="h3" as="h3" className="text-xl">
-          Koliko davka plačaš, če prodaš prej ali pozneje?
+          {t("etf.planner.byYear.title")}
         </Text>
         <Text variant="bodySmall">
-          Stolpci kažejo, kolikšen del donosa pojedo davki na navadnem računu, črta
-          pa enako za INR. Pri enkratnem vložku se davek zniža po {pragoviBesedilo}{" "}
-          letih, pri mesečnem vlaganju počasneje, ker so novejša vplačila še mlada.
-          V prvih letih je davek pod {odstotek(dobicekIzKapitalaStopnje[0].stopnja)},
-          ker normirani stroški zmanjšajo davčno osnovo. Klikni na stolpec, da
-          izbereš leto.
+          {t("etf.planner.byYear.body", {
+            thresholds: fmt.list(pragoviLet.map(String)),
+            topRate: fmt.rate(dobicekIzKapitalaStopnje[0].stopnja),
+          })}
         </Text>
         <GrafPoLetih
           potek={potek}
@@ -65,39 +61,33 @@ export function Planer() {
 }
 
 function Predpostavke() {
+  const { t, fmt } = useI18n();
+  const ns = fmt.rate(normiraniStroskiDelez);
   return (
     <details className="collapse collapse-arrow bg-base-200 text-sm">
       <summary className="collapse-title min-h-0 py-3 font-medium flex items-center gap-2">
         <InformationCircleIcon className="size-5 shrink-0" />
-        Kaj planer predpostavlja
+        {t("etf.planner.assumptions.title")}
       </summary>
       <div className="collapse-content">
         <ul className="list-disc pl-5 space-y-1">
-          <li>Enakomeren donos vsako leto (v resnici niha), vplačila na začetku meseca.</li>
+          <li>{t("etf.planner.assumptions.returns")}</li>
+          <li>{t("etf.planner.assumptions.taxShare")}</li>
           <li>
-            Donos je razlika med tem, kar ti ostane pred davki, in tem, kar si
-            vložil. Delež davkov je izračunan od tega donosa.
+            {t("etf.planner.assumptions.dividends", {
+              rate: fmt.rate(dividendeStopnja),
+            })}
           </li>
+          <li>{t("etf.planner.assumptions.fifo", { costs: ns })}</li>
+          <li>{t("etf.planner.noFees")}</li>
           <li>
-            Irski UCITS ETF: ob izplačilu dividende ni tujega davka, zato plačaš
-            celih {odstotek(dividendeStopnja)}. Davek od dividend je plačan iz
-            dividende, ostanek znova vložen kot nov nakup.
+            {t("etf.planner.assumptions.inrLimits", {
+              firstYear: fmt.eur(inr.prvoLetoLimit),
+              yearly: fmt.eur(inr.letniLimit),
+              special: fmt.eur(inr.posebniPodracunLetniLimit),
+            })}
           </li>
-          <li>
-            Prodaš vse naenkrat. Vsak nakup ima svoje obdobje imetništva (FIFO).
-            Upoštevani so normirani stroški {ns} + {ns}.
-          </li>
-          <li>Provizije posrednika in ponudnika INR niso upoštevane.</li>
-          <li>
-            INR odpreš ob prvem vplačilu, prvo leto načrta je koledarsko leto
-            odprtja (limit {evri(inr.prvoLetoLimit)}), nato{" "}
-            {evri(inr.letniLimit)} letno na osnovni podračun. Dodatnih{" "}
-            {evri(inr.posebniPodracunLetniLimit)} letno za slovenske izdajatelje ni
-            upoštevanih.
-          </li>
-          <li>
-            Stopnje veljajo za leto {vlaganjeLeto} in se lahko do prodaje spremenijo.
-          </li>
+          <li>{t("etf.planner.assumptions.rates", { year: vlaganjeLeto })}</li>
         </ul>
       </div>
     </details>

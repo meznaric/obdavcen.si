@@ -15,7 +15,7 @@ import {
   useRouteError,
   useRouteLoaderData,
 } from "react-router";
-import { catalogs } from "~/i18n/catalogs.server";
+import { catalogs, requestLocale } from "~/i18n/catalogs.server";
 import { localeFromPath, pages } from "~/i18n/config";
 import { createI18n } from "~/i18n/i18n";
 import { I18nProvider, useOptionalI18n } from "~/i18n/react";
@@ -50,10 +50,8 @@ export function loader({ request }: LoaderFunctionArgs) {
     return redirect(url.toString(), 301);
   }
 
-  // Brskalniku pošljemo le prevode jezika strani. Pri navigaciji v brskalniku
-  // pride zahteva za podatke kot /en.data oziroma /_root.data za »/«.
-  const pathname = new URL(request.url).pathname.replace(/(\/_root)?\.data$/, "");
-  const locale = localeFromPath(pathname || "/");
+  // Only the page's language goes to the browser
+  const locale = requestLocale(request);
   return { locale, messages: catalogs[locale] };
 }
 

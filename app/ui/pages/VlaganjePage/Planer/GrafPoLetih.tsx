@@ -7,8 +7,8 @@ import { Bar, LinePath } from "@visx/shape";
 import { curveStepAfter } from "@visx/curve";
 import { twMerge } from "tailwind-merge";
 import { dobicekIzKapitalaStopnje } from "~/constants/2026/vlaganje";
+import { useI18n } from "~/i18n/react";
 import type { LetoPoteka } from "~/utils/vlaganje";
-import { evriCeli, odstotek, poLetih } from "../format";
 
 const visina = 300;
 const rob = { top: 16, right: 12, bottom: 40, left: 44 };
@@ -34,6 +34,9 @@ export function GrafPoLetih({
   izbranoLeto: number;
   onIzberi: (leta: number) => void;
 }) {
+  const { t, fmt } = useI18n();
+  // Delež donosa na eno decimalko: "17,8 %"
+  const delez = (vrednost: number) => fmt.rate(Math.round(vrednost * 1000) / 1000);
   const { width: sirina = 800, parentRef } = useParentSize({ debounceTime: 50 });
   const xMax = Math.max(0, sirina - rob.left - rob.right);
   const yMax = visina - rob.top - rob.bottom;
@@ -63,7 +66,7 @@ export function GrafPoLetih({
         width={sirina}
         height={visina}
         role="img"
-        aria-label="Delež donosa, ki ga pojedo davki, glede na leto prodaje"
+        aria-label={t("etf.planner.chart.label")}
         className="text-base-content/80"
       >
         <Group left={rob.left} top={rob.top}>
@@ -91,7 +94,7 @@ export function GrafPoLetih({
                   strokeDasharray="4,4"
                 />
                 <text x={levo + 4} y={10} fontSize={11} fill="currentColor">
-                  {leta} let
+                  {t("etf.planner.years", { years: leta })}
                 </text>
               </g>
             );
@@ -123,7 +126,13 @@ export function GrafPoLetih({
                   onClick={() => onIzberi(p.leta)}
                 >
                   <title>
-                    {`Prodaja ${poLetih(p.leta)}: navadni račun ${odstotek(p.stopnjaNaDonos, 1)} donosa (ostane ${evriCeli(p.neto)}), INR ${odstotek(p.inrStopnjaNaDonos, 1)} (ostane ${evriCeli(p.inrNeto)})`}
+                    {t("etf.planner.chart.tooltip", {
+                      years: p.leta,
+                      ordinaryShare: delez(p.stopnjaNaDonos),
+                      ordinaryKept: fmt.eur(p.neto),
+                      inrShare: delez(p.inrStopnjaNaDonos),
+                      inrKept: fmt.eur(p.inrNeto),
+                    })}
                   </title>
                 </rect>
               </g>
@@ -140,7 +149,7 @@ export function GrafPoLetih({
           <AxisLeft
             scale={yScale}
             numTicks={5}
-            tickFormat={(v) => odstotek(Number(v))}
+            tickFormat={(v) => fmt.share(Number(v))}
             stroke="currentColor"
             tickStroke="currentColor"
             tickLabelProps={{ fill: "currentColor", fontSize: 11, textAnchor: "end", dx: -4, dy: 3 }}
@@ -152,20 +161,20 @@ export function GrafPoLetih({
             stroke="currentColor"
             tickStroke="currentColor"
             tickLabelProps={{ fill: "currentColor", fontSize: 11, textAnchor: "middle" }}
-            label="Leto prodaje"
+            label={t("etf.planner.chart.axis")}
             labelProps={{ fill: "currentColor", fontSize: 11, textAnchor: "middle" }}
           />
         </Group>
       </svg>
       <div className="flex flex-wrap justify-center gap-4 text-xs mt-1">
         <Legenda barva={barve.stolpec.bg} oblika="kvadrat">
-          Navadni račun: davki v % donosa
+          {t("etf.planner.chart.legend.ordinary")}
         </Legenda>
         <Legenda barva={barve.izbran.bg} oblika="kvadrat">
-          Tvoje izbrano leto
+          {t("etf.planner.chart.legend.selected")}
         </Legenda>
         <Legenda barva={barve.inr.bg} oblika="crta">
-          INR: davki v % donosa
+          {t("etf.planner.chart.legend.inr")}
         </Legenda>
       </div>
     </div>

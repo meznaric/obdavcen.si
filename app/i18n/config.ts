@@ -14,11 +14,12 @@ export const localeNames: Record<Locale, string> = {
 /**
  * Pages available in every locale and their path in each. Slovenian keeps the
  * original URLs; other languages live under their own prefix with their own
- * slugs. Everything else (articles, the shares and ETF page) is Slovenian only.
+ * slugs. Everything else (the /izplacilo articles) is Slovenian only.
  */
 export const pages = {
   home: { sl: "/", en: "/en" },
   news: { sl: "/novosti", en: "/en/whats-new" },
+  etf: { sl: "/davek-na-delnice-in-etf", en: "/en/tax-on-shares-and-etfs" },
 } as const satisfies Record<string, Record<Locale, string>>;
 export type Page = keyof typeof pages;
 
@@ -26,6 +27,7 @@ export type Page = keyof typeof pages;
 export const pageRouteFiles: Record<Page, string> = {
   home: "routes/_index.tsx",
   news: "routes/novosti.tsx",
+  etf: "routes/davek-na-delnice-in-etf.tsx",
 };
 
 const trimSlash = (path: string) =>

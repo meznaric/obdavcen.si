@@ -35,9 +35,6 @@ msgstr "What's new in 2026"
 msgid "nav.investing"
 msgstr "Shares and ETFs"
 
-msgid "nav.inSlovenian"
-msgstr "in Slovenian"
-
 # == error ==
 
 msgid "error.title"
@@ -1244,4 +1241,1025 @@ msgstr "Its own limit, separate from the Christmas bonus"
 
 msgid "news.bonuses.bonus.shared"
 msgstr "Shares one limit with the Christmas bonus"
+
+# == etf.page ==
+
+msgid "etf.meta.title"
+msgstr "Capital gains tax on shares and ETFs in Slovenia ({year})"
+
+msgid "etf.meta.description"
+msgstr "What you pay when you sell shares or ETFs as a Slovenian tax resident ({rates}%, falling the longer you hold). A calculator, the INR account compared, and answers on Doh-KDVP, Doh-Div, W-8BEN and declaring foreign accounts."
+
+msgid "etf.intro.title"
+msgstr "Tax on shares and ETFs in Slovenia ({year})"
+
+msgid "etf.intro.lead"
+msgstr "When you sell shares or ETFs, you pay tax on the gain: {scale}. Dividends and interest are taxed at {rate}. Inside an INR, an individual investment account, nothing is taxed while you invest. When you take money out, you pay {inrRate} on the returns, or nothing after {inrYears, plural, one {# year} other {# years}}."
+
+msgid "etf.intro.scale.afterHeld"
+msgstr "{rate} after {years, plural, one {# year} other {# years}} of holding"
+
+msgid "etf.intro.scale.after"
+msgstr "{rate} after {years, plural, one {# year} other {# years}}"
+
+msgid "etf.intro.scale.zero"
+msgstr "nothing"
+
+msgid "etf.intro.choose"
+msgstr "What are you looking for?"
+
+msgid "etf.intro.choice.start.title"
+msgstr "I'm just starting"
+
+msgid "etf.intro.choice.start.text"
+msgstr "An INR or a regular brokerage account? Work out where you keep more after tax, and what to sort out when you open the account."
+
+msgid "etf.intro.choice.selling.title"
+msgstr "I'm selling"
+
+msgid "etf.intro.choice.selling.text"
+msgstr "How much tax you'll pay, when it's worth waiting, and how to file Doh-KDVP."
+
+msgid "etf.intro.choice.income.title"
+msgstr "Dividends and interest"
+
+msgid "etf.intro.choice.income.text"
+msgstr "How they're taxed, what the W-8BEN form is for, and when to file Doh-Div and Doh-Obr."
+
+msgid "etf.intro.scope"
+msgstr "For individuals who are tax resident in Slovenia. Last checked {date}. This page is for information only and isn't tax advice."
+
+msgid "etf.summary.title"
+msgstr "At a glance"
+
+msgid "etf.summary.selling.title"
+msgstr "Selling: {scale}"
+
+msgid "etf.summary.selling.text"
+msgstr "The rate drops after {thresholds} full years of holding, counted separately for each purchase. A standard cost deduction comes off the gain: {costs} of the purchase price and {costs} of the sale price."
+
+msgid "etf.summary.dividends.title"
+msgstr "Dividends: {rate} on every payout"
+
+msgid "etf.summary.dividends.text"
+msgstr "However long you've held the security. On US shares you pay {usRate} in the US once you've filed a W-8BEN form, and top up the difference in Slovenia."
+
+msgid "etf.summary.interest.title"
+msgstr "Interest: {rate}"
+
+msgid "etf.summary.interest.text"
+msgstr "Interest on deposits with Slovenian or other EU banks is tax-free up to {amount} a year. Interest from brokers that aren't banks, such as IBKR, is taxed from the first euro."
+
+msgid "etf.summary.filing.title"
+msgstr "Tax returns: by {deadline}"
+
+msgid "etf.summary.filing.text"
+msgstr "For the previous year you file Doh-KDVP for sales, Doh-Div for dividends and Doh-Obr for interest, even if you made a loss. Foreign brokers don't do this for you. Sales after {years, plural, one {# year} other {# years}} of holding don't go on the return."
+
+msgid "etf.faqList.title"
+msgstr "Frequently asked questions"
+
+msgid "etf.faqList.index"
+msgstr "Questions on this page"
+
+msgid "etf.faqList.group.start"
+msgstr "Getting started: INR or a regular account"
+
+msgid "etf.faqList.group.selling"
+msgstr "Selling and filing"
+
+msgid "etf.faqList.group.income"
+msgstr "Dividends, interest and more"
+
+msgid "etf.faqList.details"
+msgstr "The exact rule, an example and sources"
+
+msgid "etf.faqList.rule"
+msgstr "The exact rule"
+
+msgid "etf.faqList.example"
+msgstr "Example"
+
+msgid "etf.faqList.sources"
+msgstr "Sources"
+
+msgid "etf.sourcesSection.title"
+msgstr "Sources"
+
+msgid "etf.sourcesSection.checked"
+msgstr "We last checked everything on {date} against official sources: FURS (the Slovenian tax authority), the Ministry of Finance, the ATVP (the securities market regulator) and the text of the laws in PISRS, the official legal register. Most of these sources are in Slovenian."
+
+msgid "etf.sourcesSection.disclaimer"
+msgstr "This page is for information only and isn't tax advice. Rules change, and your situation may be different. For a binding answer, ask FURS or a tax adviser."
+
+# == etf.planner ==
+
+msgid "etf.planner.title"
+msgstr "Investment planner"
+
+msgid "etf.planner.intro"
+msgstr "Enter how much you plan to invest and when you'll need the money. The planner works out what you keep after tax in an ordinary brokerage account and in an INR."
+
+msgid "etf.planner.byYear.title"
+msgstr "How much tax do you pay if you sell sooner or later?"
+
+msgid "etf.planner.byYear.body"
+msgstr "The bars show how much of your return goes on tax in an ordinary account; the line shows the same for an INR. With a lump sum, the tax drops after {thresholds} years. With monthly contributions it falls more gradually, because the newest purchases haven't been held for long. In the first years the tax stays below {topRate}, because the standard cost deduction reduces the taxable gain. Click a bar to pick that year."
+
+msgid "etf.planner.assumptions.title"
+msgstr "What the planner assumes"
+
+msgid "etf.planner.assumptions.returns"
+msgstr "The same return every year (in reality it goes up and down), with contributions paid at the start of each month."
+
+msgid "etf.planner.assumptions.taxShare"
+msgstr "The return is what you'd have before tax minus what you paid in. The share that goes on tax is measured against that return."
+
+msgid "etf.planner.assumptions.dividends"
+msgstr "An Irish-domiciled UCITS ETF: no foreign tax is withheld from its dividends, so you pay the full {rate}. The dividend tax is paid out of the dividend and the rest is reinvested as a new purchase."
+
+msgid "etf.planner.assumptions.fifo"
+msgstr "You sell everything at once. Each purchase has its own holding period (FIFO). The standard cost deduction is included: {costs} of the purchase value plus {costs} of the sale value."
+
+msgid "etf.planner.noFees"
+msgstr "Broker and INR provider fees aren't included."
+
+msgid "etf.planner.assumptions.inrLimits"
+msgstr "You open the INR with your first payment, so the plan's first year is the calendar year you open it (limit {firstYear}), then {yearly} a year into the main sub-account. The extra {special} a year allowed for Slovenian issuers isn't included."
+
+msgid "etf.planner.assumptions.rates"
+msgstr "The rates are those for {year} and may change before you sell."
+
+msgid "etf.planner.lumpSum"
+msgstr "Lump sum"
+
+msgid "etf.planner.monthly"
+msgstr "Monthly contribution"
+
+msgid "etf.planner.return.label"
+msgstr "Expected annual return"
+
+msgid "etf.planner.return.help"
+msgstr "Total return including dividends, before tax and fees. Returns aren't guaranteed, so try a few different values."
+
+msgid "etf.planner.horizon.label"
+msgstr "You'll need the money in"
+
+msgid "etf.planner.years"
+msgstr "{years, plural, one {# year} other {# years}}"
+
+msgid "etf.planner.etfType"
+msgstr "ETF type"
+
+msgid "etf.planner.etfType.acc"
+msgstr "Accumulating (Acc)"
+
+msgid "etf.planner.etfType.dist"
+msgstr "Distributing (Dist)"
+
+msgid "etf.planner.etfType.acc.help"
+msgstr "The fund reinvests its dividends itself. You pay tax only when you sell."
+
+msgid "etf.planner.etfType.dist.help"
+msgstr "The fund pays out dividends. In an ordinary account you pay {rate} on every payout; in an INR, nothing. You reinvest the rest."
+
+msgid "etf.planner.dividends.label"
+msgstr "Of which dividends, per year"
+
+msgid "etf.planner.dividends.help"
+msgstr "The part of the annual return that the fund pays out as dividends."
+
+msgid "etf.planner.period.under"
+msgstr "held for less than {years, plural, one {# year} other {# years}}"
+
+msgid "etf.planner.period.range"
+msgstr "held for {from}–{to, plural, one {# year} other {# years}}"
+
+msgid "etf.planner.period.atLeast"
+msgstr "held for at least {years, plural, one {# year} other {# years}}"
+
+msgid "etf.planner.tree.rateTooltip"
+msgstr "{period}, taxable gain {base}"
+
+msgid "etf.planner.tree.taxes"
+msgstr "Tax ({share} of the return)"
+
+msgid "etf.planner.ordinary.title"
+msgstr "Ordinary brokerage account"
+
+msgid "etf.planner.ordinary.about"
+msgstr "E.g. IBKR, Trade Republic or a Slovenian bank. You file Doh-KDVP when you sell, and Doh-Div for dividends."
+
+msgid "etf.planner.invested"
+msgstr "Paid in"
+
+msgid "etf.planner.valueAtSale"
+msgstr "Value when you sell"
+
+msgid "etf.planner.capitalGains"
+msgstr "Capital gains at {rate}"
+
+msgid "etf.planner.exempt"
+msgstr "Tax-free"
+
+msgid "etf.planner.exempt.tooltip"
+msgstr "the part you held for at least {years, plural, one {# year} other {# years}}, gain {gain}"
+
+msgid "etf.planner.standardCosts"
+msgstr "Standard cost deduction {costs} + {costs}"
+
+msgid "etf.planner.standardCosts.tooltip"
+msgstr "reduces the taxable gain (you don't pay it)"
+
+msgid "etf.planner.dividendTax"
+msgstr "Dividend tax (Doh-Div)"
+
+msgid "etf.planner.dividendTax.tooltip"
+msgstr "{rate} of every payout, paid as you go"
+
+msgid "etf.planner.inr.title"
+msgstr "INR – individual investment account"
+
+msgid "etf.planner.inr.about.exempt"
+msgstr "The first withdrawal made at least {years, plural, one {# year} other {# years}} after opening is tax-free."
+
+msgid "etf.planner.inr.about.taxed"
+msgstr "No tax while you invest; when you withdraw, {rate} of the return (value minus what you paid in)."
+
+msgid "etf.planner.inr.overLimit"
+msgstr "of which {amount} above the INR limits"
+
+msgid "etf.planner.inr.valueAtWithdrawal"
+msgstr "Value when you withdraw"
+
+msgid "etf.planner.inr.exemptLabel"
+msgstr "INR: tax-free"
+
+msgid "etf.planner.inr.taxLabel"
+msgstr "INR: {rate} of the return"
+
+msgid "etf.planner.inr.exemptTooltip"
+msgstr "withdrawn at least {years, plural, one {# year} other {# years}} after opening, return {gain}"
+
+msgid "etf.planner.inr.taxTooltip"
+msgstr "withheld by the provider, return {gain}"
+
+msgid "etf.planner.inr.excess"
+msgstr "Excess in an ordinary account"
+
+msgid "etf.planner.inr.excess.tooltip"
+msgstr "payments above the INR limits"
+
+msgid "etf.planner.verdict.inr"
+msgstr "After {years, plural, one {# year} other {# years}}, the INR leaves you {amount} more than an ordinary account."
+
+msgid "etf.planner.verdict.ordinary"
+msgstr "After {years, plural, one {# year} other {# years}}, an ordinary account leaves you {amount} more than the INR."
+
+msgid "etf.planner.verdict.same"
+msgstr "After {years, plural, one {# year} other {# years}}, you keep about the same with either account."
+
+msgid "etf.planner.result.kept"
+msgstr "After tax you keep <b>{ordinary}</b> with an ordinary account and <b>{inr}</b> with an INR."
+
+msgid "etf.planner.result.overLimit"
+msgstr "Your plan goes over the INR limits ({firstYear} in the year you open it, then {yearly} a year, {total} in total). The comparison puts the excess of {excess} in an ordinary account instead."
+
+msgid "etf.planner.beyondTax.title"
+msgstr "Apart from tax, keep in mind"
+
+msgid "etf.planner.beyondTax.register"
+msgstr "You open an INR with a provider listed in the <link>ATVP register (in Slovenian)</link>, kept by the Securities Market Agency. Foreign online brokers such as IBKR and Trade Republic aren't on it (as of {date})."
+
+msgid "etf.planner.beyondTax.limits"
+msgstr "You can pay at most {firstYear} into an INR in the year you open it, then {yearly} a year, {total} in total. You can only ever open one."
+
+msgid "etf.planner.beyondTax.filing"
+msgstr "There's no tax return to file for an INR: the provider withholds the tax when you withdraw. With an ordinary account you file Doh-KDVP for every year in which you sell anything, and Doh-Div for every year in which you receive dividends."
+
+msgid "etf.planner.beyondTax.fees"
+msgstr "Providers differ in fees and in which funds they offer. The planner leaves fees out, so compare price lists before you decide. <link>More about the INR</link>"
+
+msgid "etf.planner.chart.label"
+msgstr "Share of the return that goes on tax, by year of sale"
+
+msgid "etf.planner.chart.tooltip"
+msgstr "Selling after {years, plural, one {# year} other {# years}}: ordinary account {ordinaryShare} of the return (you keep {ordinaryKept}), INR {inrShare} (you keep {inrKept})"
+
+msgid "etf.planner.chart.axis"
+msgstr "Years until you sell"
+
+msgid "etf.planner.chart.legend.ordinary"
+msgstr "Ordinary account: tax as % of return"
+
+msgid "etf.planner.chart.legend.selected"
+msgstr "Your chosen year"
+
+msgid "etf.planner.chart.legend.inr"
+msgstr "INR: tax as % of return"
+
+# == etf.faq ==
+
+msgid "etf.faq.inr.question"
+msgstr "What is the INR (individual investment account), and when is it worth having?"
+
+msgid "etf.faq.inr.answer"
+msgstr "The INR is a new kind of account, available since {since}. Dividends and sales inside it aren't taxed as they happen. You pay {rate} on the gain when you withdraw, and the first withdrawal made at least {years, plural, one {# year} other {# years}} after opening is tax-free. Deposits are capped at {firstYear} in the year you open it, then {yearly} a year, and {total} in total."
+
+msgid "etf.faq.inr.rule1"
+msgstr "Any individual resident in Slovenia can open one, but only one, and only once in a lifetime. Sole traders can too, as private individuals rather than for their business. The provider must be listed in the public register of INR providers kept by ATVP, the Slovenian securities market agency; it may be based in another EU country."
+
+msgid "etf.faq.inr.rule2"
+msgstr "As of {date}, no foreign online brokers such as IBKR or Trade Republic are on that list. Each provider sets its own fees and choice of securities, and you can move your INR to another provider."
+
+msgid "etf.faq.inr.rule3"
+msgstr "It can hold shares, bonds, treasury bills and ETFs on EU, EEA or OECD markets. Funds must invest in issuers from those countries, so an ETF with some emerging-market exposure (China or India, say) usually doesn't qualify. The provider makes that call."
+
+msgid "etf.faq.inr.rule4"
+msgstr "From the second year you can pay up to {amount} a year more into a separate sub-account, but only for Slovenian issuers."
+
+msgid "etf.faq.inr.rule5"
+msgstr "You don't file a return: the provider withholds the tax when you withdraw. Tax is charged on the gain (value − deposits), and a partial withdrawal is treated as taking out the gain first."
+
+msgid "etf.faq.inr.rule6"
+msgstr "Every withdrawal restarts the {years}-year period. If you stop being a Slovenian resident, you must either close the INR or empty it and put it on hold (for up to 10 years)."
+
+msgid "etf.faq.inr.rule7"
+msgstr "The INR isn't always better. For a lump sum you sell after {from} to {to} years, an ordinary brokerage account ({rate} minus the standard cost deduction) does just as well or slightly better, fees aside. For monthly investing and for distributing ETFs, the INR usually comes out ahead. The planner above shows both."
+
+msgid "etf.faq.inr.example.intro"
+msgstr "FURS's own example: over 10 years you pay in {paidIn}, and the INR is now worth {value}, a gain of {gain}."
+
+msgid "etf.faq.inr.example.allGain"
+msgstr "You withdraw {amount}: all of it is gain, taxed at {rate}"
+
+msgid "etf.faq.inr.example.partGain"
+msgstr "You withdraw {amount}: {gain} is gain, the rest is your own deposits coming back"
+
+msgid "etf.faq.inr.example.afterExemption"
+msgstr "The same withdrawal {years, plural, one {# year} other {# years}} after opening (as your first withdrawal)"
+
+msgid "etf.faq.akumulacijski-distribucijski.question"
+msgstr "Accumulating or distributing ETF: which is better for tax?"
+
+msgid "etf.faq.akumulacijski-distribucijski.answer"
+msgstr "An accumulating ETF keeps its dividends inside the fund, so there's no tax along the way and no Doh-Div (dividend return) to file. Everything is taxed only when you sell, and nothing at all after {years, plural, one {# year} other {# years}}. With a distributing ETF, every payout is taxed at {rate}, however long you've held it."
+
+msgid "etf.faq.akumulacijski-distribucijski.rule1"
+msgstr "Dividend tax is due when a dividend is paid to you. An accumulating ETF reinvests its income itself, which shows up as a higher unit price. You're taxed on that when you sell, as a capital gain, at a rate that depends on the holding period."
+
+msgid "etf.faq.akumulacijski-distribucijski.rule2"
+msgstr "Irish UCITS ETFs don't withhold any tax on payouts, so with a distributing one you pay the full {rate} in Slovenia."
+
+msgid "etf.faq.akumulacijski-distribucijski.example.intro"
+msgstr "A one-off {deposit}, growing {growth} a year (for the distributing ETF, {dividends} of that is paid out as dividends), sold after {years, plural, one {# year} other {# years}}. The calculation is the same as in the planner above."
+
+msgid "etf.faq.akumulacijski-distribucijski.example.accTax"
+msgstr "Accumulating: tax when you sell"
+
+msgid "etf.faq.akumulacijski-distribucijski.example.accKeep"
+msgstr "Accumulating: you keep"
+
+msgid "etf.faq.akumulacijski-distribucijski.example.distTax"
+msgstr "Distributing: tax on dividends + tax when you sell"
+
+msgid "etf.faq.akumulacijski-distribucijski.example.distKeep"
+msgstr "Distributing: you keep"
+
+msgid "etf.faq.akumulacijski-distribucijski.example.note"
+msgstr "The {difference} difference comes from paying tax on the distributing ETF as you go: money paid in tax stops growing."
+
+msgid "etf.faq.prijava-racuna.question"
+msgstr "Do I have to report an account with a foreign broker to FURS?"
+
+msgid "etf.faq.prijava-racuna.answer"
+msgstr "You must report a payment account abroad to FURS, the Slovenian tax authority, within {days, plural, one {# day} other {# days}} of opening it, using the DR-Račun form in eDavki. Accounts that aren't payment accounts aren't reported. FURS has said that Trade Republic accounts don't need reporting for now, and that investment sub-accounts at Revolut or N26 aren't reported separately because they belong to the main payment account."
+
+msgid "etf.faq.prijava-racuna.rule1"
+msgstr "A payment account is one you can send money to others from, receive transfers into, or use with a card or for standing orders (Revolut or N26, for example). You report the IBAN, not the card number. Changes and closing the account must also be reported within {days, plural, one {# day} other {# days}}."
+
+msgid "etf.faq.prijava-racuna.rule2"
+msgstr "Savings accounts abroad aren't reported."
+
+msgid "etf.faq.prijava-racuna.rule3"
+msgstr "FURS hasn't published a position on other brokers such as IBKR. If the account offers the payment services above, report it."
+
+msgid "etf.faq.prijava-racuna.rule4"
+msgstr "The obligation comes from the Financial Administration Act (ZFU). Not reporting a payment account is punishable by a fine of {from} to {to}."
+
+msgid "etf.faq.prijava-racuna.rule5"
+msgstr "Reporting an account isn't the same as declaring income. Gains, dividends and interest go on their own returns."
+
+msgid "etf.faq.prijava-racuna.rule6"
+msgstr "FURS gets data on foreign accounts through international exchange: for 2024 it received details of 648,265 accounts belonging to 293,505 holders. Since 16 March 2026 you can see yours in eDavki too."
+
+msgid "etf.faq.prijava-racuna.example.intro"
+msgstr "You open a Revolut account (IBAN LT…) on 3 May."
+
+msgid "etf.faq.prijava-racuna.example.deadline"
+msgstr "File DR-Račun by"
+
+msgid "etf.faq.prijava-racuna.example.deadlineDate"
+msgstr "11 May"
+
+msgid "etf.faq.prijava-racuna.example.closing"
+msgstr "Report closing it within"
+
+msgid "etf.faq.prijava-racuna.example.days"
+msgstr "{days, plural, one {# day} other {# days}}"
+
+msgid "etf.faq.kdaj-nastane-davek.question"
+msgstr "Do I pay tax if I only buy and don't sell?"
+
+msgid "etf.faq.kdaj-nastane-davek.answer"
+msgstr "No. Buying, holding and growth in value aren't taxed. Tax arises when you sell (which includes swapping one ETF for another, or giving securities away), and on dividends and interest when they're paid out."
+
+msgid "etf.faq.kdaj-nastane-davek.rule1"
+msgstr "A taxable disposal is any sale, gift or swap (including ETF A for ETF B at the same broker), and redeeming fund units."
+
+msgid "etf.faq.kdaj-nastane-davek.rule2"
+msgstr "Not taxed: inheritance, and exchanging securities for the same kind from the same issuer with no cash involved (a stock split, for example)."
+
+msgid "etf.faq.kdaj-nastane-davek.rule3"
+msgstr "If you give securities to your spouse or child, the tax can be deferred until they sell them. You have to claim the deferral by {deadline}."
+
+msgid "etf.faq.kdaj-nastane-davek.rule4"
+msgstr "Deferral also applies when you switch between sub-funds of an umbrella fund (with a Slovenian or EU manager). Swapping ETFs on an exchange isn't deferred."
+
+msgid "etf.faq.kdaj-nastane-davek.example.intro"
+msgstr "You bought ETF A {years, plural, one {# year} other {# years}} ago for {cost}. It's now worth {value}, and you swap it for ETF B."
+
+msgid "etf.faq.kdaj-nastane-davek.example.gain"
+msgstr "Gain on ETF A"
+
+msgid "etf.faq.kdaj-nastane-davek.example.base"
+msgstr "Taxable gain after the standard cost deduction"
+
+msgid "etf.faq.kdaj-nastane-davek.example.tax"
+msgstr "Tax at {rate}"
+
+msgid "etf.faq.kdaj-nastane-davek.example.note"
+msgstr "For ETF B, the holding period starts again from zero."
+
+msgid "etf.faq.koliko-davka.question"
+msgstr "How much tax do I pay when I sell shares or ETFs?"
+
+msgid "etf.faq.koliko-davka.answer"
+msgstr "You pay {rate0} of the gain if you sell within {y1} years, {rate1} after {y1}, {rate2} after {y2}, and nothing after {y3} years of holding. You only pay tax on the gain, and only once you sell."
+
+msgid "etf.faq.koliko-davka.rule.base"
+msgstr "The taxable gain is the sale price minus the purchase price (Article 97 of ZDoh-2, the Personal Income Tax Act). If that's positive, it's reduced by the <b>standard cost deduction</b>: {costs} of the purchase price plus {costs} of the sale price, but never more than the gain itself. You can't claim your actual broker fees on top; FURS applies the deduction for you."
+
+msgid "etf.faq.koliko-davka.table.held"
+msgstr "Held for"
+
+msgid "etf.faq.koliko-davka.table.rate"
+msgstr "Rate"
+
+msgid "etf.faq.koliko-davka.table.under"
+msgstr "under {years, plural, one {# year} other {# years}}"
+
+msgid "etf.faq.koliko-davka.table.range"
+msgstr "{from} to {to, plural, one {# year} other {# years}}"
+
+msgid "etf.faq.koliko-davka.table.over"
+msgstr "{years, plural, one {# year} other {# years}} or more"
+
+msgid "etf.faq.koliko-davka.table.exempt"
+msgstr "exempt"
+
+msgid "etf.faq.koliko-davka.rule.final"
+msgstr "It's a <b>final tax</b>: it isn't added to the income tax on your salary or s.p. income, and no allowances apply."
+
+msgid "etf.faq.koliko-davka.example.intro"
+msgstr "You buy an ETF for {cost} and sell it {years, plural, one {# year} other {# years}} later for {price}."
+
+msgid "etf.faq.koliko-davka.example.gain"
+msgstr "Gain"
+
+msgid "etf.faq.koliko-davka.example.costs"
+msgstr "Standard cost deduction ({costs} × {cost} + {costs} × {price})"
+
+msgid "etf.faq.koliko-davka.example.base"
+msgstr "Taxable gain"
+
+msgid "etf.faq.koliko-davka.example.tax"
+msgstr "Tax at {rate} (held {years, plural, one {# year} other {# years}})"
+
+msgid "etf.faq.obdobje-imetnistva.question"
+msgstr "How is the holding period counted ({y1}, {y2}, {y3} years)?"
+
+msgid "etf.faq.obdobje-imetnistva.answer"
+msgstr "Separately for each purchase, from the day you buy to the day you sell. The oldest units are always sold first (FIFO), and a lower rate applies only once the full period has passed."
+
+msgid "etf.faq.obdobje-imetnistva.rule1"
+msgstr "The trade date counts for both the purchase and the sale, not the settlement date."
+
+msgid "etf.faq.obdobje-imetnistva.rule2"
+msgstr "Holdings of the same security follow <b>FIFO</b> (first in, first out). You can't choose to sell newer or more expensive units first."
+
+msgid "etf.faq.obdobje-imetnistva.rule3"
+msgstr "With monthly investing, each purchase has its own clock. After {years} years, only what you bought at least {years} years earlier is tax-free. Reinvested dividends are a new purchase with a new clock."
+
+msgid "etf.faq.obdobje-imetnistva.rule4"
+msgstr "FURS doesn't say explicitly whether the period counts as complete on the anniversary itself. Under the rule for periods counted in years (Article 100 of ZUP, the General Administrative Procedure Act), a period ends only at the end of the day whose date matches the purchase date. It's safer to sell the day after the anniversary."
+
+msgid "etf.faq.obdobje-imetnistva.example.intro"
+msgstr "You buy shares on 10 March 2021 for {cost} and sell them for {price}."
+
+msgid "etf.faq.obdobje-imetnistva.example.before"
+msgstr "Sold on 9 March 2026 (not yet {years, plural, one {# year} other {# years}}): {rate}"
+
+msgid "etf.faq.obdobje-imetnistva.example.after"
+msgstr "Sold on 11 March 2026 ({years, plural, one {# full year} other {# full years}}): {rate}"
+
+msgid "etf.faq.obdobje-imetnistva.example.saving"
+msgstr "Waiting two days saves you"
+
+msgid "etf.faq.obdobje-imetnistva.example.note"
+msgstr "The taxable gain is {base} either way: a gain of {gain} minus {costs} of standard cost deduction."
+
+msgid "etf.faq.izguba.question"
+msgstr "Do I have to report a sale if I made a loss?"
+
+msgid "etf.faq.izguba.answer"
+msgstr "Yes. You file Doh-KDVP, the capital gains return, for every year in which you sold anything, even if you only made a loss or a very small gain. A loss reduces gains from the same year, but you can't carry it forward to later years."
+
+msgid "etf.faq.izguba.rule1"
+msgstr "FURS is explicit: the return is mandatory whether you made a gain or a loss. There's no threshold below which a gain goes untaxed."
+
+msgid "etf.faq.izguba.rule2"
+msgstr "The exception: sales after {years} years of holding aren't reported (per the Doh-KDVP instructions)."
+
+msgid "etf.faq.izguba.rule3"
+msgstr "You can offset a loss against gains on any kind of capital in the same year (shares, ETFs, funds, even property), but not against gains on CFDs and options, which have a return of their own."
+
+msgid "etf.faq.izguba.rule4"
+msgstr "Unused losses can't be carried forward to later years (apart from a rare exception for shares acquired before a capital increase from the company's own funds)."
+
+msgid "etf.faq.izguba.rule5"
+msgstr "If your gains come from different holding periods, what's left after the offset is split between the rates in proportion."
+
+msgid "etf.faq.izguba.example.intro"
+msgstr "In the same year you sell ETF A (bought two years earlier for {cost}, sold for {price}) and share B at a loss of {loss}."
+
+msgid "etf.faq.izguba.example.baseA"
+msgstr "Taxable gain on ETF A (after the standard cost deduction)"
+
+msgid "etf.faq.izguba.example.lossB"
+msgstr "Loss on share B"
+
+msgid "etf.faq.izguba.example.total"
+msgstr "Total taxable gain"
+
+msgid "etf.faq.izguba.example.tax"
+msgstr "Tax at {rate}"
+
+msgid "etf.faq.izguba.example.note"
+msgstr "Without reporting the loss you'd pay {tax}. Had you sold share B in January of the following year, the loss wouldn't have helped."
+
+msgid "etf.faq.pravilo-30-dni.question"
+msgstr "What is the {days}-day rule, and when does it apply to monthly investing?"
+
+msgid "etf.faq.pravilo-30-dni.answer"
+msgstr "If you buy the same security within {days} days before or after selling it at a loss, the loss isn't recognised for as many units as you bought in that time. With a monthly savings plan in the same ETF, part of any loss is therefore almost always lost."
+
+msgid "etf.faq.pravilo-30-dni.rule1"
+msgstr "Article 97 of ZDoh-2 (‘navidezna odsvojitev’) looks at a window of {window} days: {days} days before the sale, the day of the sale and {days} days after it."
+
+msgid "etf.faq.pravilo-30-dni.rule2"
+msgstr "FURS applies the rule by quantity: the loss is disallowed only for as many of the units sold as you bought in that window. For the remaining units it counts."
+
+msgid "etf.faq.pravilo-30-dni.rule3"
+msgstr "A disallowed loss isn't carried over to the new units (it doesn't raise their cost basis, as it would in the US)."
+
+msgid "etf.faq.pravilo-30-dni.rule4"
+msgstr "If you sell all your units and don't buy the same security again within {days} days of the sale, the whole loss counts, even if you bought some before the sale."
+
+msgid "etf.faq.pravilo-30-dni.rule5"
+msgstr "The loss is also disallowed if the same security is bought by a family member or by a company in which you hold at least 25%. For this case the law sets no {days}-day limit."
+
+msgid "etf.faq.pravilo-30-dni.rule6"
+msgstr "The rule applies only to losses, not to gains."
+
+msgid "etf.faq.pravilo-30-dni.example.intro"
+msgstr "You hold {units} units of an ETF and on 15 March sell {sold} of them at a loss of {loss} ({lossPerUnit} per unit). Your monthly purchases on 1 March and 1 April add {bought} units in total. In the same year you also have {otherBase} of taxable gains from another ETF."
+
+msgid "etf.faq.pravilo-30-dni.example.disallowed"
+msgstr "Loss disallowed ({units} units × {perUnit})"
+
+msgid "etf.faq.pravilo-30-dni.example.allowed"
+msgstr "Loss allowed ({units} units × {perUnit})"
+
+msgid "etf.faq.pravilo-30-dni.example.taxWithout"
+msgstr "Tax without the rule: {rate} × ({base} − {loss})"
+
+msgid "etf.faq.pravilo-30-dni.example.taxWith"
+msgstr "Tax with the rule: {rate} × ({base} − {loss})"
+
+msgid "etf.faq.pravilo-30-dni.example.note"
+msgstr "To use the whole loss, don't buy the same security for {days} days before and after the sale, or sell all your units and don't buy them back within {days} days."
+
+msgid "etf.faq.doh-kdvp-rok.question"
+msgstr "When and how do I file Doh-KDVP?"
+
+msgid "etf.faq.doh-kdvp-rok.answer"
+msgstr "By {deadline} for the previous year, through eDavki (online filing is mandatory if you report more than {transactions, plural, one {# transaction} other {# transactions}}). FURS then issues an assessment by {assessmentBy}, and you pay the tax within {days, plural, one {# day} other {# days}} of receiving it."
+
+msgid "etf.faq.doh-kdvp-rok.rule1"
+msgstr "For each security you fill in an inventory sheet (popisni list) listing every purchase, including ones from earlier years you haven't sold yet, and every sale during the year."
+
+msgid "etf.faq.doh-kdvp-rok.rule2"
+msgstr "Foreign brokers don't send FURS any data for this return, so you enter everything yourself."
+
+msgid "etf.faq.doh-kdvp-rok.rule3"
+msgstr "To file online, you need to be signed up for eVročanje, the service for receiving official documents electronically."
+
+msgid "etf.faq.doh-kdvp-rok.rule4"
+msgstr "If the deadline falls on a Saturday or Sunday, it moves to the next working day (for 2025 it was 2 March 2026)."
+
+msgid "etf.faq.doh-kdvp-rok.rule5"
+msgstr "File on time even if you can't pay the tax yet. You only pay once the assessment arrives."
+
+msgid "etf.faq.doh-kdvp-rok.example.intro"
+msgstr "You sell an ETF on 5 September 2026."
+
+msgid "etf.faq.doh-kdvp-rok.example.deadline"
+msgstr "Filing deadline (28 February 2027 is a Sunday)"
+
+msgid "etf.faq.doh-kdvp-rok.example.assessment"
+msgstr "FURS issues the assessment"
+
+msgid "etf.faq.doh-kdvp-rok.example.assessmentBy"
+msgstr "by {date}"
+
+msgid "etf.faq.doh-kdvp-rok.example.payment"
+msgstr "You pay the tax"
+
+msgid "etf.faq.doh-kdvp-rok.example.paymentWithin"
+msgstr "within {days, plural, one {# day} other {# days}} of receiving it"
+
+msgid "etf.faq.tecaj.question"
+msgstr "Which exchange rate do I use if I buy in dollars?"
+
+msgid "etf.faq.tecaj.answer"
+msgstr "The Bank of Slovenia rate (the ECB reference rate): the rate on the day you bought for the purchase price, and on the day you sold for the sale price. Not your broker's rate, and not the rate on the day you file."
+
+msgid "etf.faq.tecaj.rule1"
+msgstr "The Doh-KDVP instructions say a value in a foreign currency is converted to euros at the rate published by the Bank of Slovenia for the day you acquired or disposed of the security."
+
+msgid "etf.faq.tecaj.rule2"
+msgstr "For dividends (Doh-Div) you use the rate on the day you received the dividend, and convert the foreign tax at the same rate."
+
+msgid "etf.faq.tecaj.rule3"
+msgstr "That makes currency movements part of your gain or loss, even if the price in dollars hasn't changed."
+
+msgid "etf.faq.tecaj.example.intro"
+msgstr "You buy a share for ${usd} when {oneEuro} = ${buyRate}, and sell it for the same ${usd} when {oneEuro} = ${sellRate}."
+
+msgid "etf.faq.tecaj.example.buy"
+msgstr "Purchase price in euros"
+
+msgid "etf.faq.tecaj.example.sell"
+msgstr "Sale price in euros"
+
+msgid "etf.faq.tecaj.example.gain"
+msgstr "Gain for FURS (zero in dollars)"
+
+msgid "etf.faq.tecaj.example.base"
+msgstr "Taxable gain after the standard cost deduction"
+
+msgid "etf.faq.tecaj.example.tax"
+msgstr "Tax at {rate}"
+
+msgid "etf.faq.zamuda.question"
+msgstr "What if I forgot to file?"
+
+msgid "etf.faq.zamuda.answer"
+msgstr "File the return as a voluntary disclosure (samoprijava) as soon as you can, before FURS serves you an assessment or starts an audit. If you then pay the tax assessed, you won't be fined for the offence, but you pay {interest} a year in interest from the deadline until the day you file."
+
+msgid "etf.faq.zamuda.rule1"
+msgstr "<b>Voluntary disclosure</b> (samoprijava, Article 63 of ZDavP-2, the Tax Procedure Act): you mark status 2 on the return. You can do this until the assessment is served on you, or until an audit or misdemeanour proceedings begin. On top of the tax you pay {interest} a year in interest, from the deadline until you file the disclosure. If you pay the tax assessed, there's no fine (Article 396 of ZDavP-2). You can only make one voluntary disclosure for the same liability."
+
+msgid "etf.faq.zamuda.rule2"
+msgstr "<b>Late filing for a good reason</b> (naknadna predložitev, Article 62): if you missed the deadline for a justified reason, you apply within 8 days of that reason ending, and no later than three months after the deadline."
+
+msgid "etf.faq.zamuda.rule3"
+msgstr "<b>Correcting</b> a return you've already filed (Article 64) is possible until the assessment is served."
+
+msgid "etf.faq.zamuda.rule4"
+msgstr "Not filing, or filing late, is a misdemeanour punishable by a fine of {lateFrom} to {lateTo}. Incorrect information on a return carries a fine of {wrongFrom} to {wrongTo} (Articles 394 and 395 of ZDavP-2)."
+
+msgid "etf.faq.zamuda.example.intro"
+msgstr "You forgot to file Doh-KDVP for 2025 (the deadline was 2 March 2026) and notice in October 2026."
+
+msgid "etf.faq.zamuda.example.file"
+msgstr "You file"
+
+msgid "etf.faq.zamuda.example.fileValue"
+msgstr "a voluntary disclosure (status 2)"
+
+msgid "etf.faq.zamuda.example.interest"
+msgstr "Interest from 3 March 2026 until you file"
+
+msgid "etf.faq.zamuda.example.interestValue"
+msgstr "{rate} a year"
+
+msgid "etf.faq.zamuda.example.fine"
+msgstr "Fine, if you pay on time"
+
+msgid "etf.faq.zamuda.example.fineValue"
+msgstr "none"
+
+msgid "etf.faq.dohodnina.question"
+msgstr "Are gains on shares added to my income tax on my salary or s.p.?"
+
+msgid "etf.faq.dohodnina.answer"
+msgstr "No. Dividends, interest and capital gains are taxed at a flat rate as a final tax and aren't added to your annual income tax base. They don't push you into a higher bracket, and tax allowances don't apply to them."
+
+msgid "etf.faq.dohodnina.rule1"
+msgstr "FURS: capital income isn't included in the annual income tax assessment (the only exception was 2022, when you could choose otherwise)."
+
+msgid "etf.faq.dohodnina.rule2"
+msgstr "If you invest as a private individual, it doesn't affect the contributions or tax of your s.p. If you trade as part of your business or through a d.o.o., different rules apply."
+
+msgid "etf.faq.dohodnina.rule3"
+msgstr "To compare how working through an s.p. or a d.o.o. is taxed, use <link>the main calculator</link>."
+
+msgid "etf.faq.dohodnina.example.intro"
+msgstr "You're on a salary and sell an ETF after {years, plural, one {# year} other {# years}}: you bought it for {buy} and sell it for {sell}."
+
+msgid "etf.faq.dohodnina.example.base"
+msgstr "Taxable gain on the ETF"
+
+msgid "etf.faq.dohodnina.example.tax"
+msgstr "Tax at {rate}, whatever your salary"
+
+msgid "etf.faq.dohodnina.example.incomeTax"
+msgstr "Effect on the income tax on your salary"
+
+msgid "etf.faq.dividende.question"
+msgstr "How are dividends taxed, and what is the W-8BEN for?"
+
+msgid "etf.faq.dividende.answer"
+msgstr "Slovenia taxes dividends at {rate}. You can deduct tax withheld abroad, but only up to the rate in the tax treaty: for the US that's {usTreaty}, which you get by filing a W-8BEN form with your broker. In Slovenia you then pay the difference up to {rate}."
+
+msgid "etf.faq.dividende.rule1"
+msgstr "You file Doh-Div by {deadline} for every dividend not paid to you by a Slovenian payer who withholds the tax (through a foreign broker, that's practically all of them), whatever the amount. Online filing is mandatory if you report more than {payouts, plural, one {# payment} other {# payments}}."
+
+msgid "etf.faq.dividende.rule2"
+msgstr "You enter the gross dividend and the foreign tax in euros, and attach your broker's statement showing the tax withheld."
+
+msgid "etf.faq.dividende.rule3"
+msgstr "Foreign tax is credited at the treaty rate at most, and never more than the Slovenian tax. Anything withheld above that rate (such as 30% without a W-8BEN) isn't credited in Slovenia; you would have to reclaim it from the foreign country."
+
+msgid "etf.faq.dividende.rule4"
+msgstr "You also report dividends that you or your broker reinvest automatically."
+
+msgid "etf.faq.dividende.example.intro"
+msgstr "A US share pays a $100 dividend, worth {eur} on the day it's paid."
+
+msgid "etf.faq.dividende.example.sloTax"
+msgstr "Slovenian tax at {rate}"
+
+msgid "etf.faq.dividende.example.withW8"
+msgstr "With a W-8BEN: {usRate} withheld in the US, you top up in Slovenia"
+
+msgid "etf.faq.dividende.example.withW8Total"
+msgstr "Total with a W-8BEN"
+
+msgid "etf.faq.dividende.example.withoutW8"
+msgstr "Without a W-8BEN: 30% withheld ({withheld}), you top up in Slovenia"
+
+msgid "etf.faq.dividende.example.withoutW8Total"
+msgstr "Total without a W-8BEN"
+
+msgid "etf.faq.obresti.question"
+msgstr "How is interest on cash at a broker or an online bank taxed?"
+
+msgid "etf.faq.obresti.answer"
+msgstr "Interest is taxed at {rate}. The {exempt} a year exemption only covers interest on deposits with banks from Slovenia or the EU, not interest from brokers (such as IBKR or eToro) or from money market funds (such as Revolut Savings)."
+
+msgid "etf.faq.obresti.rule1"
+msgstr "<b>Deposits with Slovenian or EU banks</b> (FURS's examples are Revolut Bank UAB ‘Instant Access Savings’, N26, and Trade Republic since 6 December 2023): your total interest is reduced by {exempt}. You only file a return if your total goes over that. For 2024–2026, interest on Republic of Slovenia retail bonds also counts towards it."
+
+msgid "etf.faq.obresti.rule2"
+msgstr "<b>Institutions that aren't banks</b> (FURS lists IBKR Ireland, IBKR Central Europe, eToro and Mintos): {rate} from the first euro, and a return for other interest (Doh-Obr) by {deadline}."
+
+msgid "etf.faq.obresti.rule3"
+msgstr "<b>Revolut ‘Savings Flexible’</b> is an investment in a money market fund: the interest is taxed at {rate} with no exemption."
+
+msgid "etf.faq.obresti.rule4"
+msgstr "With other providers (interest on cash at Trading 212, for example), check who actually pays it. The exemption only applies to interest from a bank based in Slovenia or the EU."
+
+msgid "etf.faq.obresti.example.intro"
+msgstr "You earn {ibkr} in interest at IBKR and {n26} on an N26 savings account."
+
+msgid "etf.faq.obresti.example.ibkr"
+msgstr "IBKR: {rate} × {amount}"
+
+msgid "etf.faq.obresti.example.n26"
+msgstr "N26: under {exempt}, nothing to file"
+
+msgid "etf.faq.obresti.example.n26More"
+msgstr "If N26 had paid you {more}: {rate} × {taxable}"
+
+msgid "etf.faq.cfd.question"
+msgstr "How are CFDs, options and futures taxed?"
+
+msgid "etf.faq.cfd.answer"
+msgstr "As derivatives, on a separate return. Since 1 January 2026 there's a single rate of {rate}, however long you hold them (until the end of 2025 it was {firstYear2025} in the first year). You can't offset CFD losses against gains on shares, or the other way round."
+
+msgid "etf.faq.cfd.rule1"
+msgstr "The return for tax on gains from disposing of derivatives is due by {deadline}. Gains and losses on derivatives can only be offset against each other, within the same year."
+
+msgid "etf.faq.cfd.example.intro"
+msgstr "In {year} you make {cfd} on CFDs and lose {loss} on shares."
+
+msgid "etf.faq.cfd.example.tax"
+msgstr "Tax on the CFDs ({rate})"
+
+msgid "etf.faq.cfd.example.noOffset"
+msgstr "The loss on shares doesn't reduce it"
+
+msgid "etf.faq.kripto.question"
+msgstr "Is crypto taxed?"
+
+msgid "etf.faq.kripto.answer"
+msgstr "If you buy and sell crypto as a private individual (not as part of a business), your gains in {year} aren't taxed. In 2025 the Ministry of Finance drafted a law taxing gains on disposing of crypto-assets, but as of {checked} it had not been passed."
+
+msgid "etf.faq.kripto.rule1"
+msgstr "FURS: an individual's gain from selling virtual currencies isn't subject to income tax, unless it's earned as part of a business. It's then business income, and social security contributions are due on it too."
+
+msgid "etf.faq.kripto.rule2"
+msgstr "Tokens that are in substance securities or derivatives are taxed as such. CFDs and futures on crypto are derivatives, taxed at {rate} from 2026."
+
+msgid "etf.faq.kripto.rule3"
+msgstr "Since 1 January 2026, crypto service providers have been collecting data on their users and transactions under the EU's DAC8 directive. They must report the 2026 data to FURS by 31 May 2027."
+
+msgid "etf.faq.kripto.example.intro"
+msgstr "You buy BTC for {buy} and sell it in {year} for {sell}."
+
+msgid "etf.faq.kripto.example.private"
+msgstr "As a private individual (you hold the BTC directly)"
+
+msgid "etf.faq.kripto.example.cfd"
+msgstr "The same gain on a BTC CFD: {rate} × {gain}"
+
+# == etf.myths ==
+
+msgid "etf.myths.title"
+msgstr "Common myths"
+
+msgid "etf.myths.lead"
+msgstr "Advice that keeps turning up on forums and in older articles, and what FURS and the law actually say."
+
+msgid "etf.myths.mythLabel"
+msgstr "Myth:"
+
+msgid "etf.myths.factLabel"
+msgstr "Fact:"
+
+msgid "etf.myths.scaleStep"
+msgstr "{rate} after {years}"
+
+msgid "etf.myths.oldRates.myth"
+msgstr "The tax is 27.5%, and nothing after 20 years."
+
+msgid "etf.myths.oldRates.fact"
+msgstr "27.5% only applied in 2020 and 2021, and the exemption after 20 years ended with 2021. Since 2022 it's {scale} years of holding."
+
+msgid "etf.myths.accumulating.myth"
+msgstr "Accumulating ETFs are tax-free."
+
+msgid "etf.myths.accumulating.fact"
+msgstr "The tax is only put off until you sell. You don't report dividends as they come in, but when you sell, the whole gain is taxed, including the reinvested dividends built into the unit price. It's only tax-free after {years, plural, one {# year} other {# years}}."
+
+msgid "etf.myths.foreignBroker.myth"
+msgstr "My foreign broker doesn't report to FURS, so I don't have to declare anything."
+
+msgid "etf.myths.foreignBroker.fact"
+msgstr "You have to file wherever your broker is based. FURS says explicitly that claims like this from foreign platforms (eToro, for example) are wrong. FURS receives data on foreign accounts through international information exchange, and since 16 March 2026 you can see it in eDavki too."
+
+msgid "etf.myths.carryForward.myth"
+msgstr "I can carry a loss forward to later years."
+
+msgid "etf.myths.carryForward.fact"
+msgstr "A loss only reduces gains from the same calendar year and can't be carried forward. There's one rare exception, for shares acquired before a company increased its capital from its own funds."
+
+msgid "etf.myths.washSale.myth"
+msgstr "I'll sell at a loss and buy straight back to cut my tax."
+
+msgid "etf.myths.washSale.fact"
+msgstr "If you buy the same security within {days, plural, one {# day} other {# days}} before or after selling it at a loss, the loss isn't recognised for as many units as you bought, and it doesn't pass to the new purchase either. This applies to automatic monthly purchases too."
+
+msgid "etf.myths.interestExemption.myth"
+msgstr "Interest up to {amount} is always tax-free."
+
+msgid "etf.myths.interestExemption.fact"
+msgstr "The exemption only covers interest on deposits with Slovenian and other EU banks. Interest from IBKR, eToro or Revolut Savings Flexible (a money market fund) is taxed at {rate} from the first euro."
+
+msgid "etf.myths.smallDividends.myth"
+msgstr "Small dividends (under €10) don't need to be declared."
+
+msgid "etf.myths.smallDividends.fact"
+msgstr "You file whatever the amount. The rule that tax of up to €10 isn't charged (Article 50 of the Tax Procedure Act, ZDavP-2) applies to the tax on the assessment, not to each dividend, and doesn't remove the duty to file."
+
+# == etf.sources ==
+
+msgid "etf.source.fursOpis"
+msgstr "FURS: Capital income, detailed guide (15th edition, August 2026) (in Slovenian)"
+
+msgid "etf.source.fursOdsvojitev"
+msgstr "FURS: I sold securities, other holdings or fund units (in Slovenian)"
+
+msgid "etf.source.zdohPisrs"
+msgstr "Personal Income Tax Act (ZDoh-2) (in Slovenian)"
+
+msgid "etf.source.zdoh132"
+msgstr "Personal Income Tax Act (ZDoh-2), Article 132: rates (in Slovenian)"
+
+msgid "etf.source.zdoh97"
+msgstr "Personal Income Tax Act (ZDoh-2), Article 97: tax base, losses and the 30-day rule (in Slovenian)"
+
+msgid "etf.source.zdoh133"
+msgstr "Personal Income Tax Act (ZDoh-2), Article 133: the €1,000 interest exemption (in Slovenian)"
+
+msgid "etf.source.zdavp"
+msgstr "Tax Procedure Act (ZDavP-2), Articles 63, 394 and 395 (in Slovenian)"
+
+msgid "etf.source.zfu"
+msgstr "Financial Administration Act (ZFU), Articles 49, 55 and 96 (in Slovenian)"
+
+msgid "etf.source.zup"
+msgstr "General Administrative Procedure Act (ZUP), Article 100 (in Slovenian)"
+
+msgid "etf.source.navideznaOdsvojitev"
+msgstr "FURS: The 30-day rule on deemed disposals (in Slovenian)"
+
+msgid "etf.source.kdvpNavodilo"
+msgstr "Instructions for filling in Doh-KDVP for 2026 (in Slovenian)"
+
+msgid "etf.source.kdvpEdavki"
+msgstr "eDavki: the Doh-KDVP return (in Slovenian)"
+
+msgid "etf.source.evrocanje"
+msgstr "FURS: Filing capital gains online and signing up for eVročanje, electronic delivery (in Slovenian)"
+
+msgid "etf.source.divNavodilo"
+msgstr "Instructions for filling in Doh-Div (in Slovenian)"
+
+msgid "etf.source.fursDividende"
+msgstr "FURS: I received dividends (in Slovenian)"
+
+msgid "etf.source.mednarodnaBrosura"
+msgstr "FURS: Brochure on the international taxation of individuals, including the foreign tax credit (in Slovenian)"
+
+msgid "etf.source.irsKonvencija"
+msgstr "IRS: US–Slovenia tax treaty, technical explanation (15% on dividends)"
+
+msgid "etf.source.irsW8ben"
+msgstr "IRS: About Form W-8BEN"
+
+msgid "etf.source.revenueSkladi"
+msgstr "Irish Revenue: taxation of Irish funds"
+
+msgid "etf.source.javniPoziv"
+msgstr "FURS: Call to file 2025 returns by 2 March 2026 (in Slovenian)"
+
+msgid "etf.source.prijavaRacuna"
+msgstr "FURS: Declaring an account abroad (in Slovenian)"
+
+msgid "etf.source.fursRacuniVprasanja"
+msgstr "FURS: Foreign financial accounts, questions and answers (in Slovenian)"
+
+msgid "etf.source.tujiRacuniNovica"
+msgstr "FURS, 16 March 2026: foreign account data now visible in eDavki (in Slovenian)"
+
+msgid "etf.source.inrZakon"
+msgstr "Individual Investment Accounts Act (ZINR) (in Slovenian)"
+
+msgid "etf.source.inrPojasnila"
+msgstr "Ministry of Finance: further guidance on the ZINR, updated 14 May 2026 (in Slovenian)"
+
+msgid "etf.source.inrZlozenka"
+msgstr "Ministry of Finance: leaflet on individual investment accounts (in Slovenian)"
+
+msgid "etf.source.inrRegister"
+msgstr "ATVP: register of INR providers (in Slovenian)"
+
+msgid "etf.source.inrNovica"
+msgstr "FURS and the Ministry of Finance, 26 May 2026: 10,000 INRs already opened (in Slovenian)"
+
+msgid "etf.source.kripto"
+msgstr "FURS: I trade virtual currencies (in Slovenian)"
+
+msgid "etf.source.kriptoPredlogVlade"
+msgstr "e-uprava: the Ministry of Finance's draft act on tax on gains from crypto-assets, 17 July 2025 (in Slovenian)"
+
+msgid "etf.source.dac8"
+msgstr "FURS: DAC8 and CARF, reporting by crypto-asset service providers"
+
+msgid "etf.source.ifi"
+msgstr "FURS: I sold derivatives, updated 18 August 2026 (in Slovenian)"
 

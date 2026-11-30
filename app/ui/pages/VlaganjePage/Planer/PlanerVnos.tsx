@@ -1,9 +1,10 @@
 import { Calendar03Icon, CoinsEuroIcon, MoneyBag02Icon } from "hugeicons-react";
 import { twMerge } from "tailwind-merge";
 import { dividendeStopnja } from "~/constants/2026/vlaganje";
+import type { TextKey } from "~/i18n/i18n";
+import { useI18n } from "~/i18n/react";
 import CurrencyInput from "~/ui/common/Input/CurrencyInput";
 import { Text } from "~/ui/common/Text/Text";
-import { let_, odstotek } from "../format";
 import type { TipEtf } from "./usePlaner";
 import { NAJVEC_DIVIDEND, NAJVEC_LET, usePlaner } from "./usePlaner";
 
@@ -17,9 +18,9 @@ type Props = Pick<
   | "setDividendniDonos"
 >;
 
-const vrsteEtf: { tip: TipEtf; oznaka: string }[] = [
-  { tip: "akumulacijski", oznaka: "Akumulacijski (Acc)" },
-  { tip: "distribucijski", oznaka: "Distribucijski (Dist)" },
+const vrsteEtf: { tip: TipEtf; oznaka: TextKey }[] = [
+  { tip: "akumulacijski", oznaka: "etf.planner.etfType.acc" },
+  { tip: "distribucijski", oznaka: "etf.planner.etfType.dist" },
 ];
 
 const pozitivno = (vrednost: number) =>
@@ -33,21 +34,22 @@ export function PlanerVnos({
   dividendniDonos,
   setDividendniDonos,
 }: Props) {
+  const { t, fmt } = useI18n();
   return (
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <CurrencyInput
           icon={<MoneyBag02Icon className="size-5" />}
-          label="Enkratni vložek"
-          placeholder="0 €"
+          label={t("etf.planner.lumpSum")}
+          placeholder={fmt.eur(0)}
           value={vnos.enkratniVlozek}
           onChange={(v) => posodobi({ enkratniVlozek: pozitivno(v) })}
           labelClassName="pr-0"
         />
         <CurrencyInput
           icon={<CoinsEuroIcon className="size-5" />}
-          label="Mesečni vložek"
-          placeholder="0 €"
+          label={t("etf.planner.monthly")}
+          placeholder={fmt.eur(0)}
           value={vnos.mesecniVlozek}
           onChange={(v) => posodobi({ mesecniVlozek: pozitivno(v) })}
           labelClassName="pr-0"
@@ -56,20 +58,20 @@ export function PlanerVnos({
 
       <RangeField
         id="letni-donos"
-        label="Pričakovani letni donos"
-        prikaz={odstotek(vnos.letniDonos, 1)}
+        label={t("etf.planner.return.label")}
+        prikaz={fmt.rate(vnos.letniDonos)}
         min={0}
         max={12}
         step={0.5}
         vrednost={vnos.letniDonos * 100}
         onChange={(v) => posodobi({ letniDonos: v / 100 })}
-        opis="Skupni donos z dividendami, pred davki in provizijami. Donos ni zagotovljen, zato preizkusi več vrednosti."
+        opis={t("etf.planner.return.help")}
       />
 
       <RangeField
         id="leta"
-        label="Denar potrebuješ čez"
-        prikaz={let_(vnos.leta)}
+        label={t("etf.planner.horizon.label")}
+        prikaz={t("etf.planner.years", { years: vnos.leta })}
         min={1}
         max={NAJVEC_LET}
         step={1}
@@ -80,9 +82,9 @@ export function PlanerVnos({
 
       <div className="flex flex-col w-full">
         <Text variant="label" as="span" className="flex select-none items-center justify-between px-1 py-2">
-          Vrsta ETF
+          {t("etf.planner.etfType")}
         </Text>
-        <div className="join w-full" role="group" aria-label="Vrsta ETF">
+        <div className="join w-full" role="group" aria-label={t("etf.planner.etfType")}>
           {vrsteEtf.map(({ tip, oznaka }) => (
             <button
               key={tip}
@@ -94,28 +96,28 @@ export function PlanerVnos({
               )}
               onClick={() => setTipEtf(tip)}
             >
-              {oznaka}
+              {t(oznaka)}
             </button>
           ))}
         </div>
         <Text variant="caption" className="mt-1">
           {tipEtf === "akumulacijski"
-            ? "Sklad dividende vloži sam. Davek plačaš šele ob prodaji."
-            : `Sklad izplačuje dividende. Na navadnem računu od vsakega izplačila plačaš ${odstotek(dividendeStopnja)}, na INR nič. Ostanek znova vložiš.`}
+            ? t("etf.planner.etfType.acc.help")
+            : t("etf.planner.etfType.dist.help", { rate: fmt.rate(dividendeStopnja) })}
         </Text>
       </div>
 
       {tipEtf === "distribucijski" && (
         <RangeField
           id="dividendni-donos"
-          label="Od tega dividende na leto"
-          prikaz={odstotek(dividendniDonos, 2)}
+          label={t("etf.planner.dividends.label")}
+          prikaz={fmt.rate(dividendniDonos)}
           min={0}
           max={Math.round(Math.min(NAJVEC_DIVIDEND, vnos.letniDonos) * 10000) / 100}
           step={0.25}
           vrednost={dividendniDonos * 100}
           onChange={(v) => setDividendniDonos(v / 100)}
-          opis="Del letnega donosa, ki ga sklad izplača kot dividendo."
+          opis={t("etf.planner.dividends.help")}
         />
       )}
     </div>

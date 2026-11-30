@@ -37,9 +37,6 @@ msgstr "Novosti 2026"
 msgid "nav.investing"
 msgstr "Delnice in ETF"
 
-msgid "nav.inSlovenian"
-msgstr "v slovenščini"
-
 # == error ==
 
 msgid "error.title"
@@ -1246,4 +1243,1025 @@ msgstr "Ločena meja od božičnice"
 
 msgid "news.bonuses.bonus.shared"
 msgstr "Skupna meja z božičnico"
+
+# == etf.page ==
+
+msgid "etf.meta.title"
+msgstr "Davek na delnice in ETF {year}: kalkulator, Doh-KDVP, dividende in INR"
+
+msgid "etf.meta.description"
+msgstr "Koliko davka plačaš ob prodaji delnic ali ETF? Kalkulator ({rates} %), primerjava z INR in preverjeni odgovori o Doh-KDVP, Doh-Div, W-8BEN in prijavi tujih računov."
+
+msgid "etf.intro.title"
+msgstr "Davek na delnice in ETF v Sloveniji ({year})"
+
+msgid "etf.intro.lead"
+msgstr "Ko prodaš delnice ali ETF, plačaš davek od dobička: {scale}. Dividende in obresti so obdavčene po stopnji {rate}. Na individualnem naložbenem računu (INR) med varčevanjem ni davka, ob izplačilu plačaš {inrRate} od donosa, {inrYears, plural, one {po # letu} two {po # letih} few {po # letih} other {po # letih}} nič."
+
+msgid "etf.intro.scale.afterHeld"
+msgstr "{years, plural, one {po # letu} two {po # letih} few {po # letih} other {po # letih}} imetništva {rate}"
+
+msgid "etf.intro.scale.after"
+msgstr "{years, plural, one {po # letu} two {po # letih} few {po # letih} other {po # letih}} {rate}"
+
+msgid "etf.intro.scale.zero"
+msgstr "nič"
+
+msgid "etf.intro.choose"
+msgstr "Kaj te zanima?"
+
+msgid "etf.intro.choice.start.title"
+msgstr "Šele začenjam"
+
+msgid "etf.intro.choice.start.text"
+msgstr "INR ali navadni borzni račun? Izračunaj, kje ti po plačilu davkov ostane več, in preveri, kaj moraš urediti ob odprtju računa."
+
+msgid "etf.intro.choice.selling.title"
+msgstr "Prodajam"
+
+msgid "etf.intro.choice.selling.text"
+msgstr "Koliko davka plačaš, kdaj se splača počakati in kako oddaš Doh-KDVP."
+
+msgid "etf.intro.choice.income.title"
+msgstr "Dividende in obresti"
+
+msgid "etf.intro.choice.income.text"
+msgstr "Kako so obdavčene, čemu služi W-8BEN in kdaj oddaš Doh-Div in Doh-Obr."
+
+msgid "etf.intro.scope"
+msgstr "Velja za fizične osebe, davčne rezidente Slovenije. Preverjeno {date}. Stran je informativne narave in ni davčni nasvet."
+
+msgid "etf.summary.title"
+msgstr "Na kratko"
+
+msgid "etf.summary.selling.title"
+msgstr "Prodaja: {scale}"
+
+msgid "etf.summary.selling.text"
+msgstr "Stopnja se zniža po dopolnjenih {thresholds} letih imetništva, za vsak nakup posebej. Od dobička se odštejejo normirani stroški: {costs} nabavne in {costs} prodajne vrednosti."
+
+msgid "etf.summary.dividends.title"
+msgstr "Dividende: {rate} ob vsakem izplačilu"
+
+msgid "etf.summary.dividends.text"
+msgstr "Velja ne glede na to, kako dolgo imaš vrednostni papir. Pri ameriških delnicah z obrazcem W-8BEN v ZDA plačaš {usRate}, v Sloveniji doplačaš razliko."
+
+msgid "etf.summary.interest.title"
+msgstr "Obresti: {rate}"
+
+msgid "etf.summary.interest.text"
+msgstr "Obresti na depozite pri bankah iz Slovenije ali EU so oproščene do {amount} na leto. Obresti pri posrednikih, ki niso banke (npr. IBKR), so obdavčene od prvega evra."
+
+msgid "etf.summary.filing.title"
+msgstr "Napoved: do {deadline}"
+
+msgid "etf.summary.filing.text"
+msgstr "Za preteklo leto oddaš Doh-KDVP za prodaje, Doh-Div za dividende in Doh-Obr za obresti, tudi če si bil v izgubi. Tuji posredniki tega ne storijo namesto tebe. Prodaj {years, plural, one {po # letu} two {po # letih} few {po # letih} other {po # letih}} imetništva ne napoveš."
+
+msgid "etf.faqList.title"
+msgstr "Pogosta vprašanja"
+
+msgid "etf.faqList.index"
+msgstr "Kazalo vprašanj"
+
+msgid "etf.faqList.group.start"
+msgstr "Začetek: INR ali navadni račun"
+
+msgid "etf.faqList.group.selling"
+msgstr "Prodaja in napoved"
+
+msgid "etf.faqList.group.income"
+msgstr "Dividende, obresti in drugo"
+
+msgid "etf.faqList.details"
+msgstr "Natančno pravilo, primer in viri"
+
+msgid "etf.faqList.rule"
+msgstr "Natančno pravilo"
+
+msgid "etf.faqList.example"
+msgstr "Primer"
+
+msgid "etf.faqList.sources"
+msgstr "Viri"
+
+msgid "etf.sourcesSection.title"
+msgstr "Viri"
+
+msgid "etf.sourcesSection.checked"
+msgstr "Podatke smo nazadnje preverili {date} v uradnih virih: pri FURS, Ministrstvu za finance in ATVP ter v besedilih zakonov v registru PISRS."
+
+msgid "etf.sourcesSection.disclaimer"
+msgstr "Stran je informativne narave in ni davčni nasvet. Pravila se spreminjajo in tvoj primer je lahko drugačen. Za zavezujoč odgovor se obrni na FURS ali davčnega svetovalca."
+
+# == etf.planner ==
+
+msgid "etf.planner.title"
+msgstr "Planer vlaganja"
+
+msgid "etf.planner.intro"
+msgstr "Vnesi, koliko boš vložil in kdaj boš denar potreboval. Planer izračuna, koliko ti po plačilu davkov ostane na navadnem borznem računu in koliko na INR."
+
+msgid "etf.planner.byYear.title"
+msgstr "Koliko davka plačaš, če prodaš prej ali pozneje?"
+
+msgid "etf.planner.byYear.body"
+msgstr "Stolpci kažejo, kolikšen del donosa pojedo davki na navadnem računu, črta pa enako za INR. Pri enkratnem vložku se davek zniža po {thresholds} letih, pri mesečnem vlaganju počasneje, ker so novejša vplačila še mlada. V prvih letih je davek pod {topRate}, ker normirani stroški zmanjšajo davčno osnovo. Klikni na stolpec, da izbereš leto."
+
+msgid "etf.planner.assumptions.title"
+msgstr "Kaj planer predpostavlja"
+
+msgid "etf.planner.assumptions.returns"
+msgstr "Enakomeren donos vsako leto (v resnici niha), vplačila na začetku meseca."
+
+msgid "etf.planner.assumptions.taxShare"
+msgstr "Donos je razlika med tem, kar ti ostane pred davki, in tem, kar si vložil. Delež davkov je izračunan od tega donosa."
+
+msgid "etf.planner.assumptions.dividends"
+msgstr "Irski UCITS ETF: ob izplačilu dividende ni tujega davka, zato plačaš celih {rate}. Davek od dividend je plačan iz dividende, ostanek znova vložen kot nov nakup."
+
+msgid "etf.planner.assumptions.fifo"
+msgstr "Prodaš vse naenkrat. Vsak nakup ima svoje obdobje imetništva (FIFO). Upoštevani so normirani stroški {costs} + {costs}."
+
+msgid "etf.planner.noFees"
+msgstr "Provizije posrednika in ponudnika INR niso upoštevane."
+
+msgid "etf.planner.assumptions.inrLimits"
+msgstr "INR odpreš ob prvem vplačilu, prvo leto načrta je koledarsko leto odprtja (limit {firstYear}), nato {yearly} letno na osnovni podračun. Dodatnih {special} letno za slovenske izdajatelje ni upoštevanih."
+
+msgid "etf.planner.assumptions.rates"
+msgstr "Stopnje veljajo za leto {year} in se lahko do prodaje spremenijo."
+
+msgid "etf.planner.lumpSum"
+msgstr "Enkratni vložek"
+
+msgid "etf.planner.monthly"
+msgstr "Mesečni vložek"
+
+msgid "etf.planner.return.label"
+msgstr "Pričakovani letni donos"
+
+msgid "etf.planner.return.help"
+msgstr "Skupni donos z dividendami, pred davki in provizijami. Donos ni zagotovljen, zato preizkusi več vrednosti."
+
+msgid "etf.planner.horizon.label"
+msgstr "Denar potrebuješ čez"
+
+msgid "etf.planner.years"
+msgstr "{years, plural, one {# leto} two {# leti} few {# leta} other {# let}}"
+
+msgid "etf.planner.etfType"
+msgstr "Vrsta ETF"
+
+msgid "etf.planner.etfType.acc"
+msgstr "Akumulacijski (Acc)"
+
+msgid "etf.planner.etfType.dist"
+msgstr "Distribucijski (Dist)"
+
+msgid "etf.planner.etfType.acc.help"
+msgstr "Sklad dividende vloži sam. Davek plačaš šele ob prodaji."
+
+msgid "etf.planner.etfType.dist.help"
+msgstr "Sklad izplačuje dividende. Na navadnem računu od vsakega izplačila plačaš {rate}, na INR nič. Ostanek znova vložiš."
+
+msgid "etf.planner.dividends.label"
+msgstr "Od tega dividende na leto"
+
+msgid "etf.planner.dividends.help"
+msgstr "Del letnega donosa, ki ga sklad izplača kot dividendo."
+
+msgid "etf.planner.period.under"
+msgstr "imetništvo manj kot {years, plural, one {# leto} two {# leti} few {# leta} other {# let}}"
+
+msgid "etf.planner.period.range"
+msgstr "imetništvo {from}–{to, plural, one {# leto} two {# leti} few {# leta} other {# let}}"
+
+msgid "etf.planner.period.atLeast"
+msgstr "imetništvo vsaj {years, plural, one {# leto} two {# leti} few {# leta} other {# let}}"
+
+msgid "etf.planner.tree.rateTooltip"
+msgstr "{period}, osnova {base}"
+
+msgid "etf.planner.tree.taxes"
+msgstr "Davki ({share} donosa)"
+
+msgid "etf.planner.ordinary.title"
+msgstr "Navadni borzni račun"
+
+msgid "etf.planner.ordinary.about"
+msgstr "Npr. IBKR, Trade Republic ali slovenska banka. Ob prodaji oddaš Doh-KDVP, za dividende Doh-Div."
+
+msgid "etf.planner.invested"
+msgstr "Vloženo"
+
+msgid "etf.planner.valueAtSale"
+msgstr "Vrednost ob prodaji"
+
+msgid "etf.planner.capitalGains"
+msgstr "Dobiček iz kapitala {rate}"
+
+msgid "etf.planner.exempt"
+msgstr "Oproščeno"
+
+msgid "etf.planner.exempt.tooltip"
+msgstr "del, ki si ga imel vsaj {years, plural, one {# leto} two {# leti} few {# leta} other {# let}}, dobiček {gain}"
+
+msgid "etf.planner.standardCosts"
+msgstr "Normirani stroški {costs} + {costs}"
+
+msgid "etf.planner.standardCosts.tooltip"
+msgstr "zmanjšajo davčno osnovo (ne plačaš jih)"
+
+msgid "etf.planner.dividendTax"
+msgstr "Davek od dividend (Doh-Div)"
+
+msgid "etf.planner.dividendTax.tooltip"
+msgstr "{rate} od vsakega izplačila, plačan sproti"
+
+msgid "etf.planner.inr.title"
+msgstr "INR – individualni naložbeni račun"
+
+msgid "etf.planner.inr.about.exempt"
+msgstr "Prvo izplačilo vsaj {years, plural, one {# leto} two {# leti} few {# leta} other {# let}} po odprtju je brez davka."
+
+msgid "etf.planner.inr.about.taxed"
+msgstr "Med vlaganjem ni davka; ob izplačilu {rate} od donosa (vrednost − vplačila)."
+
+msgid "etf.planner.inr.overLimit"
+msgstr "od tega {amount} nad limiti INR"
+
+msgid "etf.planner.inr.valueAtWithdrawal"
+msgstr "Vrednost ob izplačilu"
+
+msgid "etf.planner.inr.exemptLabel"
+msgstr "INR: oproščeno"
+
+msgid "etf.planner.inr.taxLabel"
+msgstr "INR: {rate} od donosa"
+
+msgid "etf.planner.inr.exemptTooltip"
+msgstr "izplačilo vsaj {years, plural, one {# leto} two {# leti} few {# leta} other {# let}} po odprtju, donos {gain}"
+
+msgid "etf.planner.inr.taxTooltip"
+msgstr "ponudnik davek odtegne sam, donos {gain}"
+
+msgid "etf.planner.inr.excess"
+msgstr "Presežek na navadnem računu"
+
+msgid "etf.planner.inr.excess.tooltip"
+msgstr "vplačila nad limiti INR"
+
+msgid "etf.planner.verdict.inr"
+msgstr "{years, plural, one {Po # letu} two {Po # letih} few {Po # letih} other {Po # letih}} ti na INR ostane {amount} več kot na navadnem računu."
+
+msgid "etf.planner.verdict.ordinary"
+msgstr "{years, plural, one {Po # letu} two {Po # letih} few {Po # letih} other {Po # letih}} ti na navadnem računu ostane {amount} več kot na INR."
+
+msgid "etf.planner.verdict.same"
+msgstr "{years, plural, one {Po # letu} two {Po # letih} few {Po # letih} other {Po # letih}} ti na obeh računih ostane približno enako."
+
+msgid "etf.planner.result.kept"
+msgstr "Po plačilu davkov ti ostane: na navadnem računu <b>{ordinary}</b>, na INR <b>{inr}</b>."
+
+msgid "etf.planner.result.overLimit"
+msgstr "Tvoj načrt presega limite INR ({firstYear} v letu odprtja, nato {yearly} na leto, skupaj največ {total}). Presežek {excess} je v primerjavi upoštevan na navadnem računu."
+
+msgid "etf.planner.beyondTax.title"
+msgstr "Poleg davka upoštevaj še"
+
+msgid "etf.planner.beyondTax.register"
+msgstr "INR odpreš pri ponudniku iz <link>registra ATVP</link>. Tuji spletni posredniki, kot sta IBKR in Trade Republic, na seznamu niso (stanje {date})."
+
+msgid "etf.planner.beyondTax.limits"
+msgstr "Na INR vplačaš največ {firstYear} v letu odprtja, nato {yearly} na leto, skupaj največ {total}. Odpreš ga lahko le enkrat."
+
+msgid "etf.planner.beyondTax.filing"
+msgstr "Na INR ne oddajaš napovedi, davek ob izplačilu odtegne ponudnik. Na navadnem računu oddaš Doh-KDVP za vsako leto, v katerem kaj prodaš, in Doh-Div za vsako leto, v katerem prejmeš dividende."
+
+msgid "etf.planner.beyondTax.fees"
+msgstr "Ponudniki imajo različne provizije in nabor skladov. Planer provizij ne upošteva, zato pred odločitvijo primerjaj cenike. <link>Več o INR</link>"
+
+msgid "etf.planner.chart.label"
+msgstr "Delež donosa, ki ga pojedo davki, glede na leto prodaje"
+
+msgid "etf.planner.chart.tooltip"
+msgstr "Prodaja {years, plural, one {po # letu} two {po # letih} few {po # letih} other {po # letih}}: navadni račun {ordinaryShare} donosa (ostane {ordinaryKept}), INR {inrShare} (ostane {inrKept})"
+
+msgid "etf.planner.chart.axis"
+msgstr "Leto prodaje"
+
+msgid "etf.planner.chart.legend.ordinary"
+msgstr "Navadni račun: davki v % donosa"
+
+msgid "etf.planner.chart.legend.selected"
+msgstr "Tvoje izbrano leto"
+
+msgid "etf.planner.chart.legend.inr"
+msgstr "INR: davki v % donosa"
+
+# == etf.faq ==
+
+msgid "etf.faq.inr.question"
+msgstr "Kaj je individualni naložbeni račun (INR) in kdaj se mi splača?"
+
+msgid "etf.faq.inr.answer"
+msgstr "INR je nov račun (od {since}), na katerem dividende in prodaje sproti niso obdavčene. Ob izplačilu plačaš {rate} od donosa, prvo izplačilo vsaj {years, plural, one {# leto} two {# leti} few {# leta} other {# let}} po odprtju pa je neobdavčeno. Vplačila so omejena: {firstYear} v letu odprtja, nato {yearly} letno, skupaj največ {total}."
+
+msgid "etf.faq.inr.rule1"
+msgstr "Odpre ga lahko fizična oseba, rezident Slovenije, le enkrat v življenju in le enega (tudi podjetnik, a kot fizična oseba, ne za dejavnost). Ponudnik mora biti vpisan v javni register ponudnikov INR pri Agenciji za trg vrednostnih papirjev (lahko je tudi iz druge države EU)."
+
+msgid "etf.faq.inr.rule2"
+msgstr "Na seznamu ponudnikov (stanje {date}) ni tujih spletnih posrednikov, kot sta IBKR in Trade Republic. Vsak ponudnik sam določi cenik in nabor papirjev. INR lahko preneseš k drugemu ponudniku."
+
+msgid "etf.faq.inr.rule3"
+msgstr "Dovoljene so delnice, obveznice, zakladne menice in ETF na trgih EU, EGP ali OECD. Skladi morajo vlagati v izdajatelje iz teh držav, zato ETF z deležem razvijajočih se trgov (npr. Kitajska, Indija) praviloma ne ustreza. O tem presodi ponudnik."
+
+msgid "etf.faq.inr.rule4"
+msgstr "Od drugega leta lahko vplačaš še do {amount} letno na posebni podračun, a samo za slovenske izdajatelje."
+
+msgid "etf.faq.inr.rule5"
+msgstr "Napovedi ne oddajaš, davek ob izplačilu odtegne ponudnik. Osnova je donos (vrednost − vplačila). Pri delnem izplačilu se šteje, da najprej izplačuješ donos."
+
+msgid "etf.faq.inr.rule6"
+msgstr "Z vsakim izplačilom začne {years}-letno obdobje teči znova. Če nisi več rezident, moraš INR zapreti ali ga izprazniti in dati v mirovanje (največ 10 let)."
+
+msgid "etf.faq.inr.rule7"
+msgstr "INR ni vedno boljši: pri enkratnem vložku, ki ga prodaš po {from} do {to} letih, je navadni račun ({rate} minus normirani stroški) enako dober ali celo malo boljši (brez upoštevanja provizij). Pri mesečnem vlaganju in pri distribucijskih ETF je INR praviloma boljši. Planer zgoraj pokaže obe možnosti."
+
+msgid "etf.faq.inr.example.intro"
+msgstr "Primer FURS: v 10 letih vplačaš {paidIn}, vrednost INR je {value} (donos {gain})."
+
+msgid "etf.faq.inr.example.allGain"
+msgstr "Izplačaš {amount}: vse je donos, davek {rate}"
+
+msgid "etf.faq.inr.example.partGain"
+msgstr "Izplačaš {amount}: donos {gain}, preostanek je vračilo vplačil"
+
+msgid "etf.faq.inr.example.afterExemption"
+msgstr "Isto izplačilo po {years, plural, one {# letu} two {# letih} few {# letih} other {# letih}} od odprtja (prvo izplačilo)"
+
+msgid "etf.faq.akumulacijski-distribucijski.question"
+msgstr "Akumulacijski ali distribucijski ETF – kateri je davčno ugodnejši?"
+
+msgid "etf.faq.akumulacijski-distribucijski.answer"
+msgstr "Pri akumulacijskem ETF dividende ostanejo v skladu, zato sproti ni davka in ne oddajaš Doh-Div; vse se obdavči šele ob prodaji, po {years, plural, one {# letu} two {# letih} few {# letih} other {# letih}} pa nič. Pri distribucijskem je vsako izplačilo obdavčeno po stopnji {rate}, ne glede na to, kako dolgo imaš ETF."
+
+msgid "etf.faq.akumulacijski-distribucijski.rule1"
+msgstr "Davek od dividende nastane, ko je dividenda izplačana tebi. Pri akumulacijskem ETF sklad dohodek vloži sam, kar se pokaže v višji ceni enote. Obdavči se ob prodaji kot dobiček iz kapitala, po stopnji, ki je odvisna od obdobja imetništva."
+
+msgid "etf.faq.akumulacijski-distribucijski.rule2"
+msgstr "Irski UCITS ETF-ji ob izplačilu ne odtegnejo davka, zato pri distribucijskem v Sloveniji plačaš celih {rate}."
+
+msgid "etf.faq.akumulacijski-distribucijski.example.intro"
+msgstr "Enkratni vložek {deposit}, {growth} letnega donosa (pri distribucijskem od tega {dividends} dividend), prodaja po {years, plural, one {# letu} two {# letih} few {# letih} other {# letih}}. Izračun je enak kot v planerju zgoraj."
+
+msgid "etf.faq.akumulacijski-distribucijski.example.accTax"
+msgstr "Akumulacijski: davek ob prodaji"
+
+msgid "etf.faq.akumulacijski-distribucijski.example.accKeep"
+msgstr "Akumulacijski: ostane ti"
+
+msgid "etf.faq.akumulacijski-distribucijski.example.distTax"
+msgstr "Distribucijski: davek od dividend + ob prodaji"
+
+msgid "etf.faq.akumulacijski-distribucijski.example.distKeep"
+msgstr "Distribucijski: ostane ti"
+
+msgid "etf.faq.akumulacijski-distribucijski.example.note"
+msgstr "Razlika {difference} je posledica tega, da pri distribucijskem davek plačuješ sproti in denar, ki ga plačaš za davek, ne raste naprej."
+
+msgid "etf.faq.prijava-racuna.question"
+msgstr "Ali moram FURS prijaviti račun pri tujem posredniku?"
+
+msgid "etf.faq.prijava-racuna.answer"
+msgstr "V {days, plural, one {# dnevu} two {# dneh} few {# dneh} other {# dneh}} od odprtja moraš FURS prijaviti plačilni račun v tujini (obrazec DR-Račun v eDavkih). Računa, ki ni plačilni, ne prijaviš. FURS je pojasnil, da računov pri Trade Republic za zdaj ni treba prijaviti, investicijskih podračunov pri Revolutu ali N26 pa ne prijaviš posebej, ker spadajo k osnovnemu plačilnemu računu."
+
+msgid "etf.faq.prijava-racuna.rule1"
+msgstr "Plačilni račun je račun, s katerega lahko nakazuješ denar drugim, nanj prejemaš nakazila ali ga uporabljaš s kartico ali za trajnike (npr. Revolut ali N26). Prijaviš IBAN, ne številke kartice. V {days, plural, one {# dnevu} two {# dneh} few {# dneh} other {# dneh}} sporočiš tudi spremembe in zaprtje."
+
+msgid "etf.faq.prijava-racuna.rule2"
+msgstr "Varčevalnih računov v tujini ne prijavljaš."
+
+msgid "etf.faq.prijava-racuna.rule3"
+msgstr "Za druge posrednike (npr. IBKR) FURS ni objavil stališča. Če račun omogoča zgornje plačilne storitve, ga prijavi."
+
+msgid "etf.faq.prijava-racuna.rule4"
+msgstr "Obveznost določa Zakon o finančni upravi (ZFU). Za neprijavljen plačilni račun je zagrožena globa od {from} do {to}."
+
+msgid "etf.faq.prijava-racuna.rule5"
+msgstr "Prijava računa ni napoved dohodkov. Dobičke, dividende in obresti napoveš posebej."
+
+msgid "etf.faq.prijava-racuna.rule6"
+msgstr "FURS podatke o tujih računih dobiva z mednarodno izmenjavo: za leto 2024 je prejel podatke o 648.265 računih 293.505 imetnikov. Od 16. 3. 2026 jih vidiš tudi v eDavkih."
+
+msgid "etf.faq.prijava-racuna.example.intro"
+msgstr "Račun pri Revolutu (IBAN LT…) odpreš 3. 5."
+
+msgid "etf.faq.prijava-racuna.example.deadline"
+msgstr "Prijava DR-Račun najpozneje"
+
+msgid "etf.faq.prijava-racuna.example.deadlineDate"
+msgstr "11. 5."
+
+msgid "etf.faq.prijava-racuna.example.closing"
+msgstr "Zaprtje računa sporočiš v"
+
+msgid "etf.faq.prijava-racuna.example.days"
+msgstr "{days, plural, one {# dnevu} two {# dneh} few {# dneh} other {# dneh}}"
+
+msgid "etf.faq.kdaj-nastane-davek.question"
+msgstr "Ali plačam davek, če samo kupujem in ne prodajam?"
+
+msgid "etf.faq.kdaj-nastane-davek.answer"
+msgstr "Ne. Nakup, imetništvo in rast vrednosti niso obdavčeni. Davek nastane ob prodaji (tudi ob zamenjavi enega ETF za drugega ali ob podaritvi), za dividende in obresti pa ob izplačilu."
+
+msgid "etf.faq.kdaj-nastane-davek.rule1"
+msgstr "Obdavčljiva odsvojitev je vsaka prodaja, podaritev in zamenjava (tudi ETF A za ETF B pri istem posredniku) ter unovčitev kupona sklada."
+
+msgid "etf.faq.kdaj-nastane-davek.rule2"
+msgstr "Ni obdavčeno: dedovanje in zamenjava za istovrstne papirje istega izdajatelja brez denarnega toka (npr. razdelitev delnic, »split«)."
+
+msgid "etf.faq.kdaj-nastane-davek.rule3"
+msgstr "Pri darilu zakoncu ali otroku se ugotavljanje davka lahko odloži, dokler obdarjeni papirjev ne proda. Odlog priglasiš do {deadline}."
+
+msgid "etf.faq.kdaj-nastane-davek.rule4"
+msgstr "Odlog velja tudi pri prehodu med podskladi krovnega sklada (upravljavec iz Slovenije ali EU). Pri zamenjavi ETF-jev na borzi odloga ni."
+
+msgid "etf.faq.kdaj-nastane-davek.example.intro"
+msgstr "ETF A si kupil pred {years, plural, one {# letom} two {# letoma} few {# leti} other {# leti}} za {cost}, zdaj je vreden {value} in ga zamenjaš za ETF B."
+
+msgid "etf.faq.kdaj-nastane-davek.example.gain"
+msgstr "Dobiček pri ETF A"
+
+msgid "etf.faq.kdaj-nastane-davek.example.base"
+msgstr "Davčna osnova po odbitku normiranih stroškov"
+
+msgid "etf.faq.kdaj-nastane-davek.example.tax"
+msgstr "Davek {rate}"
+
+msgid "etf.faq.kdaj-nastane-davek.example.note"
+msgstr "Za ETF B obdobje imetništva začne teči znova."
+
+msgid "etf.faq.koliko-davka.question"
+msgstr "Koliko davka plačam, ko prodam delnice ali ETF?"
+
+msgid "etf.faq.koliko-davka.answer"
+msgstr "Od dobička plačaš {rate0}, če prodaš v prvih {y1} letih, {rate1} po {y1}, {rate2} po {y2} in nič po {y3} letih imetništva. Davek plačaš samo od dobička in šele, ko prodaš."
+
+msgid "etf.faq.koliko-davka.rule.base"
+msgstr "Davčna osnova je razlika med prodajno in nabavno vrednostjo (97. člen ZDoh-2). Če je pozitivna, jo zmanjšajo <b>normirani stroški</b>: {costs} nabavne vrednosti + {costs} prodajne vrednosti, a največ do višine dobička. Dejanskih provizij ne uveljavljaš posebej. Normirane stroške FURS upošteva sam."
+
+msgid "etf.faq.koliko-davka.table.held"
+msgstr "Imetništvo"
+
+msgid "etf.faq.koliko-davka.table.rate"
+msgstr "Stopnja"
+
+msgid "etf.faq.koliko-davka.table.under"
+msgstr "manj kot {years, plural, one {# leto} two {# leti} few {# leta} other {# let}}"
+
+msgid "etf.faq.koliko-davka.table.range"
+msgstr "{from} do {to, plural, one {# leto} two {# leti} few {# leta} other {# let}}"
+
+msgid "etf.faq.koliko-davka.table.over"
+msgstr "{years, plural, one {# leto} two {# leti} few {# leta} other {# let}} ali več"
+
+msgid "etf.faq.koliko-davka.table.exempt"
+msgstr "oproščeno"
+
+msgid "etf.faq.koliko-davka.rule.final"
+msgstr "Davek je <b>dokončen</b>: ne prišteva se k dohodnini od plače ali s. p. in zanj ne veljajo olajšave."
+
+msgid "etf.faq.koliko-davka.example.intro"
+msgstr "Kupiš ETF za {cost} in ga po {years, plural, one {# letu} two {# letih} few {# letih} other {# letih}} prodaš za {price}."
+
+msgid "etf.faq.koliko-davka.example.gain"
+msgstr "Dobiček"
+
+msgid "etf.faq.koliko-davka.example.costs"
+msgstr "Normirani stroški ({costs} × {cost} + {costs} × {price})"
+
+msgid "etf.faq.koliko-davka.example.base"
+msgstr "Davčna osnova"
+
+msgid "etf.faq.koliko-davka.example.tax"
+msgstr "Davek {rate} ({years, plural, one {# leto} two {# leti} few {# leta} other {# let}} imetništva)"
+
+msgid "etf.faq.obdobje-imetnistva.question"
+msgstr "Kako se šteje obdobje imetništva ({y1}, {y2}, {y3} let)?"
+
+msgid "etf.faq.obdobje-imetnistva.answer"
+msgstr "Za vsak nakup posebej, od datuma nakupa do datuma prodaje. Ko prodajaš, se vedno najprej prodajo najstarejše enote (FIFO), nižja stopnja pa velja šele, ko je obdobje v celoti dopolnjeno."
+
+msgid "etf.faq.obdobje-imetnistva.rule1"
+msgstr "Za čas nakupa in prodaje šteje datum sklenitve posla (datum trgovanja), ne datum poravnave."
+
+msgid "etf.faq.obdobje-imetnistva.rule2"
+msgstr "Zaloge istega papirja moraš voditi po metodi <b>FIFO</b>. Ne moreš izbrati, da najprej prodaš mlajše ali dražje enote."
+
+msgid "etf.faq.obdobje-imetnistva.rule3"
+msgstr "Pri mesečnem vlaganju ima vsak nakup svoj rok. Po {years} letih je neobdavčen le del, ki si ga kupil pred vsaj {years} leti. Reinvestirane dividende so nov nakup z novim rokom."
+
+msgid "etf.faq.obdobje-imetnistva.rule4"
+msgstr "FURS ne pojasni izrecno, ali se na sam dan obletnice obdobje že šteje za dopolnjeno. Po pravilu za štetje rokov v letih (100. člen ZUP) se obdobje izteče šele s koncem dneva, ki se z datumom ujema z dnem nakupa. Varneje je, da prodaš dan po obletnici."
+
+msgid "etf.faq.obdobje-imetnistva.example.intro"
+msgstr "Delnice kupiš 10. 3. 2021 za {cost}, prodaš jih za {price}."
+
+msgid "etf.faq.obdobje-imetnistva.example.before"
+msgstr "Prodaja 9. 3. 2026 (še ni {years, plural, one {# leto} two {# leti} few {# leta} other {# let}}): {rate}"
+
+msgid "etf.faq.obdobje-imetnistva.example.after"
+msgstr "Prodaja 11. 3. 2026 (dopolnjenih {years, plural, one {# leto} two {# leti} few {# leta} other {# let}}): {rate}"
+
+msgid "etf.faq.obdobje-imetnistva.example.saving"
+msgstr "Dva dneva čakanja ti prihranita"
+
+msgid "etf.faq.obdobje-imetnistva.example.note"
+msgstr "Davčna osnova je v obeh primerih {base} (dobiček {gain} minus normirani stroški {costs})."
+
+msgid "etf.faq.izguba.question"
+msgstr "Ali moram prodajo prijaviti, tudi če sem bil v izgubi?"
+
+msgid "etf.faq.izguba.answer"
+msgstr "Da. Doh-KDVP oddaš za vsako leto, v katerem si kaj prodal, tudi če si imel le izgubo ali zelo majhen dobiček. Izguba zmanjša dobiček iz istega leta, v naslednja leta pa je ne moreš prenesti."
+
+msgid "etf.faq.izguba.rule1"
+msgstr "FURS: napoved je obvezna ne glede na to, ali si dosegel dobiček ali izgubo. Praga, pod katerim dobiček ne bi bil obdavčen, ni."
+
+msgid "etf.faq.izguba.rule2"
+msgstr "Izjema: prodaje po {years} letih imetništva ne prijavljaš (navodilo za Doh-KDVP)."
+
+msgid "etf.faq.izguba.rule3"
+msgstr "Izgubo pobotaš z dobički od vseh vrst kapitala v istem letu (delnice, ETF, skladi, tudi nepremičnine), ne pa z dobički od CFD-jev in opcij, ki imajo svojo napoved."
+
+msgid "etf.faq.izguba.rule4"
+msgstr "Prenos neizkoriščene izgube v naslednja leta ni mogoč (razen redke izjeme pri delnicah, pridobljenih pred povečanjem kapitala iz sredstev družbe)."
+
+msgid "etf.faq.izguba.rule5"
+msgstr "Če so dobički iz različnih obdobij imetništva, se osnova po pobotu sorazmerno razdeli po stopnjah."
+
+msgid "etf.faq.izguba.example.intro"
+msgstr "V istem letu prodaš ETF A (kupljen pred dvema letoma za {cost}, prodan za {price}) in delnico B z izgubo {loss}."
+
+msgid "etf.faq.izguba.example.baseA"
+msgstr "Osnova od ETF A (po normiranih stroških)"
+
+msgid "etf.faq.izguba.example.lossB"
+msgstr "Izguba pri delnici B"
+
+msgid "etf.faq.izguba.example.total"
+msgstr "Skupna davčna osnova"
+
+msgid "etf.faq.izguba.example.tax"
+msgstr "Davek {rate}"
+
+msgid "etf.faq.izguba.example.note"
+msgstr "Brez prijave izgube bi plačal {tax}. Če bi delnico B prodal januarja naslednjega leta, ti ta izguba ne bi pomagala."
+
+msgid "etf.faq.pravilo-30-dni.question"
+msgstr "Kaj je pravilo {days} dni in kdaj velja pri mesečnem vlaganju?"
+
+msgid "etf.faq.pravilo-30-dni.answer"
+msgstr "Če v {days} dneh pred prodajo z izgubo ali po njej kupiš isti vrednostni papir, se izguba ne prizna za toliko enot, kolikor si jih v tem času kupil. Pri mesečnem varčevalnem načrtu v istem ETF zato del izgube skoraj vedno propade."
+
+msgid "etf.faq.pravilo-30-dni.rule1"
+msgstr "97. člen ZDoh-2 (»navidezna odsvojitev«): upošteva se obdobje {window} dni ({days} dni pred prodajo, dan prodaje in {days} dni po njej)."
+
+msgid "etf.faq.pravilo-30-dni.rule2"
+msgstr "FURS pravilo uporablja količinsko: izguba se ne prizna le za toliko prodanih enot, kolikor si jih v tem obdobju kupil. Za preostale enote se prizna."
+
+msgid "etf.faq.pravilo-30-dni.rule3"
+msgstr "Nepriznana izguba ne preide na nove enote (ne poveča njihove nabavne vrednosti, kot se to zgodi v ZDA)."
+
+msgid "etf.faq.pravilo-30-dni.rule4"
+msgstr "Če prodaš vse enote in v {days} dneh po prodaji istega papirja ne kupiš znova, se izguba prizna v celoti, tudi če si kupoval pred prodajo."
+
+msgid "etf.faq.pravilo-30-dni.rule5"
+msgstr "Izguba se prav tako ne prizna, če isti papir kupi tvoj družinski član ali družba, v kateri imaš vsaj 25 %. Zakon za ta primer ne določa roka {days} dni."
+
+msgid "etf.faq.pravilo-30-dni.rule6"
+msgstr "Pravilo velja samo za izgube, ne za dobičke."
+
+msgid "etf.faq.pravilo-30-dni.example.intro"
+msgstr "Imaš {units} enot ETF in 15. 3. prodaš {sold} enot z izgubo {loss} ({lossPerUnit} na enoto). Z mesečnima nakupoma 1. 3. in 1. 4. kupiš skupaj {bought} enot. V istem letu imaš še {otherBase} davčne osnove od drugega ETF."
+
+msgid "etf.faq.pravilo-30-dni.example.disallowed"
+msgstr "Izguba, ki se ne prizna ({units} enot × {perUnit})"
+
+msgid "etf.faq.pravilo-30-dni.example.allowed"
+msgstr "Izguba, ki se prizna ({units} enot × {perUnit})"
+
+msgid "etf.faq.pravilo-30-dni.example.taxWithout"
+msgstr "Davek brez pravila: {rate} × ({base} − {loss})"
+
+msgid "etf.faq.pravilo-30-dni.example.taxWith"
+msgstr "Davek s pravilom: {rate} × ({base} − {loss})"
+
+msgid "etf.faq.pravilo-30-dni.example.note"
+msgstr "Če želiš izgubo izkoristiti v celoti, {days} dni pred prodajo in po njej ne kupuj istega papirja ali pa prodaj vse enote in {days} dni po prodaji ne kupuj znova."
+
+msgid "etf.faq.doh-kdvp-rok.question"
+msgstr "Kdaj in kako oddam Doh-KDVP?"
+
+msgid "etf.faq.doh-kdvp-rok.answer"
+msgstr "Do {deadline} za preteklo leto, prek eDavkov (pri več kot {transactions, plural, one {# transakciji} two {# transakcijah} few {# transakcijah} other {# transakcijah}} je elektronska oddaja obvezna). FURS izda odločbo do {assessmentBy}, davek pa plačaš v {days, plural, one {# dnevu} two {# dneh} few {# dneh} other {# dneh}} od vročitve."
+
+msgid "etf.faq.doh-kdvp-rok.rule1"
+msgstr "Za vsak vrednostni papir izpolniš popisni list z vsemi nakupi (tudi iz prejšnjih let, če še niso prodani) in vsemi prodajami v letu."
+
+msgid "etf.faq.doh-kdvp-rok.rule2"
+msgstr "Tuji posredniki FURS ne pošiljajo podatkov za to napoved, zato vse vneseš sam."
+
+msgid "etf.faq.doh-kdvp-rok.rule3"
+msgstr "Za elektronsko oddajo moraš biti prijavljen v storitev eVročanje."
+
+msgid "etf.faq.doh-kdvp-rok.rule4"
+msgstr "Če rok pade na soboto ali nedeljo, se prestavi na naslednji delovni dan (za leto 2025 je bil rok 2. 3. 2026)."
+
+msgid "etf.faq.doh-kdvp-rok.rule5"
+msgstr "Napoved oddaš v roku, tudi če davka še ne moreš plačati. Plačilo je šele po odločbi."
+
+msgid "etf.faq.doh-kdvp-rok.example.intro"
+msgstr "Prodaš ETF 5. 9. 2026."
+
+msgid "etf.faq.doh-kdvp-rok.example.deadline"
+msgstr "Rok za napoved (28. 2. 2027 je nedelja)"
+
+msgid "etf.faq.doh-kdvp-rok.example.assessment"
+msgstr "FURS izda odločbo"
+
+msgid "etf.faq.doh-kdvp-rok.example.assessmentBy"
+msgstr "do {date}"
+
+msgid "etf.faq.doh-kdvp-rok.example.payment"
+msgstr "Plačilo davka"
+
+msgid "etf.faq.doh-kdvp-rok.example.paymentWithin"
+msgstr "{days, plural, one {# dan} two {# dneva} few {# dnevi} other {# dni}} od vročitve"
+
+msgid "etf.faq.tecaj.question"
+msgstr "Kateri tečaj uporabim, če kupujem v dolarjih?"
+
+msgid "etf.faq.tecaj.answer"
+msgstr "Tečaj Banke Slovenije (referenčni tečaj ECB) na dan nakupa za nabavno vrednost in na dan prodaje za prodajno vrednost. Ne tečaja posrednika in ne tečaja na dan oddaje napovedi."
+
+msgid "etf.faq.tecaj.rule1"
+msgstr "Navodilo za Doh-KDVP: vrednost v tuji valuti se preračuna v evre po tečaju, ki ga objavlja Banka Slovenije in velja na dan pridobitve oziroma odsvojitve."
+
+msgid "etf.faq.tecaj.rule2"
+msgstr "Pri dividendah (Doh-Div) uporabiš tečaj na dan prejema dividende. Po istem tečaju preračunaš tudi tuji davek."
+
+msgid "etf.faq.tecaj.rule3"
+msgstr "Sprememba tečaja je zato del dobička ali izgube, tudi če se cena v dolarjih ni spremenila."
+
+msgid "etf.faq.tecaj.example.intro"
+msgstr "Kupiš delnico za {usd} USD pri tečaju {oneEuro} = {buyRate} USD in jo prodaš za {usd} USD pri tečaju {oneEuro} = {sellRate} USD."
+
+msgid "etf.faq.tecaj.example.buy"
+msgstr "Nabavna vrednost v evrih"
+
+msgid "etf.faq.tecaj.example.sell"
+msgstr "Prodajna vrednost v evrih"
+
+msgid "etf.faq.tecaj.example.gain"
+msgstr "Dobiček za FURS (v dolarjih je 0)"
+
+msgid "etf.faq.tecaj.example.base"
+msgstr "Davčna osnova po normiranih stroških"
+
+msgid "etf.faq.tecaj.example.tax"
+msgstr "Davek {rate}"
+
+msgid "etf.faq.zamuda.question"
+msgstr "Kaj, če sem pozabil oddati napoved?"
+
+msgid "etf.faq.zamuda.answer"
+msgstr "Čim prej oddaj napoved kot samoprijavo, preden ti FURS vroči odločbo ali začne nadzor. Če plačaš odmerjeni davek, te za prekršek ne kaznujejo, plačaš pa {interest} letnih obresti za čas od izteka roka do oddaje."
+
+msgid "etf.faq.zamuda.rule1"
+msgstr "<b>Samoprijava</b> (63. člen ZDavP-2): na napovedi označiš status 2. Mogoča je do vročitve odmerne odločbe ali do začetka nadzora oziroma postopka o prekršku. Od davka plačaš {interest} letnih obresti za čas od izteka roka do oddaje samoprijave. Če odmerjeni davek plačaš, globe ni (396. člen ZDavP-2). Za isto obveznost lahko samoprijavo vložiš le enkrat."
+
+msgid "etf.faq.zamuda.rule2"
+msgstr "<b>Naknadna predložitev</b> (62. člen): če si rok zamudil iz opravičljivih razlogov, predlog vložiš v 8 dneh po prenehanju razloga, najpozneje pa v treh mesecih po izteku roka."
+
+msgid "etf.faq.zamuda.rule3"
+msgstr "<b>Popravek</b> že oddane napovedi (64. člen) je mogoč do vročitve odločbe."
+
+msgid "etf.faq.zamuda.rule4"
+msgstr "Kdor napovedi ne odda ali jo odda prepozno, stori prekršek, za katerega je zagrožena globa od {lateFrom} do {lateTo}. Za nepravilne podatke v napovedi je globa od {wrongFrom} do {wrongTo} (394. in 395. člen ZDavP-2)."
+
+msgid "etf.faq.zamuda.example.intro"
+msgstr "Pozabil si oddati Doh-KDVP za leto 2025 (rok je bil 2. 3. 2026) in to opaziš oktobra 2026."
+
+msgid "etf.faq.zamuda.example.file"
+msgstr "Oddaš"
+
+msgid "etf.faq.zamuda.example.fileValue"
+msgstr "samoprijavo (status 2)"
+
+msgid "etf.faq.zamuda.example.interest"
+msgstr "Obresti od 3. 3. 2026 do oddaje"
+
+msgid "etf.faq.zamuda.example.interestValue"
+msgstr "{rate} letno"
+
+msgid "etf.faq.zamuda.example.fine"
+msgstr "Globa, če plačaš v roku"
+
+msgid "etf.faq.zamuda.example.fineValue"
+msgstr "ni"
+
+msgid "etf.faq.dohodnina.question"
+msgstr "Ali se dobiček od delnic prišteje k moji dohodnini (plača, s. p.)?"
+
+msgid "etf.faq.dohodnina.answer"
+msgstr "Ne. Dividende, obresti in dobiček iz kapitala so obdavčeni po fiksni stopnji kot dokončni davek in se ne vštevajo v letno davčno osnovo. Ne dvignejo tvojega dohodninskega razreda, olajšave pa zanje ne veljajo."
+
+msgid "etf.faq.dohodnina.rule1"
+msgstr "FURS: dohodki iz kapitala se ne vključujejo v letno odmero dohodnine (izjema je bilo le leto 2022, ko si lahko izbral drugače)."
+
+msgid "etf.faq.dohodnina.rule2"
+msgstr "Če vlagaš kot fizična oseba, vlaganje ne vpliva na prispevke ali davek tvojega s. p. Če trguješ v okviru dejavnosti ali prek d. o. o., veljajo druga pravila."
+
+msgid "etf.faq.dohodnina.rule3"
+msgstr "Kako je obdavčeno delo prek s. p. ali d. o. o., primerjaš v <link>glavnem kalkulatorju</link>."
+
+msgid "etf.faq.dohodnina.example.intro"
+msgstr "Imaš plačo in po {years, plural, one {# letu} two {# letih} few {# letih} other {# letih}} prodaš ETF, kupljen za {buy}, za {sell}."
+
+msgid "etf.faq.dohodnina.example.base"
+msgstr "Davčna osnova od ETF"
+
+msgid "etf.faq.dohodnina.example.tax"
+msgstr "Davek {rate}, ne glede na višino plače"
+
+msgid "etf.faq.dohodnina.example.incomeTax"
+msgstr "Vpliv na dohodnino od plače"
+
+msgid "etf.faq.dividende.question"
+msgstr "Kako so obdavčene dividende in čemu služi W-8BEN?"
+
+msgid "etf.faq.dividende.answer"
+msgstr "Dividende so v Sloveniji obdavčene s {rate}. Davek, ki ga je odtegnila tuja država, odšteješ, a največ do stopnje iz konvencije: za ZDA je to {usTreaty}, kar dosežeš z obrazcem W-8BEN pri posredniku. V Sloveniji doplačaš razliko do {rate}."
+
+msgid "etf.faq.dividende.rule1"
+msgstr "Napoved Doh-Div oddaš do {deadline} za vse dividende, ki ti jih ni izplačal slovenski plačnik davka (prek tujih posrednikov praktično vse), ne glede na znesek. Pri več kot {payouts, plural, one {# izplačilu} two {# izplačilih} few {# izplačilih} other {# izplačilih}} je elektronska oddaja obvezna."
+
+msgid "etf.faq.dividende.rule2"
+msgstr "Vpišeš bruto dividendo in tuji davek v evrih ter priložiš dokazilo posrednika o odtegnjenem davku."
+
+msgid "etf.faq.dividende.rule3"
+msgstr "Odbitek tujega davka se prizna po stopnji iz mednarodne pogodbe in največ do slovenskega davka. Kar je bilo odtegnjeno nad to stopnjo (npr. 30 % brez W-8BEN), se v Sloveniji ne prizna. Vračilo bi moral zahtevati v tujini."
+
+msgid "etf.faq.dividende.rule4"
+msgstr "Prijaviš tudi dividende, ki jih ti ali posrednik samodejno znova vložita."
+
+msgid "etf.faq.dividende.example.intro"
+msgstr "Ameriška delnica izplača dividendo 100 USD, kar je na dan izplačila {eur}."
+
+msgid "etf.faq.dividende.example.sloTax"
+msgstr "Slovenski davek {rate}"
+
+msgid "etf.faq.dividende.example.withW8"
+msgstr "Z W-8BEN: v ZDA odtegnjeno {usRate}, v Sloveniji doplačaš"
+
+msgid "etf.faq.dividende.example.withW8Total"
+msgstr "Z W-8BEN skupaj"
+
+msgid "etf.faq.dividende.example.withoutW8"
+msgstr "Brez W-8BEN: odtegnjeno 30 % ({withheld}), v Sloveniji doplačaš"
+
+msgid "etf.faq.dividende.example.withoutW8Total"
+msgstr "Brez W-8BEN skupaj"
+
+msgid "etf.faq.obresti.question"
+msgstr "Kako so obdavčene obresti na denar pri posredniku ali v spletni banki?"
+
+msgid "etf.faq.obresti.answer"
+msgstr "Obresti so obdavčene s {rate}. Oprostitev do {exempt} na leto velja samo za obresti na depozite pri bankah iz Slovenije ali EU, ne pa za obresti pri borznih posrednikih (npr. IBKR, eToro) ali v skladih denarnega trga (npr. Revolut Savings)."
+
+msgid "etf.faq.obresti.rule1"
+msgstr "<b>Depoziti pri bankah iz SLO ali EU</b> (FURS kot primere navaja Revolut Bank UAB »Instant Access Savings«, N26 in Trade Republic od 6. 12. 2023): seštevek obresti se zmanjša za {exempt}. Napoved oddaš le, če skupaj presežeš to mejo. Za leta 2024–2026 se vanjo štejejo tudi obresti od obveznic RS za prebivalstvo."
+
+msgid "etf.faq.obresti.rule2"
+msgstr "<b>Ustanove, ki niso banke</b> (FURS navaja IBKR Ireland, IBKR Central Europe, eToro, Mintos): {rate} od prvega evra, napoved za druge obresti (Doh-Obr) do {deadline}."
+
+msgid "etf.faq.obresti.rule3"
+msgstr "<b>Revolut »Savings Flexible«</b> je naložba v sklad denarnega trga: obresti so obdavčene s {rate} brez oprostitve."
+
+msgid "etf.faq.obresti.rule4"
+msgstr "Za druge ponudnike (npr. obresti na denar pri Trading 212) preveri, kdo jih izplača. Oprostitev velja le za obresti banke s sedežem v Sloveniji ali EU."
+
+msgid "etf.faq.obresti.example.intro"
+msgstr "Pri IBKR dobiš {ibkr} obresti, na varčevalnem računu pri N26 pa {n26}."
+
+msgid "etf.faq.obresti.example.ibkr"
+msgstr "IBKR: {rate} × {amount}"
+
+msgid "etf.faq.obresti.example.n26"
+msgstr "N26: pod {exempt}, napovedi ni"
+
+msgid "etf.faq.obresti.example.n26More"
+msgstr "Če bi pri N26 dobil {more}: {rate} × {taxable}"
+
+msgid "etf.faq.cfd.question"
+msgstr "Kako so obdavčeni CFD-ji, opcije in terminske pogodbe?"
+
+msgid "etf.faq.cfd.answer"
+msgstr "Kot izvedeni finančni instrumenti, z ločeno napovedjo. Od 1. 1. 2026 velja enotna stopnja {rate} ne glede na čas imetništva (do konca leta 2025 je bila v prvem letu {firstYear2025}). Izgub iz CFD-jev ne moreš pobotati z dobički od delnic in obratno."
+
+msgid "etf.faq.cfd.rule1"
+msgstr "Napoved za odmero davka od dobička od odsvojitve izvedenih finančnih instrumentov oddaš do {deadline}. Dobički in izgube iz izvedenih instrumentov se pobotajo le med seboj, v istem letu."
+
+msgid "etf.faq.cfd.example.intro"
+msgstr "V letu {year} imaš {cfd} dobička s CFD-ji in {loss} izgube pri delnicah."
+
+msgid "etf.faq.cfd.example.tax"
+msgstr "Davek od CFD ({rate})"
+
+msgid "etf.faq.cfd.example.noOffset"
+msgstr "Izguba pri delnicah ga ne zmanjša"
+
+msgid "etf.faq.kripto.question"
+msgstr "Ali so kriptovalute obdavčene?"
+
+msgid "etf.faq.kripto.answer"
+msgstr "Če kriptovalute kupuješ in prodajaš kot zasebnik (ne v okviru dejavnosti), dobiček v letu {year} ni obdavčen. Ministrstvo za finance je leta 2025 pripravilo predlog zakona o davku od dobička iz odsvojitve kriptosredstev, a zakon do {checked} še ni bil sprejet."
+
+msgid "etf.faq.kripto.rule1"
+msgstr "FURS: dobiček fizične osebe od prodaje virtualnih valut ni obdavčen z dohodnino, razen če ga dosega v okviru dejavnosti. Takrat gre za dohodek iz dejavnosti, od katerega se plačajo tudi prispevki."
+
+msgid "etf.faq.kripto.rule2"
+msgstr "Žetoni, ki so po vsebini vrednostni papirji ali izvedeni instrumenti, se obdavčijo kot taki. CFD-ji in terminske pogodbe na kripto so izvedeni instrumenti, od leta 2026 obdavčeni po stopnji {rate}."
+
+msgid "etf.faq.kripto.rule3"
+msgstr "Od 1. 1. 2026 ponudniki kriptostoritev po direktivi DAC8 zbirajo podatke o uporabnikih in poslih. Podatke za leto 2026 morajo FURS sporočiti do 31. 5. 2027."
+
+msgid "etf.faq.kripto.example.intro"
+msgstr "Kupiš BTC za {buy} in ga v letu {year} prodaš za {sell}."
+
+msgid "etf.faq.kripto.example.private"
+msgstr "Kot zasebnik (BTC imaš neposredno)"
+
+msgid "etf.faq.kripto.example.cfd"
+msgstr "Enak dobiček s CFD na BTC: {rate} × {gain}"
+
+# == etf.myths ==
+
+msgid "etf.myths.title"
+msgstr "Pogoste zmote"
+
+msgid "etf.myths.lead"
+msgstr "Nasveti, ki jih pogosto srečaš na forumih in v starejših člankih, in kaj o tem pravijo FURS in zakoni."
+
+msgid "etf.myths.mythLabel"
+msgstr "Zmota:"
+
+msgid "etf.myths.factLabel"
+msgstr "Resnica:"
+
+msgid "etf.myths.scaleStep"
+msgstr "{rate} po {years}"
+
+msgid "etf.myths.oldRates.myth"
+msgstr "Davek je 27,5 %, po 20 letih pa nič."
+
+msgid "etf.myths.oldRates.fact"
+msgstr "27,5 % je veljalo le v letih 2020 in 2021, oprostitev po 20 letih pa do konca leta 2021. Od leta 2022 velja {scale} letih."
+
+msgid "etf.myths.accumulating.myth"
+msgstr "Akumulacijski ETF je neobdavčen."
+
+msgid "etf.myths.accumulating.fact"
+msgstr "Davek je le odložen do prodaje. Dividend ne prijavljaš sproti, ob prodaji pa je obdavčen ves dobiček, tudi tisti iz reinvestiranih dividend v ceni enote. Brez davka je šele {years, plural, one {po # letu} two {po # letih} few {po # letih} other {po # letih}}."
+
+msgid "etf.myths.foreignBroker.myth"
+msgstr "Tuji posrednik FURS ne poroča, zato ni treba ničesar prijaviti."
+
+msgid "etf.myths.foreignBroker.fact"
+msgstr "Obveznost napovedi velja ne glede na to, kje je posrednik. FURS izrecno piše, da taka obvestila tujih platform (npr. eToro) ne vzdržijo. Podatke o tujih računih FURS dobiva z mednarodno izmenjavo, od 16. 3. 2026 pa jih vidiš tudi v eDavkih."
+
+msgid "etf.myths.carryForward.myth"
+msgstr "Izgubo lahko prenesem v naslednja leta."
+
+msgid "etf.myths.carryForward.fact"
+msgstr "Izguba zmanjša le dobiček iz istega koledarskega leta. Prenos v naslednja leta ni mogoč (razen redke izjeme pri delnicah, pridobljenih pred povečanjem kapitala iz sredstev družbe)."
+
+msgid "etf.myths.washSale.myth"
+msgstr "Prodam z izgubo in takoj kupim nazaj, da znižam davek."
+
+msgid "etf.myths.washSale.fact"
+msgstr "Če isti vrednostni papir kupiš {days, plural, one {v # dnevu} two {v # dneh} few {v # dneh} other {v # dneh}} pred prodajo z izgubo ali po njej, se izguba za toliko enot, kolikor si jih kupil, ne prizna in ne preide na nov nakup. Pravilo velja tudi za samodejni mesečni nakup."
+
+msgid "etf.myths.interestExemption.myth"
+msgstr "Obresti do {amount} so vedno neobdavčene."
+
+msgid "etf.myths.interestExemption.fact"
+msgstr "Oprostitev velja le za obresti na depozite pri bankah iz Slovenije in EU. Obresti pri IBKR, eToro ali v Revolut Savings Flexible (sklad denarnega trga) so obdavčene po stopnji {rate} od prvega evra."
+
+msgid "etf.myths.smallDividends.myth"
+msgstr "Majhnih dividend (pod 10 €) ni treba prijaviti."
+
+msgid "etf.myths.smallDividends.fact"
+msgstr "Napoved oddaš ne glede na znesek. Pravilo, da se davek do 10 € ne odmeri (50. člen ZDavP-2), velja za znesek davka v odločbi, ne za posamezno dividendo, in ne odpravi obveznosti napovedi."
+
+# == etf.sources ==
+
+msgid "etf.source.fursOpis"
+msgstr "FURS: Dohodek iz kapitala – podrobnejši opis (15. izdaja, avgust 2026)"
+
+msgid "etf.source.fursOdsvojitev"
+msgstr "FURS: Odsvojil sem vrednostne papirje, druge deleže ali investicijske kupone"
+
+msgid "etf.source.zdohPisrs"
+msgstr "Zakon o dohodnini (ZDoh-2) – PISRS"
+
+msgid "etf.source.zdoh132"
+msgstr "ZDoh-2 (PISRS), 132. člen – stopnje"
+
+msgid "etf.source.zdoh97"
+msgstr "ZDoh-2 (PISRS), 97. člen – davčna osnova, izgube, navidezna odsvojitev"
+
+msgid "etf.source.zdoh133"
+msgstr "ZDoh-2 (PISRS), 133. člen – oprostitev 1.000 € za obresti"
+
+msgid "etf.source.zdavp"
+msgstr "Zakon o davčnem postopku (ZDavP-2), 63., 394. in 395. člen – PISRS"
+
+msgid "etf.source.zfu"
+msgstr "Zakon o finančni upravi (ZFU), 49., 55. in 96. člen – PISRS"
+
+msgid "etf.source.zup"
+msgstr "Zakon o splošnem upravnem postopku (ZUP), 100. člen – PISRS"
+
+msgid "etf.source.navideznaOdsvojitev"
+msgstr "FURS: Pravilo navidezne odsvojitve kapitala (pravilo 30 dni)"
+
+msgid "etf.source.kdvpNavodilo"
+msgstr "Navodilo za izpolnjevanje Doh-KDVP za leto 2026"
+
+msgid "etf.source.kdvpEdavki"
+msgstr "eDavki: napoved Doh-KDVP"
+
+msgid "etf.source.evrocanje"
+msgstr "FURS: elektronska napoved dobička iz kapitala in prijava v eVročanje"
+
+msgid "etf.source.divNavodilo"
+msgstr "Navodilo za izpolnjevanje Doh-Div"
+
+msgid "etf.source.fursDividende"
+msgstr "FURS: Prejel sem dividende"
+
+msgid "etf.source.mednarodnaBrosura"
+msgstr "FURS: Brošura o mednarodni obdavčitvi posameznikov (odbitek tujega davka)"
+
+msgid "etf.source.irsKonvencija"
+msgstr "IRS: konvencija ZDA–Slovenija, pojasnila (dividende 15 %)"
+
+msgid "etf.source.irsW8ben"
+msgstr "IRS: About Form W-8BEN"
+
+msgid "etf.source.revenueSkladi"
+msgstr "Irska davčna uprava (Revenue): obdavčitev irskih skladov"
+
+msgid "etf.source.javniPoziv"
+msgstr "FURS: Javni poziv k vložitvi napovedi za leto 2025 (rok 2. 3. 2026)"
+
+msgid "etf.source.prijavaRacuna"
+msgstr "FURS: Prijava računa v tujini"
+
+msgid "etf.source.fursRacuniVprasanja"
+msgstr "FURS: Finančni računi iz tujine – vprašanja in odgovori"
+
+msgid "etf.source.tujiRacuniNovica"
+msgstr "FURS (16. 3. 2026): vpogled v podatke o tujih računih v eDavkih"
+
+msgid "etf.source.inrZakon"
+msgstr "Zakon o individualnih naložbenih računih (ZINR) – PISRS"
+
+msgid "etf.source.inrPojasnila"
+msgstr "Ministrstvo za finance: dodatna pojasnila o ZINR (posodobljeno 14. 5. 2026)"
+
+msgid "etf.source.inrZlozenka"
+msgstr "Ministrstvo za finance: zloženka o individualnih naložbenih računih"
+
+msgid "etf.source.inrRegister"
+msgstr "ATVP: register ponudnikov individualnih naložbenih računov"
+
+msgid "etf.source.inrNovica"
+msgstr "FURS in MF (26. 5. 2026): odprtih že 10.000 INR"
+
+msgid "etf.source.kripto"
+msgstr "FURS: Trgujem z virtualnimi valutami"
+
+msgid "etf.source.kriptoPredlogVlade"
+msgstr "e-uprava: predlog Zakona o davku od dobička iz odsvojitve kriptosredstev (Ministrstvo za finance, 17. 7. 2025)"
+
+msgid "etf.source.dac8"
+msgstr "FURS: DAC8 in CARF – poročanje ponudnikov kriptostoritev"
+
+msgid "etf.source.ifi"
+msgstr "FURS: Odsvojil sem izvedene finančne instrumente (posodobljeno 18. 8. 2026)"
 

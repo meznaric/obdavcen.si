@@ -37,8 +37,8 @@ d. o. o.
 - Tax constants per year (2025, 2026), each with links to official sources
 - Explainer articles (in Slovenian) on how to pay yourself out under each entity type, including popoldanski s. p.
 
-The calculator and the news page are in Slovenian (at `/`) and English (at
-`/en`). The articles and the stock and ETF page are in Slovenian only.
+The calculator, the news page and the stock and ETF page are in Slovenian (at
+`/`) and English (under `/en`). The articles are in Slovenian only.
 
 > [!WARNING]
 > The calculations are informative only and may contain mistakes. They are not
@@ -94,8 +94,9 @@ Each `msgid` is a stable key and each `msgstr` is an ICU-style message with
 `{values}`, plurals and `<tags>` for rich text. A small Vite plugin in
 `tools/i18n/` validates and precompiles them at build time, with no runtime
 dependency: every key must exist in both languages with the same values, and
-Slovenian plurals must cover all four forms. A page only ships the catalog of
-its own language.
+Slovenian plurals must cover all four forms. A page only ships the messages of
+its own language, and a page's own long texts (such as the stock and ETF page's)
+only ship with that page.
 
 After editing a catalog, run `yarn i18n` (or keep `yarn dev` running) to
 regenerate `app/i18n/messages.generated.ts`, which types `t()` and `<T>`.

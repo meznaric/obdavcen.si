@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 import {
   BankIcon,
   Calendar03Icon,
@@ -17,17 +17,18 @@ import {
   vlaganjePreverjeno,
   zdaDividendeKonvencija,
 } from "~/constants/2026/vlaganje";
+import type { TextKey } from "~/i18n/i18n";
+import { useI18n } from "~/i18n/react";
 import { Card } from "~/ui/common/Card/Card";
 import ExpandedNav from "~/ui/common/ExpandedNav/ExpandedNav";
 import Footer from "~/ui/common/Footer/Footer";
 import { Text } from "~/ui/common/Text/Text";
 import WhatsNext from "~/ui/pages/IndexPage/WhatsNext";
-import { faq } from "./Faq/faq";
+import { faqVnosi } from "./Faq/faq";
 import { FaqSeznam, SeznamVirov } from "./Faq/FaqSeznam";
 import { viri } from "./Faq/viri";
 import { zmote } from "./Faq/zmote";
 import { ZmoteSeznam } from "./Faq/ZmoteSeznam";
-import { evri, odstotek } from "./format";
 import { Planer } from "./Planer/Planer";
 import {
   lestvicaPuscice,
@@ -37,6 +38,9 @@ import {
 } from "./stopnje";
 
 export function VlaganjePage() {
+  const i18n = useI18n();
+  const faq = useMemo(() => faqVnosi(i18n), [i18n]);
+  const seznamZmot = useMemo(() => zmote(i18n), [i18n]);
   return (
     <div className="p-4 gap-4 flex flex-col">
       <ChartDecreaseIcon className="size-12 text-error mx-auto" />
@@ -46,7 +50,7 @@ export function VlaganjePage() {
         <Planer />
         <NaKratko />
         <FaqSeznam vnosi={faq} />
-        <ZmoteSeznam zmote={zmote} />
+        <ZmoteSeznam zmote={seznamZmot} />
         <VsiViri />
       </main>
       <WhatsNext />
@@ -55,43 +59,43 @@ export function VlaganjePage() {
   );
 }
 
-const izbire = [
+const izbire: { naslov: TextKey; besedilo: TextKey; href: string }[] = [
   {
-    naslov: "Šele začenjam",
-    besedilo:
-      "INR ali navadni borzni račun? Izračunaj, kje ti po plačilu davkov ostane več, in preveri, kaj moraš urediti ob odprtju računa.",
+    naslov: "etf.intro.choice.start.title",
+    besedilo: "etf.intro.choice.start.text",
     href: "#kalkulator",
   },
   {
-    naslov: "Prodajam",
-    besedilo:
-      "Koliko davka plačaš, kdaj se splača počakati in kako oddaš Doh-KDVP.",
+    naslov: "etf.intro.choice.selling.title",
+    besedilo: "etf.intro.choice.selling.text",
     href: "#prodaja",
   },
   {
-    naslov: "Dividende in obresti",
-    besedilo:
-      "Kako so obdavčene, čemu služi W-8BEN in kdaj oddaš Doh-Div in Doh-Obr.",
+    naslov: "etf.intro.choice.income.title",
+    besedilo: "etf.intro.choice.income.text",
     href: "#dividende-obresti",
   },
 ];
 
 function Uvod() {
+  const i18n = useI18n();
+  const { t, fmt } = i18n;
   return (
     <header className="space-y-6 max-w-3xl mx-auto">
       <Text variant="h1" className="text-center">
-        Davek na delnice in ETF v Sloveniji ({vlaganjeLeto})
+        {t("etf.intro.title", { year: vlaganjeLeto })}
       </Text>
       <Text variant="bodyLarge" className="text-center">
-        Ko prodaš delnice ali ETF, plačaš davek od dobička: {lestvicaStavek}.
-        Dividende in obresti so obdavčene po stopnji {odstotek(dividendeStopnja)}. Na
-        individualnem naložbenem računu (INR) med varčevanjem ni davka, ob
-        izplačilu plačaš {odstotek(inr.stopnja)} od donosa, po{" "}
-        {inr.oprostitevPoLetih} letih nič.
+        {t("etf.intro.lead", {
+          scale: lestvicaStavek(i18n),
+          rate: fmt.rate(dividendeStopnja),
+          inrRate: fmt.rate(inr.stopnja),
+          inrYears: inr.oprostitevPoLetih,
+        })}
       </Text>
       <nav aria-labelledby="kaj-te-zanima" className="space-y-3">
         <h2 id="kaj-te-zanima" className="text-lg font-semibold">
-          Kaj te zanima?
+          {t("etf.intro.choose")}
         </h2>
         <ul className="grid gap-3 sm:grid-cols-3">
           {izbire.map((izbira) => (
@@ -100,61 +104,59 @@ function Uvod() {
                 href={izbira.href}
                 className="card bg-base-200 hover:bg-base-300 p-4 gap-1 w-full"
               >
-                <span className="font-semibold">{izbira.naslov}</span>
-                <span className="text-sm">{izbira.besedilo}</span>
+                <span className="font-semibold">{t(izbira.naslov)}</span>
+                <span className="text-sm">{t(izbira.besedilo)}</span>
               </a>
             </li>
           ))}
         </ul>
       </nav>
       <Text variant="caption" as="p" className="text-center">
-        Velja za fizične osebe, davčne rezidente Slovenije. Preverjeno{" "}
-        {vlaganjePreverjeno}. Stran je informativne narave in ni davčni nasvet.
+        {t("etf.intro.scope", { date: fmt.date(vlaganjePreverjeno) })}
       </Text>
     </header>
   );
 }
 
 function NaKratko() {
-  const ns = odstotek(normiraniStroskiDelez);
+  const i18n = useI18n();
+  const { t, fmt } = i18n;
   return (
     <section aria-labelledby="na-kratko">
       <h2 id="na-kratko" className="text-2xl font-semibold tracking-tight mb-4">
-        Na kratko
+        {t("etf.summary.title")}
       </h2>
       <div className="grid gap-4 sm:grid-cols-2">
         <Dejstvo
           ikona={<Clock01Icon className="size-6 text-error" />}
-          naslov={`Prodaja: ${lestvicaPuscice}`}
+          naslov={t("etf.summary.selling.title", { scale: lestvicaPuscice(i18n) })}
         >
-          Stopnja se zniža po dopolnjenih {pragoviBesedilo} letih imetništva, za
-          vsak nakup posebej. Od dobička se odštejejo normirani stroški: {ns}{" "}
-          nabavne in {ns} prodajne vrednosti.
+          {t("etf.summary.selling.text", {
+            thresholds: pragoviBesedilo(i18n),
+            costs: fmt.rate(normiraniStroskiDelez),
+          })}
         </Dejstvo>
         <Dejstvo
           ikona={<Coins01Icon className="size-6 text-amber-700 dark:text-amber-400" />}
-          naslov={`Dividende: ${odstotek(dividendeStopnja)} ob vsakem izplačilu`}
+          naslov={t("etf.summary.dividends.title", { rate: fmt.rate(dividendeStopnja) })}
         >
-          Velja ne glede na to, kako dolgo imaš vrednostni papir. Pri ameriških delnicah z obrazcem
-          W-8BEN v ZDA plačaš {odstotek(zdaDividendeKonvencija)}, v Sloveniji
-          doplačaš razliko.
+          {t("etf.summary.dividends.text", { usRate: fmt.rate(zdaDividendeKonvencija) })}
         </Dejstvo>
         <Dejstvo
           ikona={<BankIcon className="size-6 text-info" />}
-          naslov={`Obresti: ${odstotek(obrestiStopnja)}`}
+          naslov={t("etf.summary.interest.title", { rate: fmt.rate(obrestiStopnja) })}
         >
-          Obresti na depozite pri bankah iz Slovenije ali EU so oproščene do{" "}
-          {evri(obrestiDepozitiOprostitev)} na leto. Obresti pri
-          posrednikih, ki niso banke (npr. IBKR), so obdavčene od prvega evra.
+          {t("etf.summary.interest.text", {
+            amount: fmt.eurOrCents(obrestiDepozitiOprostitev),
+          })}
         </Dejstvo>
         <Dejstvo
           ikona={<Calendar03Icon className="size-6 text-indigo-500" />}
-          naslov={`Napoved: do ${rokNapovedi}`}
+          naslov={t("etf.summary.filing.title", {
+            deadline: fmt.dayMonth(rokNapovedi.dan, rokNapovedi.mesec),
+          })}
         >
-          Za preteklo leto oddaš Doh-KDVP za prodaje, Doh-Div za dividende in
-          Doh-Obr za obresti, tudi če si bil v izgubi. Tuji posredniki tega ne
-          storijo namesto tebe. Prodaj po {oprostitevPoLetih} letih imetništva ne
-          napoveš.
+          {t("etf.summary.filing.text", { years: oprostitevPoLetih })}
         </Dejstvo>
       </div>
     </section>
@@ -182,6 +184,7 @@ function Dejstvo({
 }
 
 function VsiViri() {
+  const { t, fmt } = useI18n();
   // Več vnosov (npr. členi ZDoh-2) vodi na isti URL; vsak URL pokažemo enkrat,
   // s prvim naslovom (splošnim, npr. »Zakon o dohodnini (ZDoh-2) – PISRS«).
   const vsi = Object.values(viri).filter(
@@ -190,19 +193,15 @@ function VsiViri() {
   return (
     <section id="viri" className="space-y-2">
       <Text variant="h2" as="h2" className="text-2xl">
-        Viri
+        {t("etf.sourcesSection.title")}
       </Text>
       <Text variant="bodySmall" className="opacity-80">
-        Podatke smo nazadnje preverili {vlaganjePreverjeno} v uradnih virih: pri
-        FURS, Ministrstvu za finance in ATVP ter v besedilih zakonov v registru
-        PISRS.
+        {t("etf.sourcesSection.checked", { date: fmt.date(vlaganjePreverjeno) })}
       </Text>
       <Text variant="bodySmall" className="opacity-80">
-        Stran je informativne narave in ni davčni nasvet. Pravila se spreminjajo in
-        tvoj primer je lahko drugačen. Za zavezujoč odgovor se obrni na FURS ali
-        davčnega svetovalca.
+        {t("etf.sourcesSection.disclaimer")}
       </Text>
-      <SeznamVirov viri={vsi} naslov={null} />
+      <SeznamVirov viri={vsi} brezNaslova />
     </section>
   );
 }

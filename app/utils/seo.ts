@@ -101,13 +101,22 @@ export function pageSeo(
   });
 }
 
-/** The request's i18n inside a meta function, from the root loader's data. */
+/**
+ * The request's i18n inside a meta function: the root loader's messages, plus
+ * the page's own if its loader sends any (see `pageMessages`).
+ */
 export function i18nFromMatches(matches: MetaArgs["matches"]): I18n {
   const root = matches.find((match) => match.id === "root")?.loaderData as
     | { locale: Locale; messages: Catalog }
     | undefined;
   if (!root) throw new Error("Root loader data is missing");
-  return createI18n(root.locale, root.messages);
+  const page = matches.at(-1)?.loaderData as { messages?: Catalog } | undefined;
+  return createI18n(
+    root.locale,
+    page && page !== root && page.messages
+      ? { ...root.messages, ...page.messages }
+      : root.messages
+  );
 }
 
 /** Meta for MDX articles, built from their `title` and `description` frontmatter. */

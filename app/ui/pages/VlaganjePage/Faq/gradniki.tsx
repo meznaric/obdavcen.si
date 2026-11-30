@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
+import { useI18n } from "~/i18n/react";
+import type { Vir } from "./viri";
 
 export type VrsticaPrimera = {
   oznaka: ReactNode;
@@ -46,14 +48,35 @@ export function Primer({
 
 export function ZunanjaPovezava({
   href,
+  hrefLang,
   children,
 }: {
   href: string;
-  children: ReactNode;
+  /** Jezik ciljne strani, kadar se razlikuje od jezika te strani. */
+  hrefLang?: string;
+  /** Brez besedila, kadar je povezava oznaka v sporočilu za <T>. */
+  children?: ReactNode;
 }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="link">
+    <a
+      href={href}
+      hrefLang={hrefLang}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="link"
+    >
       {children}
     </a>
+  );
+}
+
+/** Povezava na vir z naslovom v jeziku strani. */
+export function VirPovezava({ vir }: { vir: Vir }) {
+  const { t, locale } = useI18n();
+  const jezik = vir.jezik ?? "sl";
+  return (
+    <ZunanjaPovezava href={vir.url} hrefLang={jezik === locale ? undefined : jezik}>
+      {t(vir.naslov)}
+    </ZunanjaPovezava>
   );
 }

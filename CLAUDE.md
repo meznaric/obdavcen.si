@@ -60,10 +60,11 @@ app/
 
 UI text lives in gettext catalogs, never inline: `app/i18n/locales/sl.po` (Slovenian, at `/`) and `en.po` (English, under `/en`). msgid is a stable key; msgstr uses ICU syntax (`{name}`, `{count, plural, …}`, `<tag>…</tag>`). Common terms (`term.*`) and form names (`mode.*`) are shared; reuse them.
 
-- In components: `const { t, fmt, href } = useI18n()` from `~/i18n/react`; `<T id=… values=… tags=…/>` for rich text. Format amounts with `fmt.eur` / `fmt.cents` / `fmt.share` / `fmt.rate`, never hardcode `€` or `%`. In helpers outside components, pass the `I18n` object along. `~/utils/numberFormat` and `formatCurrency` are Slovenian-only, for the articles and the shares and ETF page.
+- In components: `const { t, fmt, href } = useI18n()` from `~/i18n/react`; `<T id=… values=… tags=…/>` for rich text. Format with `fmt.eur` / `fmt.cents` / `fmt.eurOrCents` / `fmt.share` / `fmt.rate`, dates with `fmt.date` / `fmt.dayMonth`, never hardcode `€`, `%` or a date format. In helpers outside components, pass the `I18n` object along. `~/utils/numberFormat` and `formatCurrency` are Slovenian-only, for the articles.
 - Add every key to **both** .po files, then run `yarn i18n` (or keep `yarn dev` running) to validate and regenerate `app/i18n/messages.generated.ts`, which types `t()`. Slovenian plurals need `one`, `two`, `few` and `other`. Write "s. p.", "d. o. o." and "50 %" with plain spaces; the compiler makes them non-breaking in Slovenian.
 - Write each language natively for its own readers. Restructure, split or cut freely rather than translating word for word. English uses lowercase "s.p." and "d.o.o."
-- Localized pages and their paths are in `app/i18n/config.ts`; `app/routes.ts` registers the `/en` routes from it. Articles (`/izplacilo/*`) and `/davek-na-delnice-in-etf` are Slovenian-only.
+- Localized pages and their paths are in `app/i18n/config.ts`; `app/routes.ts` registers the `/en` routes from it. Articles (`/izplacilo/*`) are Slovenian-only.
+- The root loader sends the messages every page shares. A page with a lot of text of its own keeps it under its own prefix (the shares and ETF page: `etf.*`, listed in `pageScopes` in `app/i18n/catalogs.server.ts`); its loader sends them with `pageMessages()` and the page wraps itself in `<PageMessages>`, so no other page downloads them.
 
 ### Blog Posts
 

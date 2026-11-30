@@ -53,6 +53,26 @@ const euros = (fractionDigits: number): Intl.NumberFormatOptions => ({
   useGrouping: "always",
 });
 
+const dateFormats = new Map<string, Intl.DateTimeFormat>();
+function dateFormat(locale: Locale, options: Intl.DateTimeFormatOptions) {
+  const key = `${locale}|${JSON.stringify(options)}`;
+  let format = dateFormats.get(key);
+  if (!format) {
+    format = new Intl.DateTimeFormat(intlLocales[locale], { ...options, timeZone: "UTC" });
+    dateFormats.set(key, format);
+  }
+  return format;
+}
+
+// In a Slovenian sentence the month takes the genitive ("do 28. februarja");
+// Intl only knows the nominative ("28. februar").
+const slMonthsGenitive = [
+  "januarja", "februarja", "marca", "aprila", "maja", "junija",
+  "julija", "avgusta", "septembra", "oktobra", "novembra", "decembra",
+];
+
+const listFormats = new Map<Locale, Intl.ListFormat>();
+
 export interface Formatters {
   /** Whole euros: "49.826 €" (sl), "€49,826" (en). */
   eur(value: number): string;
@@ -64,7 +84,15 @@ export interface Formatters {
   rate(ratio: number): string;
   /** An amount and its share of a total: "10.174 € (17 %)". */
   eurShare(value: number, total: number): string;
+  /** Cents only when the amount is not whole: "92 €", "13,80 €". */
+  eurOrCents(value: number): string;
   number(value: number): string;
+  /** A date given as "2026-11-18": "18. 11. 2026" (sl), "18 November 2026" (en). */
+  date(iso: string): string;
+  /** A day of the year, for use in a sentence: "28. februarja", "28 February". */
+  dayMonth(day: number, month: number): string;
+  /** "5, 10 in 15", "5, 10 and 15". */
+  list(items: string[]): string;
 }
 
 export function createFormatters(locale: Locale): Formatters {
@@ -74,10 +102,11 @@ export function createFormatters(locale: Locale): Formatters {
     numberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(
       withoutNegativeZero(ratio, 2)
     );
+  const cents = (value: number) =>
+    numberFormat(locale, euros(2)).format(withoutNegativeZero(value, 2));
   return {
     eur,
-    cents: (value) =>
-      numberFormat(locale, euros(2)).format(withoutNegativeZero(value, 2)),
+    cents,
     share,
     rate: (ratio) =>
       numberFormat(locale, { style: "percent", maximumFractionDigits: 2 }).format(
@@ -85,7 +114,30 @@ export function createFormatters(locale: Locale): Formatters {
       ),
     eurShare: (value, total) =>
       total > 0 ? `${eur(value)} (${share(value / total)})` : eur(value),
+    eurOrCents: (value) =>
+      Number.isInteger(withoutNegativeZero(value, 2)) ? eur(value) : cents(value),
     number: (value) => formatNumber(locale, value),
+    date: (iso) =>
+      dateFormat(
+        locale,
+        locale === "sl"
+          ? { day: "numeric", month: "numeric", year: "numeric" }
+          : { day: "numeric", month: "long", year: "numeric" }
+      ).format(new Date(`${iso}T00:00:00Z`)),
+    dayMonth: (day, month) =>
+      locale === "sl"
+        ? `${day}. ${slMonthsGenitive[month - 1]}`
+        : dateFormat(locale, { day: "numeric", month: "long" }).format(
+            new Date(Date.UTC(2000, month - 1, day))
+          ),
+    list: (items) => {
+      let format = listFormats.get(locale);
+      if (!format) {
+        format = new Intl.ListFormat(intlLocales[locale], { type: "conjunction" });
+        listFormats.set(locale, format);
+      }
+      return format.format(items);
+    },
   };
 }
 

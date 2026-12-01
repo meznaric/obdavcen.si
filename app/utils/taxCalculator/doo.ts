@@ -7,9 +7,13 @@ import izracunDohodnine, { getTaxRelief, getOlajsavaVzdrzevaniClani, getPDPZOlaj
 import {
   getZavarovanecRate,
   getDelodajalecRate,
+  getKapica,
+  getMesecniZnesek,
+  getMinimalnaOsnova,
   getOsnovaZaPrispevkeIzPlace,
   getPovprecnaPlacaMesecno,
   getOZPLetno,
+  omejiSKapico,
 } from "../prispevki";
 import { getDelez } from "./getDelez";
 
@@ -104,6 +108,28 @@ export function getNagradaLetna(currentSettings: YearSettings) {
   return Math.min(znesek, getNagradaMax(currentSettings));
 }
 
+/**
+ * Osnova za prispevke od nagrade za poslovno uspešnost. Nagrada je izplačana
+ * z decembrsko plačo; s kapico (ZIURS) se prispevki obračunajo le od dela, ki
+ * skupaj s plačo ne preseže najvišje mesečne osnove.
+ */
+export function getNagradaOsnovaZaPrispevke(
+  nagradaLetna: number,
+  salaryGross1: number,
+  currentSettings: YearSettings
+) {
+  const kapica = getKapica(currentSettings.najvisjaOsnovaPrispevkov, 12);
+  if (kapica === Infinity) return nagradaLetna;
+  const decembrskaOsnova = Math.max(
+    salaryGross1 / 12,
+    getMinimalnaOsnova(
+      getMesecniZnesek(getPovprecnaPlacaMesecno(currentSettings), 12),
+      14
+    )
+  );
+  return Math.min(nagradaLetna, Math.max(0, kapica - decembrskaOsnova));
+}
+
 export function getDOOData(
   sharedInputs: SharedInputs,
   currentSettings: YearSettings,
@@ -125,14 +151,17 @@ export function getDOOData(
       ? getOsnovaZaPrispevkeIzPlace(
           salaryGross1,
           getPovprecnaPlacaMesecno(currentSettings),
-          druzbenikPoslovodja ? 16 : 14
+          druzbenikPoslovodja ? 16 : 14,
+          currentSettings.najvisjaOsnovaPrispevkov
         )
       : 0;
   // Pri zaposlenem prispevke zavarovanca in delodajalca od razlike med plačo in
   // najnižjo osnovo plača delodajalec, zato ne zmanjšajo plače in davčne osnove
   // (FURS, Brošura o plačevanju prispevkov za socialno varnost)
   // https://www.fu.gov.si/fileadmin/Internet/Davki_in_druge_dajatve/Podrocja/Prispevki_za_socialno_varnost/Opis/Brosura_o_placevanju_prispevkov_za_socialno_varnost.doc
-  const zavarovanecBase = druzbenikPoslovodja ? prispevkiBase : salaryGross1;
+  const zavarovanecBase = druzbenikPoslovodja
+    ? prispevkiBase
+    : omejiSKapico(salaryGross1, currentSettings.najvisjaOsnovaPrispevkov);
 
   // Skupni dohodek za dodatno splošno olajšavo je bruto plača
   const taxRelief = getTaxRelief(salaryGross1, currentSettings);
@@ -179,8 +208,13 @@ export function getDOOData(
 
   // Nagrada za poslovno uspešnost — prispevki se vedno obračunajo
   const nagradaLetna = getNagradaLetna(currentSettings);
-  const nagradaEmployeeContrib = nagradaLetna * zavarovanecRate;
-  const nagradaEmployerContrib = nagradaLetna * delodajalecRate;
+  const nagradaOsnova = getNagradaOsnovaZaPrispevke(
+    nagradaLetna,
+    salaryGross1,
+    currentSettings
+  );
+  const nagradaEmployeeContrib = nagradaOsnova * zavarovanecRate;
+  const nagradaEmployerContrib = nagradaOsnova * delodajalecRate;
   const nagradaCost = nagradaLetna + nagradaEmployerContrib;
   const nagradaNet = nagradaLetna - nagradaEmployeeContrib;
 

@@ -19,6 +19,7 @@ import CurrencyInput from "~/ui/common/Input/CurrencyInput";
 import { Text } from "~/ui/common/Text/Text";
 import { useI18n } from "~/i18n/react";
 import ExtraSettings from "./ExtraSettings";
+import { ZiursToggle } from "./ZiursToggle";
 import type {
   UpdateCurrentSettings,
   UpdateSharedInputs,
@@ -32,6 +33,9 @@ interface GeneralSettingsProps {
   currentSettings: YearSettings;
   updateCurrentSettings: UpdateCurrentSettings;
   haveSettingsChanged: boolean;
+  // Izračun po predlaganem zakonu ZIURS
+  zZiurs: boolean;
+  setZZiurs: (zZiurs: boolean) => void;
 }
 
 // Korak gumbov +/− in puščic gor/dol
@@ -169,6 +173,8 @@ export function GeneralSettings(props: GeneralSettingsProps) {
     updateSharedInputs,
     haveSettingsChanged,
     sharedInputs,
+    zZiurs,
+    setZZiurs,
   } = props;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -224,6 +230,11 @@ export function GeneralSettings(props: GeneralSettingsProps) {
                 {t("inputs.moreSettings")}
               </Button>
               {haveSettingsChanged && <YouHaveChanges />}
+              {zZiurs && (
+                <span className="badge badge-sm badge-warning">
+                  {t("inputs.ziurs.badge")}
+                </span>
+              )}
             </div>
             <AnimatePresence>
               {isOpen && (
@@ -266,6 +277,7 @@ export function GeneralSettings(props: GeneralSettingsProps) {
             </motion.div>
           )}
         </AnimatePresence>
+        <ZiursToggle value={zZiurs} onChange={setZZiurs} />
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
           <Button
             variant="ghost"

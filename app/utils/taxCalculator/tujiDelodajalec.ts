@@ -2,6 +2,7 @@ import { SharedInputs, YearSettings } from "~/constants/types";
 import { getDelez } from "./getDelez";
 import {
   getDelodajalecRate,
+  getKapica,
   getMesecniZnesek,
   getMinimalnaOsnova,
   getOZPLetno,
@@ -29,15 +30,19 @@ export function getTujiDelodajalecData(
   const bruto = sharedInputs.revenue;
   const povprecnaPlaca = getPovprecnaPlacaMesecno(currentSettings);
 
-  // Letna osnova za prispevke: mesečna plača, a najmanj 60 % PP
+  // Letna osnova za prispevke: mesečna plača, a najmanj 60 % PP in največ
+  // kapica (ZIURS)
   const osnova =
     bruto > 0
       ? MESECI.reduce(
           (vsota, mesec) =>
             vsota +
-            Math.max(
-              bruto / 12,
-              getMinimalnaOsnova(getMesecniZnesek(povprecnaPlaca, mesec))
+            Math.min(
+              Math.max(
+                bruto / 12,
+                getMinimalnaOsnova(getMesecniZnesek(povprecnaPlaca, mesec))
+              ),
+              getKapica(currentSettings.najvisjaOsnovaPrispevkov, mesec)
             ),
           0
         )

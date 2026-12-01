@@ -14,7 +14,8 @@ export const localeNames: Record<Locale, string> = {
 /**
  * Pages available in every locale and their path in each. Slovenian keeps the
  * original URLs; other languages live under their own prefix with their own
- * slugs. Everything else (the /izplacilo articles) is Slovenian only.
+ * slugs. Everything else (the /izplacilo articles and /referendum-ziurs) is
+ * Slovenian only.
  */
 export const pages = {
   home: { sl: "/", en: "/en" },

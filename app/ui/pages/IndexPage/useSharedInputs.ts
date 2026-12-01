@@ -1,6 +1,7 @@
 import { useSelector } from "@xstate/store-react";
 import { useCallback, useMemo, useState } from "react";
 import { getPrivzeteNastavitve } from "~/constants";
+import { uporabiZiurs } from "~/constants/2026/ziurs";
 import type { SharedInputs, YearSettings } from "~/constants/types";
 import { store } from "~/utils/store";
 
@@ -27,10 +28,12 @@ export function useSharedInputs() {
   const [izbraneNastavitve, setIzbraneNastavitve] = useState<YearSettings>(
     defaultCurrentSettings
   );
-  const currentSettings = useMemo(
-    () => getVeljavneNastavitve(izbraneNastavitve),
-    [izbraneNastavitve]
-  );
+  // Stikalo »Po predlaganem zakonu ZIURS« (referendum 6. 12. 2026)
+  const [zZiurs, setZZiurs] = useState(false);
+  const currentSettings = useMemo(() => {
+    const veljavne = getVeljavneNastavitve(izbraneNastavitve);
+    return zZiurs ? uporabiZiurs(veljavne) : veljavne;
+  }, [izbraneNastavitve, zZiurs]);
 
   const updateCurrentSettings = useCallback(
     (sprememba: Partial<YearSettings>) => {
@@ -56,6 +59,8 @@ export function useSharedInputs() {
     izbraneNastavitve,
     updateCurrentSettings,
     haveSettingsChanged: izbraneNastavitve !== defaultCurrentSettings,
+    zZiurs,
+    setZZiurs,
   };
 }
 

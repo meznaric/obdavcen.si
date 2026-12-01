@@ -35,6 +35,9 @@ msgstr "What's new in 2026"
 msgid "nav.investing"
 msgstr "Shares and ETFs"
 
+msgid "nav.referendum"
+msgstr "Referendum (in Slovenian)"
+
 # == error ==
 
 msgid "error.title"
@@ -244,7 +247,7 @@ msgstr "{amount} a month"
 # == home ==
 
 msgid "home.note.lowRevenue"
-msgstr "Below {threshold} of revenue, the calculation assumes you're insured or employed full-time for the whole year. It leaves out part-time work, starting mid-year, health insurance paid by your municipality, and the lower minimum contribution base for an s.p. under ZIURS, which isn't in force yet."
+msgstr "Below {threshold} of revenue, the calculation assumes you're insured or employed full-time for the whole year. It leaves out part-time work, starting mid-year and health insurance paid by your municipality."
 
 msgid "home.title"
 msgstr "Flat-rate s.p., regular s.p. or d.o.o.?"
@@ -280,10 +283,13 @@ msgid "home.assumption.informative"
 msgstr "Everything here is for guidance only. For advice that fits your situation, talk to an accountant or tax adviser"
 
 msgid "home.assumption.year"
-msgstr "The calculation follows the rules <em>for the 2026 tax year</em>, including the ZPZR-A amendment of March 2026, but not the ZIURS act, which goes to a referendum on 6 December 2026"
+msgstr "The calculation follows the rules <em>for the 2026 tax year</em>, including the ZPZR-A amendment of March 2026. You can switch on the ZIURS act, which goes to a referendum on 6 December 2026, next to your revenue."
 
 msgid "home.assumption.doo"
 msgstr "For a d.o.o., the calculation assumes your company employs you, and includes <em>holiday allowance (regres), a Christmas bonus and a performance bonus</em>. You can change this in the settings"
+
+msgid "home.ziurs.active"
+msgstr "These numbers follow the proposed ZIURS law, which isn't in force. It goes to a referendum on 6 December 2026."
 
 # == inputs ==
 
@@ -349,6 +355,43 @@ msgstr "Increase by {amount}"
 
 msgid "inputs.decrease"
 msgstr "Decrease by {amount}"
+
+# Switch to calculate under the proposed ZIURS law
+msgid "inputs.ziurs.label"
+msgstr "With the proposed ZIURS law"
+
+msgid "inputs.ziurs.description"
+msgstr "See what you'd pay if the law survives the referendum on 6 December 2026."
+
+msgid "inputs.ziurs.badge"
+msgstr "Under ZIURS"
+
+msgid "inputs.ziurs.whatChanges"
+msgstr "What would change?"
+
+msgid "inputs.ziurs.change.flatRate"
+msgstr "<b>Flat-rate s.p.:</b> deemed expenses become {r1} of revenue up to {l1}, {r2} on the part up to {l2} and {r3} up to {l3}. Today it's {nowRate} up to {nowLimit} and nothing above. The {highRate} bracket goes, so the tax is always {tax}, and you can stay flat-rate up to {limit} of revenue."
+
+msgid "inputs.ziurs.change.sideFlatRate"
+msgstr "<b>Flat-rate side s.p.:</b> deemed expenses become {r1} of revenue up to {l1} and {r2} up to {l2} (today {nowRate} only up to {nowLimit}). The tax is always {tax}, and the revenue limit rises to {limit}."
+
+msgid "inputs.ziurs.change.cap"
+msgstr "<b>Contribution cap:</b> nobody pays contributions on more than {cap} gross a month: employees, s.p.s and d.o.o. owners alike. Today only an s.p. and a director without an employment contract have a ceiling ({nowMax}); salaries have none."
+
+msgid "inputs.ziurs.change.lowIncome"
+msgstr "<b>\"Micro s.p.\":</b> if your revenue is no more than {threshold} a year, you pay contributions on {base} a month ({share} of the minimum wage) instead of at least {nowBase}."
+
+msgid "inputs.ziurs.change.longTermCare"
+msgstr "<b>Side s.p.:</b> no more long-term care contribution ({amount} a month)."
+
+msgid "inputs.ziurs.timing"
+msgstr "The calculator shows a full year under the new rules. As the law is written, the flat-rate changes would cover all of 2026, but the contribution changes would only start from 1 July 2026, so in 2026 you'd save about half as much on contributions."
+
+msgid "inputs.ziurs.notIncluded"
+msgstr "The law's other measures (lower VAT on basic food and energy, lower tax on rental income, a full pension while still working, healthcare changes) don't affect which structure suits you, so they're left out. The cap isn't applied to contract work. <link>The referendum on the electoral commission's site (in Slovenian)</link>"
+
+msgid "inputs.ziurs.explainer"
+msgstr "<link>Who gains, who risks what, and what it costs the state (in Slovenian)</link>"
 
 # == settings ==
 
@@ -967,6 +1010,9 @@ msgstr "Income tax on salary and s.p."
 msgid "breakdown.side.taxSalaryOnly"
 msgstr "Income tax on the salary alone"
 
+msgid "breakdown.bracket.flat"
+msgstr "Flat rate"
+
 # == chart ==
 
 msgid "chart.tooltip.best"
@@ -1174,10 +1220,10 @@ msgid "news.normirani.limit.twoYears"
 msgstr "{amount} (average of the last two years)"
 
 msgid "news.ziurs.title"
-msgstr "ZIURS isn't included yet"
+msgstr "ZIURS in the calculator"
 
 msgid "news.ziurs.body"
-msgstr "ZIURS, a new law that goes to a referendum on 6 December 2026, would change the deemed expenses of flat-rate s.p.s for 2026 (80%, 70% or 40% depending on revenue) and scrap the 35% bracket. The calculator follows the law in force today (ZPZR). If ZIURS passes, we'll update it. <more>More on gov.si (in Slovenian)</more>"
+msgstr "ZIURS, a new law that goes to a referendum on 6 December 2026, would change the deemed expenses of flat-rate s.p.s for 2026 (80%, 70% or 40% depending on revenue), scrap the 35% bracket, cap contributions and cut them for an s.p. with low revenue. The calculator follows the law in force by default. Switch on \"With the proposed ZIURS law\" to see how your numbers would change. <more>More on gov.si (in Slovenian)</more>"
 
 msgid "news.incomeTax.title"
 msgstr "Income tax brackets"

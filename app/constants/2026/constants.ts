@@ -22,6 +22,11 @@ export const minimalnaPlaca = 1481.88;
 // https://pisrs.si/api/uradni-list/objava/u2024104.pdf
 export const normiranSPAcceptedExpenses = 80; // 80%
 export const normiranOdhodkiMaxPrihodki = 60000;
+// Isto pravilo v obliki pasov, s katero računa kalkulator
+export const normiranOdhodki: IncomeTaxBrackets = [
+  { percentage: normiranSPAcceptedExpenses / 100, maxNumber: normiranOdhodkiMaxPrihodki },
+  { percentage: 0 },
+];
 // Dokončni davek: 20 % do 72.000 € davčne osnove, 35 % nad tem (7. člen ZPZR)
 // Meja: povprečje prihodkov zadnjih dveh let do 120.000 € (6. člen ZPZR,
 // kot ga je spremenil ZPZR-A; brez zavarovanja za polni čas 50.000 €,

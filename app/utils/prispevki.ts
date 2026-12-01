@@ -41,11 +41,32 @@ export function getPrispevkiRate(prispevki: PrispevkiSettings) {
  */
 export type ZavarovanecClen = 14 | 15 | 16 | 17;
 
+type Kapica = ConstantSettings["najvisjaOsnovaPrispevkov"];
+
+// Najvišja mesečna osnova za vse prispevke v danem mesecu (ZIURS: 7.500 € od
+// julija 2026); brez kapice je ni.
+export function getKapica(kapica: Kapica, mesec: number) {
+  return kapica && mesec >= kapica.odMeseca ? kapica.znesek : Infinity;
+}
+
+// Letni znesek, enakomerno razporejen po mesecih, ko je vsak mesec omejen s
+// kapico (npr. plača 120.000 € s kapico od julija: 6 × 10.000 + 6 × 7.500)
+export function omejiSKapico(letniZnesek: number, kapica: Kapica) {
+  if (!kapica) return letniZnesek;
+  return MESECI.reduce(
+    (vsota, mesec) => vsota + Math.min(letniZnesek / 12, getKapica(kapica, mesec)),
+    0
+  );
+}
+
 interface ZavarovalnaOsnovaInput {
   dobicek: number; // Profit of the insured
   // Zadnja znana povprečna letna plača (PP), preračunana na mesec, po mesecih
   povprecnaPlacaMesecno: MesecniZneski;
   zavarovanecClen?: ZavarovanecClen;
+  kapica?: Kapica;
+  // Znižana najnižja mesečna osnova od danega meseca (145.a člen ZPIZ-2 po ZIURS)
+  znizanaNajnizja?: { odMeseca: number; znesek: number };
 }
 
 // Najnižja osnova: 90 % PP za družbenike (16. člen), sicer 60 % PP
@@ -71,7 +92,13 @@ export function getMaksimalnaOsnova(averageIncomeLastYear: number) {
  * drugi odstavek 145. člena).
  */
 export function getZavarovalnaOsnova(input: ZavarovalnaOsnovaInput): number {
-  const { dobicek, povprecnaPlacaMesecno, zavarovanecClen = 15 } = input;
+  const {
+    dobicek,
+    povprecnaPlacaMesecno,
+    zavarovanecClen = 15,
+    kapica,
+    znizanaNajnizja,
+  } = input;
 
   let osnova = dobicek / 12;
 
@@ -82,8 +109,14 @@ export function getZavarovalnaOsnova(input: ZavarovalnaOsnovaInput): number {
   // Najnižja in najvišja osnova se računata od PP, ki velja v posameznem mesecu
   return MESECI.reduce((letnaOsnova, mesec) => {
     const povprecnaPlaca = getMesecniZnesek(povprecnaPlacaMesecno, mesec);
-    const minimalnaOsnova = getMinimalnaOsnova(povprecnaPlaca, zavarovanecClen);
-    const maksimalnaOsnova = getMaksimalnaOsnova(povprecnaPlaca);
+    const minimalnaOsnova =
+      znizanaNajnizja && mesec >= znizanaNajnizja.odMeseca
+        ? znizanaNajnizja.znesek
+        : getMinimalnaOsnova(povprecnaPlaca, zavarovanecClen);
+    const maksimalnaOsnova = Math.min(
+      getMaksimalnaOsnova(povprecnaPlaca),
+      getKapica(kapica, mesec)
+    );
     return (
       letnaOsnova +
       Math.min(Math.max(osnova, minimalnaOsnova), maksimalnaOsnova)
@@ -121,13 +154,14 @@ export function getMinimalnaOsnovaLetno(
 // osnova, ki velja v posameznem mesecu. Za zaposlene (14. člen) je to 60 % PP
 // in najvišje osnove ni (144. člen ZPIZ-2). Za družbenika – poslovodjo
 // (16. člen) so osnova vsi prejemki za poslovodenje, najmanj 90 % PP in
-// največ 3,5-kratnik PP (145. člen ZPIZ-2).
+// največ 3,5-kratnik PP (145. člen ZPIZ-2). Kapica (ZIURS) omeji osnovo vseh.
 // https://pisrs.si/pregledPredpisa?id=ZAKO6280
 // https://www.fu.gov.si/fileadmin/Internet/Davki_in_druge_dajatve/Podrocja/Prispevki_za_socialno_varnost/Opis/Placevanje_prispevkov_za_socialno_varnost_za_zavarovance_-_druzbenike.doc
 export function getOsnovaZaPrispevkeIzPlace(
   letnaBrutoPlaca: number,
   povprecnaPlacaMesecno: MesecniZneski,
-  zavarovanecClen: ZavarovanecClen | undefined = 14
+  zavarovanecClen: ZavarovanecClen | undefined = 14,
+  kapica?: Kapica
 ) {
   return MESECI.reduce((letnaOsnova, mesec) => {
     const povprecnaPlaca = getMesecniZnesek(povprecnaPlacaMesecno, mesec);
@@ -135,12 +169,11 @@ export function getOsnovaZaPrispevkeIzPlace(
       letnaBrutoPlaca / 12,
       getMinimalnaOsnova(povprecnaPlaca, zavarovanecClen)
     );
-    return (
-      letnaOsnova +
-      (zavarovanecClen === 16
-        ? Math.min(osnova, getMaksimalnaOsnova(povprecnaPlaca))
-        : osnova)
+    const najvisja = Math.min(
+      zavarovanecClen === 16 ? getMaksimalnaOsnova(povprecnaPlaca) : Infinity,
+      getKapica(kapica, mesec)
     );
+    return letnaOsnova + Math.min(osnova, najvisja);
   }, 0);
 }
 
@@ -191,10 +224,25 @@ export function getRealniPrispevek(
 
   const zavarovanecClen = currentSettings.spZavarovanecClen ?? 15;
 
+  // 145.a člen ZPIZ-2 po ZIURS: samozaposleni in kmetje z letnimi prihodki do
+  // letne minimalne plače imajo nižjo najnižjo osnovo (45 % minimalne plače)
+  const znizana = currentSettings.znizanaOsnovaSamozaposleni;
+  const znizanaNajnizja =
+    znizana &&
+    zavarovanecClen !== 16 &&
+    sharedInputs.revenue <= currentSettings.minimalnaPlaca * 12
+      ? {
+          odMeseca: znizana.odMeseca,
+          znesek: znizana.delezMinimalnePlace * currentSettings.minimalnaPlaca,
+        }
+      : undefined;
+
   const zavarovalnaOsnova = getZavarovalnaOsnova({
     dobicek,
     povprecnaPlacaMesecno: getPovprecnaPlacaMesecno(currentSettings),
     zavarovanecClen,
+    kapica: currentSettings.najvisjaOsnovaPrispevkov,
+    znizanaNajnizja,
   });
 
   // Znižani PIZ prispevki za novo registrirane s. p. (ZPIZ-2, člen 145, odstavek 14)

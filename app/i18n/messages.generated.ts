@@ -9,6 +9,7 @@ export interface MessageSchema {
   "breakdown.band.upTo": { args: "amount" };
   "breakdown.bonusContributions": Plain;
   "breakdown.bothContributions.tooltip": Plain;
+  "breakdown.bracket.flat": Plain;
   "breakdown.bracket.over": { args: "amount" };
   "breakdown.bracket.upTo": { args: "amount" };
   "breakdown.christmasBonus.tooltip": Plain;
@@ -462,6 +463,7 @@ export interface MessageSchema {
   "home.note.beta": Plain;
   "home.note.lowRevenue": { args: "threshold" };
   "home.title": Plain;
+  "home.ziurs.active": Plain;
   "inputs.decrease": { args: "amount" };
   "inputs.dialog.close": Plain;
   "inputs.dialog.title": Plain;
@@ -483,6 +485,18 @@ export interface MessageSchema {
   "inputs.salary.perMonth": { args: "amount" };
   "inputs.salary.placeholder": { args: "amount" };
   "inputs.settingsChanged": Plain;
+  "inputs.ziurs.badge": Plain;
+  "inputs.ziurs.change.cap": { args: "cap" | "nowMax"; tags: "b" };
+  "inputs.ziurs.change.flatRate": { args: "highRate" | "l1" | "l2" | "l3" | "limit" | "nowLimit" | "nowRate" | "r1" | "r2" | "r3" | "tax"; tags: "b" };
+  "inputs.ziurs.change.longTermCare": { args: "amount"; tags: "b" };
+  "inputs.ziurs.change.lowIncome": { args: "base" | "nowBase" | "share" | "threshold"; tags: "b" };
+  "inputs.ziurs.change.sideFlatRate": { args: "l1" | "l2" | "limit" | "nowLimit" | "nowRate" | "r1" | "r2" | "tax"; tags: "b" };
+  "inputs.ziurs.description": Plain;
+  "inputs.ziurs.explainer": { tags: "link" };
+  "inputs.ziurs.label": Plain;
+  "inputs.ziurs.notIncluded": { tags: "link" };
+  "inputs.ziurs.timing": Plain;
+  "inputs.ziurs.whatChanges": Plain;
   "leaderboard.action.enterSalary": Plain;
   "leaderboard.action.firstYearSP": Plain;
   "leaderboard.action.haveJob": Plain;
@@ -543,6 +557,7 @@ export interface MessageSchema {
   "nav.compare": Plain;
   "nav.investing": Plain;
   "nav.news": Plain;
+  "nav.referendum": Plain;
   "news.back": Plain;
   "news.bonuses.bonus": Plain;
   "news.bonuses.bonus.separate": Plain;

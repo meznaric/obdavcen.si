@@ -1,16 +1,8 @@
-import { IncomeTaxBrackets, SharedInputs, YearSettings } from "~/constants/types";
+import { SharedInputs, YearSettings } from "~/constants/types";
 import { getDelez } from "./getDelez";
 import { getPopoldanskiPrispevki } from "../prispevki";
 import izracunDohodnine from "../dohodnina";
-
-// Normirani odhodki po pasovih prihodkov (vsak pas ima svoj odstotek),
-// npr. 80 % prvih 12.500 €, 40 % do 30.000 €, 0 % nad tem
-export function getNormiraniOdhodkiPoPasovih(
-  revenue: number,
-  pasovi: IncomeTaxBrackets
-) {
-  return izracunDohodnine(revenue, pasovi).total;
-}
+import { getNormiraniOdhodkiPoPasovih } from "./normiraniSp";
 
 /**
  * Normirani popoldanski s. p.

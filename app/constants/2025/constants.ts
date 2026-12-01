@@ -24,6 +24,11 @@ export const minimalnaPlaca = 1277.72;
 // https://pisrs.si/api/uradni-list/objava/u2024104.pdf
 export const normiranSPAcceptedExpenses = 80; // 80%
 export const normiranOdhodkiMaxPrihodki = 60000;
+// Isto pravilo v obliki pasov, s katero računa kalkulator
+export const normiranOdhodki: IncomeTaxBrackets = [
+  { percentage: normiranSPAcceptedExpenses / 100, maxNumber: normiranOdhodkiMaxPrihodki },
+  { percentage: 0 },
+];
 export const normiranTaxBrackets: IncomeTaxBrackets = [
   { percentage: 0.2 }, // flat 20%
 ];

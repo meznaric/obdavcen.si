@@ -96,6 +96,10 @@ export type ConstantSettings = {
   // Prihodki, do katerih se priznajo normirani odhodki (59. člen ZDoh-2);
   // nad tem zneskom se normirani odhodki ne povečujejo
   normiranOdhodkiMaxPrihodki: number;
+  // Normirani odhodki po pasovih prihodkov, s katerimi računa kalkulator:
+  // percentage = delež prihodkov v pasu do maxNumber. Po veljavnem zakonu
+  // izpeljani iz zgornjih dveh vrednosti (80 % do 60.000 €, nad tem 0 %).
+  normiranOdhodki: IncomeTaxBrackets;
   normiranTaxBrackets: IncomeTaxBrackets;
   // Meja prihodkov za vstop v sistem normirancev in izstop iz njega
   normiranMaxRevenue: number;
@@ -118,6 +122,15 @@ export type ConstantSettings = {
   // false ali ni nastavljeno (privzeto) = lastnik je v svoji družbi zaposlen
   // (14. člen, podlaga 001): najnižja osnova 60 % PP.
   dooDruzbenikPoslovodja?: boolean;
+
+  // Najvišja mesečna osnova za vse prispevke vseh zavezancev od danega meseca
+  // naprej (»kapica«, 6.a člen ZPSV po ZIURS). Brez nje velja le najvišja
+  // osnova za samozaposlene in poslovodje (3,5-kratnik PP).
+  najvisjaOsnovaPrispevkov?: { odMeseca: number; znesek: number };
+  // Znižana najnižja zavarovalna osnova za samozaposlene (15. in 17. člen
+  // ZPIZ-2) z letnimi prihodki do letne minimalne plače: delež minimalne plače
+  // namesto 60 % PP, od danega meseca naprej (145.a člen ZPIZ-2 po ZIURS).
+  znizanaOsnovaSamozaposleni?: { odMeseca: number; delezMinimalnePlace: number };
 
   // Povračilo stroškov prehrane med delom (malica)
   // Vir: Uredba o davčni obravnavi povračil stroškov in drugih dohodkov iz

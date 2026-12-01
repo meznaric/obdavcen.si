@@ -1,25 +1,16 @@
-import { SharedInputs, YearSettings } from "~/constants/types";
+import { IncomeTaxBrackets, SharedInputs, YearSettings } from "~/constants/types";
 import { getRealniPrispevek } from "../prispevki";
 import izracunDohodnine from "../dohodnina";
 import { getDelez } from "./getDelez";
 
-// Normirani odhodki: odstotek prihodkov, a le do normiranOdhodkiMaxPrihodki
-// (prvi odstavek 59. člena ZDoh-2: 80 % do 60.000 €, torej največ 48.000 €)
-export function getNormiraniExpenses(
+// Normirani odhodki po pasovih prihodkov (vsak pas ima svoj odstotek), npr.
+// po veljavnem zakonu 80 % prvih 60.000 € in 0 % nad tem (prvi odstavek
+// 59. člena ZDoh-2), za popoldanski s. p. 80 % do 12.500 €, 40 % do 30.000 €
+export function getNormiraniOdhodkiPoPasovih(
   revenue: number,
-  normiranSPAcceptedExpenses: number,
-  // Podaj currentSettings.normiranOdhodkiMaxPrihodki; privzeta vrednost
-  // velja za leti 2025 in 2026
-  normiranOdhodkiMaxPrihodki = 60_000
+  pasovi: IncomeTaxBrackets
 ) {
-  const normiraniMaxExpenses =
-    normiranOdhodkiMaxPrihodki * (normiranSPAcceptedExpenses / 100);
-
-  const expenses = Math.min(
-    revenue * (normiranSPAcceptedExpenses / 100),
-    normiraniMaxExpenses
-  );
-  return expenses;
+  return izracunDohodnine(revenue, pasovi).total;
 }
 
 /**
@@ -31,7 +22,7 @@ export function getNormiraniExpenses(
  * (vsak korak zmanjša razliko za približno 70 %).
  */
 export function getNormiraniLanskiPrispevki(
-  // Prihodki in normirani odhodki (getNormiraniExpenses)
+  // Prihodki in normirani odhodki (getNormiraniOdhodkiPoPasovih)
   normiraniInputs: SharedInputs,
   currentSettings: YearSettings
 ) {
@@ -59,10 +50,9 @@ export function getNormiraniSPData(
   sharedInputs: SharedInputs,
   currentSettings: YearSettings
 ) {
-  const expenses = getNormiraniExpenses(
+  const expenses = getNormiraniOdhodkiPoPasovih(
     sharedInputs.revenue,
-    currentSettings.normiranSPAcceptedExpenses,
-    currentSettings.normiranOdhodkiMaxPrihodki
+    currentSettings.normiranOdhodki
   );
   const normiraniInputs = {
     revenue: sharedInputs.revenue,
@@ -86,7 +76,7 @@ export function getNormiraniSPData(
 
   const taxBase = sharedInputs.revenue - expenses;
 
-  // Progressive tax calculation using brackets (2026+: 20% up to 72k, 35% above)
+  // Dokončni davek po razredih (2026: 20 % do 72.000 €, 35 % nad tem; ZIURS: 20 %)
   const { total: normiraniTax } = izracunDohodnine(
     taxBase,
     currentSettings.normiranTaxBrackets

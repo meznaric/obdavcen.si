@@ -230,16 +230,46 @@ export function ostaneTiRacunItem(
 }
 
 // Davčni razredi: »Do 72.000 €« / »Nad 72.000 €«, stopnja in plačani znesek
+// »Do 12.500 € prihodkov« / »Nad 30.000 € prihodkov« za vsak pas
+function getPasLabel(
+  { t, fmt }: I18n,
+  pasovi: IncomeTaxBrackets,
+  index: number
+) {
+  const { maxNumber } = pasovi[index];
+  if (maxNumber) {
+    return t("breakdown.band.upTo", { amount: fmt.eur(maxNumber) });
+  }
+  return t("breakdown.band.over", {
+    amount: fmt.eur(pasovi[index - 1]?.maxNumber ?? 0),
+  });
+}
+
+// Pasovi normiranih odhodkov z odstotkom za vsak pas
+export function normiraniPasoviItems(
+  i18n: I18n,
+  pasovi: IncomeTaxBrackets
+): TreeItem[] {
+  return pasovi.map((pas, index) => ({
+    label: getPasLabel(i18n, pasovi, index),
+    value: i18n.fmt.rate(pas.percentage),
+    color: "gray" as const,
+  }));
+}
+
 export function razrediItems(
   { t, fmt }: I18n,
   bracket: (IncomeTaxBrackets[number] & { toPay: number })[]
 ): TreeItem[] {
   return bracket.map(({ percentage, toPay, maxNumber }, index) => ({
-    label: maxNumber
-      ? t("breakdown.bracket.upTo", { amount: fmt.eur(maxNumber) })
-      : t("breakdown.bracket.over", {
-          amount: fmt.eur(bracket[index - 1]?.maxNumber ?? 0),
-        }),
+    label:
+      bracket.length === 1
+        ? t("breakdown.bracket.flat")
+        : maxNumber
+          ? t("breakdown.bracket.upTo", { amount: fmt.eur(maxNumber) })
+          : t("breakdown.bracket.over", {
+              amount: fmt.eur(bracket[index - 1]?.maxNumber ?? 0),
+            }),
     subValue: fmt.rate(percentage),
     value: fmt.eur(toPay),
     icon: <Layers02Icon className={iconClassName} />,

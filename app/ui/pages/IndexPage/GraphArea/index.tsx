@@ -88,7 +88,7 @@ export default function GraphArea({
         ? chartData[index]
         : modelsByRevenue[revenue],
       tooltipLeft: xScale(chartData[index].revenue) + margin.left,
-      tooltipTop: yScaleMoney(chartData[index].revenue) + margin.top,
+      tooltipTop: margin.top,
     });
   };
 
@@ -238,7 +238,7 @@ export default function GraphArea({
               )}
             </div>
           ) : (
-            <table className="table-sm table-zebra rounded-lg border border-base-300 bg-base-100 text-base-content shadow-md">
+            <table className="table table-xs table-zebra w-auto rounded-lg border border-base-300 bg-base-100 text-base-content shadow-md">
               <thead>
                 <tr>
                   <th>{t("chart.table.form")}</th>
@@ -268,21 +268,21 @@ export default function GraphArea({
                           />
                           {t(allTaxModes[model].name)}
                         </td>
-                        <td>
+                        <td className="whitespace-nowrap">
                           <span className="font-bold">
                             {fmt.share(data.cistiPrihodkiRate / 100)}
-                          </span>
-                          <div className="text-sm text-muted">
+                          </span>{" "}
+                          <span className="text-muted">
                             {fmt.eur(getCistiPrihodki(data))}
-                          </div>
+                          </span>
                         </td>
-                        <td>
+                        <td className="whitespace-nowrap">
                           <span className="font-bold">
                             {fmt.share(data.effectiveTaxRate / 100)}
-                          </span>
-                          <div className="text-sm text-muted">
+                          </span>{" "}
+                          <span className="text-muted">
                             {fmt.eur(data.tax)}
-                          </div>
+                          </span>
                         </td>
                       </tr>
                     );

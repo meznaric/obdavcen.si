@@ -8,7 +8,6 @@ import { useI18n } from "~/i18n/react";
 import { getNormiraniSPData } from "~/utils/taxCalculator/normiraniSp";
 import {
   davkiInPrispevkiItem,
-  normiraniPasoviItems,
   ostaneTiRacunItem,
   razrediItems,
   spPrispevkiItem,
@@ -65,7 +64,6 @@ export function NormiraniSPBreakdown({
                     : undefined,
                 value: fmt.eur(normiraniOdhodki),
                 color: "blue",
-                children: normiraniPasoviItems(i18n, currentSettings.normiranOdhodki),
               },
             ],
           },

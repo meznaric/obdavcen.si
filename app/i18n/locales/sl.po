@@ -37,9 +37,6 @@ msgstr "Novosti 2026"
 msgid "nav.investing"
 msgstr "Delnice in ETF"
 
-msgid "nav.referendum"
-msgstr "Referendum 6. 12."
-
 # == error ==
 
 msgid "error.title"
@@ -285,13 +282,10 @@ msgid "home.assumption.informative"
 msgstr "Vsi izračuni so informativne narave; za točne informacije glede na tvoje okoliščine priporočamo posvet pri strokovnjaku"
 
 msgid "home.assumption.year"
-msgstr "Izračun upošteva predpise <em>za davčno leto 2026</em>, vključno z ZPZR-A iz marca 2026. Zakon ZIURS (referendum 6. 12. 2026) lahko vklopiš ob vnosu prihodkov."
+msgstr "Izračun upošteva predpise <em>za davčno leto 2026</em>, vključno z ZPZR-A iz marca 2026"
 
 msgid "home.assumption.doo"
 msgstr "Izračun d. o. o. predpostavlja, da si v svoji družbi zaposlen, in upošteva <em>regres, božičnico in nagrado za poslovno uspešnost</em> (to lahko spremeniš v nastavitvah)"
-
-msgid "home.ziurs.active"
-msgstr "Številke so izračunane po predlaganem zakonu ZIURS, ki še ne velja. O njem odločamo na referendumu 6. decembra 2026."
 
 # == inputs ==
 
@@ -357,43 +351,6 @@ msgstr "Povečaj za {amount}"
 
 msgid "inputs.decrease"
 msgstr "Zmanjšaj za {amount}"
-
-# Stikalo za izračun po predlaganem zakonu ZIURS
-msgid "inputs.ziurs.label"
-msgstr "Z predlaganim zakonom ZIURS"
-
-msgid "inputs.ziurs.description"
-msgstr "Izračun, kot bi veljal, če zakon na referendumu 6. decembra 2026 obstane."
-
-msgid "inputs.ziurs.badge"
-msgstr "Po zakonu ZIURS"
-
-msgid "inputs.ziurs.whatChanges"
-msgstr "Kaj se spremeni?"
-
-msgid "inputs.ziurs.change.flatRate"
-msgstr "<b>Normirani s. p.:</b> normirani odhodki so {r1} prihodkov do {l1}, {r2} od tam do {l2} in {r3} do {l3} (zdaj {nowRate} le do {nowLimit}). Razreda {highRate} ni več, davek je vedno {tax}. Normiranec lahko ostaneš do {limit} prihodkov."
-
-msgid "inputs.ziurs.change.sideFlatRate"
-msgstr "<b>Normirani popoldanski s. p.:</b> normirani odhodki so {r1} prihodkov do {l1} in {r2} do {l2} (zdaj {nowRate} le do {nowLimit}). Davek je vedno {tax}, meja je {limit} prihodkov."
-
-msgid "inputs.ziurs.change.cap"
-msgstr "<b>Kapica:</b> prispevki se plačajo največ od {cap} bruto na mesec, in to za vse – zaposlene, s. p. in lastnike d. o. o. Zdaj ima zgornjo mejo ({nowMax}) le s. p. in poslovodja brez pogodbe o zaposlitvi, plača pa je nima."
-
-msgid "inputs.ziurs.change.lowIncome"
-msgstr "<b>»Mikro s. p.«:</b> kdor ima na leto do {threshold} prihodkov, plača prispevke od {base} na mesec ({share} minimalne plače) namesto od najmanj {nowBase}."
-
-msgid "inputs.ziurs.change.longTermCare"
-msgstr "<b>Popoldanski s. p.:</b> brez prispevka za dolgotrajno oskrbo ({amount} na mesec)."
-
-msgid "inputs.ziurs.timing"
-msgstr "Kalkulator prikaže celo leto po novih pravilih. Po besedilu zakona bi za leto 2026 pravila za normirance veljala za vse leto, spremembe prispevkov pa šele od 1. julija 2026, zato bi bil prihranek pri prispevkih v letu 2026 približno pol manjši."
-
-msgid "inputs.ziurs.notIncluded"
-msgstr "Drugi ukrepi zakona (nižji DDV za osnovna živila in energijo, nižja dohodnina od oddajanja v najem, polna pokojnina ob delu, spremembe v zdravstvu) na izbiro oblike ne vplivajo, zato jih izračun ne zajema. Pri podjemni pogodbi kapice ne upoštevamo. <link>O referendumu na strani DVK</link>"
-
-msgid "inputs.ziurs.explainer"
-msgstr "<link>Kdo z zakonom pridobi, kdo tvega in koliko stane državo</link>"
 
 # == settings ==
 
@@ -1012,9 +969,6 @@ msgstr "Dohodnina od plače in s. p."
 msgid "breakdown.side.taxSalaryOnly"
 msgstr "Dohodnina samo od plače"
 
-msgid "breakdown.bracket.flat"
-msgstr "Enotna stopnja"
-
 # == chart ==
 
 msgid "chart.tooltip.best"
@@ -1108,7 +1062,7 @@ msgid "news.withJob.sideSp"
 msgstr "s. p. kot postranski poklic ob zaposlitvi za polni delovni čas. Plačaš le pavšalne prispevke (leta 2026 okoli {contributions} na leto), dobiček pa se prišteje plači in obdavči po tvoji mejni dohodninski stopnji."
 
 msgid "news.withJob.flatRateSideSp"
-msgstr "Normirani odhodki {deemed1} do {limit1}, {deemed2} do {limit2} in {deemed3} nad tem. Dokončen davek {lowRate} do {threshold} davčne osnove in {highRate} nad tem; plača nanj ne vpliva. Meja: povprečje prihodkov zadnjih dveh let do {maxRevenue}. Zakon ZIURS bi to spremenil (glej spodaj)."
+msgstr "Normirani odhodki {deemed1} do {limit1}, {deemed2} do {limit2} in {deemed3} nad tem. Dokončen davek {lowRate} do {threshold} davčne osnove in {highRate} nad tem; plača nanj ne vpliva. Meja: povprečje prihodkov zadnjih dveh let do {maxRevenue}."
 
 msgid "news.withJob.doo"
 msgstr "Ker si zavarovan prek zaposlitve, ti d. o. o. ne izplačuje plače in ne plačuje prispevkov. Dobiček se obdavči z {corporateTax} DDPO, izplačilo pa s {dividendTax} davka od dividend – skupaj {total}, ne glede na višino plače."
@@ -1220,12 +1174,6 @@ msgstr "{amount} (prihodki preteklega leta)"
 
 msgid "news.normirani.limit.twoYears"
 msgstr "{amount} (povprečje zadnjih dveh let)"
-
-msgid "news.ziurs.title"
-msgstr "Zakon ZIURS v kalkulatorju"
-
-msgid "news.ziurs.body"
-msgstr "Zakon ZIURS, o katerem bo 6. 12. 2026 potekal zakonodajni referendum, bi za leto 2026 normirancem spremenil normirane odhodke (80 %, 70 % in 40 % po prihodkovnih razredih) in odpravil 35-odstotni razred, uvedel pa bi tudi kapico na prispevke in nižje prispevke za s. p. z nizkimi prihodki. Kalkulator privzeto upošteva veljavni zakon; s stikalom »Z predlaganim zakonom ZIURS« vidiš, kako bi se spremenili tvoji zneski. <more>Več na gov.si</more>"
 
 msgid "news.incomeTax.title"
 msgstr "Dohodninska lestvica"

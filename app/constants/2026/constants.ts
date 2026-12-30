@@ -10,7 +10,7 @@ export const generalTaxRelief = 5551.93;
 export const averageIncomeLastYear = 2536.03;
 export const averageIncomeJanuar = 2394.92;
 // Limit za regres in nagrado pri letni odmeri je PP za leto 2026, ki bo
-// objavljena v začetku 2027 — do takrat zadnja znana letna PP (2.536,03 €)
+// objavljena v začetku 2027 - do takrat zadnja znana letna PP (2.536,03 €)
 // https://www.fu.gov.si/fileadmin/Internet/Davki_in_druge_dajatve/Podrocja/Dohodnina/Dohodek_iz_zaposlitve/Opis/Regres_za_letni_dopust.doc
 export const povprecnaPlacaDavcnoLeto = 2536.03;
 // https://www.gov.si/teme/minimalna-placa/
@@ -22,11 +22,6 @@ export const minimalnaPlaca = 1481.88;
 // https://pisrs.si/api/uradni-list/objava/u2024104.pdf
 export const normiranSPAcceptedExpenses = 80; // 80%
 export const normiranOdhodkiMaxPrihodki = 60000;
-// Isto pravilo v obliki pasov, s katero računa kalkulator
-export const normiranOdhodki: IncomeTaxBrackets = [
-  { percentage: normiranSPAcceptedExpenses / 100, maxNumber: normiranOdhodkiMaxPrihodki },
-  { percentage: 0 },
-];
 // Dokončni davek: 20 % do 72.000 € davčne osnove, 35 % nad tem (7. člen ZPZR)
 // Meja: povprečje prihodkov zadnjih dveh let do 120.000 € (6. člen ZPZR,
 // kot ga je spremenil ZPZR-A; brez zavarovanja za polni čas 50.000 €,
@@ -39,19 +34,6 @@ export const normiranTaxBrackets: IncomeTaxBrackets = [
   { percentage: 0.35 },
 ];
 export const normiranMaxRevenue = 120000;
-// ZIURS (sprejel DZ 11. 5. 2026, zakonodajni referendum 6. 12. 2026) ni
-// upoštevan. Če bo potrjen, velja za davčno leto 2026 (50. člen ZIURS):
-// - zavarovani za polni čas vsaj 5 mesecev: normirani odhodki 80 % do
-//   100.000 €, 70 % od 100.000 do 120.000 €, 40 % od 120.000 do 150.000 €,
-//   0 % nad tem; vstop: prihodki preteklega leta do 150.000 €
-// - ostali: 80 % do 50.000 €, 70 % od 50.000 do 70.000 €, 0 % nad tem;
-//   vstop: prihodki preteklega leta do 70.000 €
-// - izstop: povprečje dveh let nad 150.000 € / 70.000 € / 110.000 € (mešano)
-// - 6. in 7. člen ZPZR se črtata, zato velja enotna stopnja 20 %
-// - najvišja osnova za vse prispevke 7.500 € na mesec (nov 6.a člen ZPSV)
-// Besedilo, ki ga je sprejel DZ (EPA 15-X):
-// https://imss.dz-rs.si/IMiS/ImisAdmin.nsf/ImisnetAgent?OpenAgent&2&DZ-MSS-01/b5d73d8413dd5f766248e08d4128c8a966e7e9057e661727a203a1be586d97bb
-// https://www.gov.si/novice/2026-10-16-ugotavljanje-davcne-osnove-z-normiranimi-odhodki-v-letu-2026-v-povezavi-z-interventnim-zakonom-ziurs/
 
 // Tax relief thresholds
 export const taxReliefThreshold = 17766.18;
@@ -93,7 +75,7 @@ export const olajsavaZaDrugeClane = 2995.83;
 // https://www.fu.gov.si/fileadmin/Internet/Davki_in_druge_dajatve/Podrocja/Dohodnina/Letna_odmera_dohodnine/Opis/Lestvica_za_leto_2026.docx
 export const pdpzMaxZnesek = 3224.18;
 
-// Božičnica / Zimski regres — od 2026 dalje skupen limit z nagrado za
+// Božičnica / Zimski regres - od 2026 dalje skupen limit z nagrado za
 // dohodnino (100 % PP). Do 1/2 minimalne plače se ne všteva v osnovo za
 // prispevke (5. člen ZPZR), tudi v 2026.
 // https://www.fu.gov.si/fileadmin/Internet/Davki_in_druge_dajatve/Podrocja/Dohodnina/Dohodek_iz_zaposlitve/Opis/Dohodek_iz_delovnega_razmerja.doc (3.1.2.2 in 3.1.2.4)

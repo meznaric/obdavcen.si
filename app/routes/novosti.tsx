@@ -266,30 +266,6 @@ export default function Novosti() {
           </tbody>
         </table>
 
-        <div
-          className="alert alert-warning not-prose mb-4"
-          role="alert"
-        >
-          <AlertCircleIcon className="w-6 h-6" />
-          <div>
-            <strong>{t("news.ziurs.title")}</strong>
-            <br />
-            <span className="text-sm">
-              <T
-                id="news.ziurs.body"
-                tags={{
-                  more: (
-                    <ZunanjaPovezava
-                      href="https://www.gov.si/novice/2026-10-16-ugotavljanje-davcne-osnove-z-normiranimi-odhodki-v-letu-2026-v-povezavi-z-interventnim-zakonom-ziurs/"
-                      hrefLang={slovenskaStran}
-                    />
-                  ),
-                }}
-              />
-            </span>
-          </div>
-        </div>
-
         <h3>{t("news.incomeTax.title")}</h3>
         <p>{t("news.incomeTax.lead")}</p>
         <table>

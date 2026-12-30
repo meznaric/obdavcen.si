@@ -1,6 +1,6 @@
 import { IncomeTaxBrackets, MesecniZneski } from "../types";
 
-// Popoldanski s. p. — oseba je zavarovana na podlagi zaposlitve za polni delovni
+// Popoldanski s. p. - oseba je zavarovana na podlagi zaposlitve za polni delovni
 // čas, zato plačuje le pavšalne prispevke (pokojninska doba iz s. p. ne teče).
 // FURS, Davki za začetnike, 41. izdaja (marec 2026), poglavji 7 in 9:
 // PIZ 52,05 € (od 1. 4. 2026, prej 49,15 €), ZZ in DO 60,96 € ((13,63 € + 40,90 €) + 6,43 €)
@@ -28,7 +28,7 @@ export const popoldanskiZZ: MesecniZneski = [{ odMeseca: 1, znesek: 40.9 }];
 export const popoldanskiDO: MesecniZneski = [{ odMeseca: 1, znesek: 6.43 }];
 
 // Normirani odhodki za zavezance, ki niso zavarovani na podlagi samozaposlitve
-// (2. odstavek 59. člena ZDoh-2 — ZPZR ga ni spremenil):
+// (2. odstavek 59. člena ZDoh-2 - ZPZR ga ni spremenil):
 // 80 % prihodkov do 12.500 €, 40 % od 12.500 € do 30.000 €, 0 % nad 30.000 €
 // https://pisrs.si/pregledPredpisa?id=ZAKO4697
 // https://pisrs.si/api/uradni-list/objava/u2024104.pdf
@@ -47,7 +47,4 @@ export const normiranPopoldanskiTaxBrackets: IncomeTaxBrackets = [
 // ZPZR-A, 6. člen: povprečje prihodkov dveh predhodnih let do 50.000 €, če
 // zavezanec ni bil zavarovan na podlagi samozaposlitve
 // https://pisrs.si/api/uradni-list/objava/u20260032.pdf
-// ZIURS (referendum 6. 12. 2026) ni upoštevan. Če bo potrjen, bi za leto 2026
-// veljalo: normirani odhodki 80 % do 50.000 €, 70 % od 50.000 do 70.000 €,
-// 0 % nad tem; enotna stopnja 20 %; meja vstopa 70.000 € (glej constants.ts).
 export const normiranPopoldanskiMaxRevenue = 50000;

@@ -39,8 +39,6 @@ export function IndexPage() {
     currentSettings,
     updateCurrentSettings,
     haveSettingsChanged,
-    zZiurs,
-    setZZiurs,
   } = useSharedInputs();
   const [showOnlyBestRate, setShowOnlyBestRate] = useState(true);
 
@@ -74,20 +72,9 @@ export function IndexPage() {
           haveSettingsChanged={haveSettingsChanged}
           updateSharedInputs={updateSharedInputs}
           sharedInputs={sharedInputs}
-          zZiurs={zZiurs}
-          setZZiurs={setZZiurs}
         />
 
-        <div className="space-y-4 pt-4">
-          {zZiurs && (
-            <p
-              role="status"
-              className="alert alert-warning items-start text-left"
-            >
-              <AlertDiamondIcon className="size-5 shrink-0" aria-hidden="true" />
-              {t("home.ziurs.active")}
-            </p>
-          )}
+        <div className="pt-4">
           <Leaderboard
             imaZaposlitev={sharedInputs.imaZaposlitev}
             modes={allTaxModes}

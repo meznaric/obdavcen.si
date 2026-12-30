@@ -1,4 +1,6 @@
 import { BankIcon, CapStraightIcon } from "hugeicons-react";
+import type { IncomeTaxBrackets } from "~/constants/types";
+import type { I18n } from "~/i18n/i18n";
 import { useI18n } from "~/i18n/react";
 import {
   TreeBreakdown,
@@ -9,12 +11,26 @@ import { getNormiraniPopoldanskiSPData } from "~/utils/taxCalculator/normiraniPo
 import {
   davkiInPrispevkiItem,
   getPopoldanskiPrispevkiTreeItem,
-  normiraniPasoviItems,
   ostaneTiRacunItem,
   razrediItems,
   stroskiItems,
 } from "~/utils/treedata";
 import type { BreakdownProps } from "./types";
+
+// »Do 12.500 € prihodkov« / »Nad 30.000 € prihodkov« za vsak pas
+function getPasLabel(
+  { t, fmt }: I18n,
+  pasovi: IncomeTaxBrackets,
+  index: number
+) {
+  const { maxNumber } = pasovi[index];
+  if (maxNumber) {
+    return t("breakdown.band.upTo", { amount: fmt.eur(maxNumber) });
+  }
+  return t("breakdown.band.over", {
+    amount: fmt.eur(pasovi[index - 1]?.maxNumber ?? 0),
+  });
+}
 
 export function NormiraniPopoldanskiSPBreakdown({
   currentSettings,
@@ -55,7 +71,11 @@ export function NormiraniPopoldanskiSPBreakdown({
                 label: t("term.deemedExpenses"),
                 value: fmt.eur(normiraniOdhodki),
                 color: "blue",
-                children: normiraniPasoviItems(i18n, normiranPopoldanskiOdhodki),
+                children: normiranPopoldanskiOdhodki.map((pas, index) => ({
+                  label: getPasLabel(i18n, normiranPopoldanskiOdhodki, index),
+                  value: fmt.rate(pas.percentage),
+                  color: "gray" as const,
+                })),
               },
             ],
           },

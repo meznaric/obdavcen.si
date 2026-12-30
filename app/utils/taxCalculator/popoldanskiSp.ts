@@ -3,7 +3,6 @@ import {
   getOZPLetno,
   getPopoldanskiPrispevki,
   getZavarovanecRate,
-  omejiSKapico,
 } from "../prispevki";
 import izracunDohodnine, {
   getOlajsavaVzdrzevaniClani,
@@ -30,8 +29,7 @@ export function getLetnaDohodninaZaposlenega(
   // Zneski, ki zmanjšajo davčno osnovo (prispevki, normirani stroški);
   // privzeto prispevki delojemalca iz plače (enako kot pri plači v d. o. o.)
   odbitki = zaposlitevBruto > 0
-    ? omejiSKapico(zaposlitevBruto, currentSettings.najvisjaOsnovaPrispevkov) *
-        getZavarovanecRate(currentSettings) +
+    ? zaposlitevBruto * getZavarovanecRate(currentSettings) +
       getOZPLetno(currentSettings)
     : 0,
   // Skupni dohodek za dodatno splošno olajšavo; dobiček iz dejavnosti se vanj
@@ -47,7 +45,7 @@ export function getLetnaDohodninaZaposlenega(
     // Meja PDPZ: 24 % prispevkov za PIZ iz plače (delavec in delodajalec)
     getPDPZOlajsava(
       currentSettings,
-      omejiSKapico(zaposlitevBruto, currentSettings.najvisjaOsnovaPrispevkov) *
+      zaposlitevBruto *
         (currentSettings.zavarovanecPIZrate + currentSettings.delodajalecPIZrate)
     );
 
